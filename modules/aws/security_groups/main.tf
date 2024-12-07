@@ -1,19 +1,44 @@
+resource "aws_security_group" "alb" {
+  name = "cp-alb-${var.env}"
+  tags = {
+    "Name" = "cp-alb-${var.env}"
+  }
+  ingress = [
+    {
+			description = ""
+      cidr_blocks = [
+        "0.0.0.0/0",
+      ]
+      from_port        = 443
+      ipv6_cidr_blocks = []
+      prefix_list_ids  = []
+      protocol         = "tcp"
+      security_groups  = []
+      self             = false
+      to_port          = 443
+    },
+  ]
+  egress = local.default_egress
+  vpc_id = var.vpc_id
+}
+
 resource "aws_security_group" "backend" {
   name        = "cp-backend-${var.env}"
-  description = "for backend"
   tags = {
     "Name" = "cp-backend-${var.env}"
   }
   ingress = [
     {
-      cidr_blocks = []
       description      = ""
+      cidr_blocks = []
       from_port        = 80
       to_port          = 80
       ipv6_cidr_blocks = []
       prefix_list_ids  = []
       protocol         = "tcp"
-      security_groups  = []
+      security_groups  = [
+        aws_security_group.alb.id,
+      ]
       self             = false
     },
   ]
@@ -28,8 +53,8 @@ resource "aws_security_group" "db" {
   }
   ingress = [
     {
-      cidr_blocks      = []
       description      = ""
+      cidr_blocks      = []
       from_port        = 5432
       to_port          = 5432
       ipv6_cidr_blocks = []
