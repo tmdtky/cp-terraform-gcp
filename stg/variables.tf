@@ -1,6 +1,6 @@
 locals {
   env                  = "stg"
-  account_id           = "047719614030"
+  account_id           = "043309350350"
   vpc_ip_cloud_pratica = "10.0.0.0/16"
   subnets = {
     public_1a  = "public-subnet-1a-${local.env}"
