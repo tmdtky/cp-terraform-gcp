@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket = "cloud-pratica-terraform-stg"
+    bucket = "cp-terraform-stg"
     key    = "main.tfstate"
     region = "ap-northeast-1"
   }

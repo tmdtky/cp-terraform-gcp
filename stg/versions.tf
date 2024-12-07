@@ -11,7 +11,7 @@ terraform {
 
 provider "aws" {
   region  = "ap-northeast-1"
-  profile = "stg-bizibl-terraform"
+  profile = "cloud-pratica-terraform-stg"
 
   default_tags {
     tags = {
