@@ -73,3 +73,9 @@ module "route_table_public" {
     },
   ]
 }
+
+module "security_groups" {
+  source = "../modules/aws/security_groups"
+  env    = local.env
+  vpc_id = module.vpc.id
+}
