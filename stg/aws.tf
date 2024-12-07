@@ -36,24 +36,40 @@ module "internet_gateway" {
   vpc_id = module.vpc.id
 }
 
-# module "nat_1a" {
-#   source    = "../modules/aws/nat"
-#   name      = "cp-nat-1a-${local.env}"
-#   subnet_id = module.vpc.subnet[local.subnets.public_1a].id
-# }
+module "nat_1a" {
+  source    = "../modules/aws/nat"
+  name      = "cp-nat-1a-${local.env}"
+  subnet_id = module.vpc.subnet[local.subnets.public_1a].id
+}
 
-# module "route_table_private" {
-#   source = "../modules/aws/route_table"
-#   name   = "cp-route-table-private-${local.env}"
-#   vpc_id = module.vpc.id
-#   subnet_ids = [
-#     local.subnets.private_1a,
-#     local.subnets.private_1c,
-#   ]
-#   routes = [
-#     {
-#       cidr_block     = "0.0.0.0/0"
-#       nat_gateway_id = module.nat_1a.id
-#     },
-#   ]
-# }
+module "route_table_private" {
+  source = "../modules/aws/route_table"
+  name   = "cp-rtb-private-${local.env}"
+  vpc_id = module.vpc.id
+  subnet_ids = [
+    module.vpc.subnet[local.subnets.private_1a].id,
+    module.vpc.subnet[local.subnets.private_1c].id,
+  ]
+  routes = [
+    {
+      cidr_block     = "0.0.0.0/0"
+      nat_gateway_id = module.nat_1a.id
+    },
+  ]
+}
+
+module "route_table_public" {
+  source = "../modules/aws/route_table"
+  name   = "cp-rtb-public-${local.env}"
+  vpc_id = module.vpc.id
+  subnet_ids = [
+    module.vpc.subnet[local.subnets.public_1a].id,
+    module.vpc.subnet[local.subnets.public_1c].id,
+  ]
+  routes = [
+    {
+      cidr_block          = "0.0.0.0/0"
+      internet_gateway_id = module.internet_gateway.id
+    },
+  ]
+}
