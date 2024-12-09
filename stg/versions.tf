@@ -21,6 +21,13 @@ provider "aws" {
 }
 
 provider "aws" {
-  region = "us-east-1"
-  alias  = "us_east_1"
+  region  = "us-east-1"
+  profile = "cloud-pratica-terraform-stg"
+  alias   = "us-east-1"
+
+  default_tags {
+    tags = {
+      Env = "stg"
+    }
+  }
 }

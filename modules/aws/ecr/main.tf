@@ -3,7 +3,7 @@ resource "aws_ecr_repository" "main" {
 }
 
 resource "aws_ecr_lifecycle_policy" "retain_latest_3_images" {
-  count = var.retain_image_count > 0 ? 1 : 0
+  count      = var.retain_image_count > 0 ? 1 : 0
   repository = aws_ecr_repository.main.name
 
   policy = jsonencode({

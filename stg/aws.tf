@@ -104,3 +104,20 @@ module "aggregation_ecr" {
   source = "../modules/aws/aggregation/ecr"
   env    = local.env
 }
+
+module "acm_cloud_pratica_com_ap_northeast_1" {
+  source = "../modules/aws/acm"
+  domain_name = "*.cloud-pratica.com"
+  providers = {
+    aws = aws
+  }
+}
+
+module "acm_cloud_pratica_com_us_east_1" {
+  source = "../modules/aws/acm"
+  domain_name = "*.cloud-pratica.com"
+  providers = {
+    aws = aws.us-east-1
+  }
+}
+
