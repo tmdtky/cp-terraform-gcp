@@ -100,3 +100,7 @@ module "ec2_bastion" {
   ]
 }
 
+module "aggregation_ecr" {
+  source = "../modules/aws/aggregation/ecr"
+  env    = local.env
+}
