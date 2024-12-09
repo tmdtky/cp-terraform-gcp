@@ -77,6 +77,6 @@ resource "aws_security_group" "bastion" {
     "Name" = "cp-bastion-${var.env}"
   }
   ingress = []
-  egress = local.default_egress
-  vpc_id = var.vpc_id
+  egress  = local.default_egress
+  vpc_id  = var.vpc_id
 }

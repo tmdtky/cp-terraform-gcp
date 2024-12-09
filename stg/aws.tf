@@ -89,3 +89,14 @@ module "aggregation_iam_role" {
   source = "../modules/aws/aggregation/iam_role"
   env    = local.env
 }
+
+module "ec2_bastion" {
+  source               = "../modules/aws/ec2"
+  name                 = "cp-bastion-${local.env}"
+  subnet_id            = module.vpc.subnet[local.subnets.private_1a].id
+  iam_instance_profile = module.aggregation_iam_role.instance_profile_cp_bastion
+  security_group_ids = [
+    module.aggregation_security_group.id_bastion,
+  ]
+}
+
