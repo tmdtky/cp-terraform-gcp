@@ -84,3 +84,8 @@ module "aggregation_s3" {
   source = "../modules/aws/aggregation/s3"
   env    = local.env
 }
+
+module "aggregation_iam_role" {
+  source = "../modules/aws/aggregation/iam_role"
+  env    = local.env
+}
