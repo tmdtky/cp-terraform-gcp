@@ -73,6 +73,9 @@ resource "aws_security_group" "db" {
 
 resource "aws_security_group" "bastion" {
   name = "cp-bastion-${var.env}"
+  tags = {
+    "Name" = "cp-bastion-${var.env}"
+  }
   ingress = []
   egress = local.default_egress
   vpc_id = var.vpc_id
