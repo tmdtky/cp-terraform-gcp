@@ -74,8 +74,13 @@ module "route_table_public" {
   ]
 }
 
-module "security_groups" {
+module "aggregation_security_group" {
   source = "../modules/aws/aggregation/security_group"
   env    = local.env
   vpc_id = module.vpc.id
+}
+
+module "aggregation_s3" {
+  source = "../modules/aws/aggregation/s3"
+  env    = local.env
 }
