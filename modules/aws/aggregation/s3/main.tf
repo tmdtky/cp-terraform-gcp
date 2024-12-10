@@ -1,4 +1,4 @@
-module "bizibl_recording_output" {
+module "kirara" {
   source = "terraform-aws-modules/s3-bucket/aws"
-  bucket = "cp-kirara-contents-${var.env}"
+  bucket = "cp-kirara-${var.env}"
 }
