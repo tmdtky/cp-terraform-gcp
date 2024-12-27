@@ -105,14 +105,13 @@ module "aggregation_ecr" {
   env    = local.env
 }
 
-# TODO: ACMの設定を行う
-# module "acm_cloud_pratica_com_ap_northeast_1" {
-#   source = "../modules/aws/acm"
-#   domain_name = "*.stg.cloud-pratica.com"
-#   providers = {
-#     aws = aws
-#   }
-# }
+module "acm_cloud_pratica_com_ap_northeast_1" {
+  source = "../modules/aws/acm"
+  domain_name = "*.stg.cloud-pratica.com"
+  providers = {
+    aws = aws
+  }
+}
 
 module "acm_cloud_pratica_com_us_east_1" {
   source = "../modules/aws/acm"
