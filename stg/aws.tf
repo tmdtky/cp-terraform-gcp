@@ -114,13 +114,13 @@ module "aggregation_ecr" {
 #   }
 # }
 
-# module "acm_cloud_pratica_com_us_east_1" {
-#   source = "../modules/aws/acm"
-#   domain_name = "*.stg.cloud-pratica.com"
-#   providers = {
-#     aws = aws.us-east-1
-#   }
-# }
+module "acm_cloud_pratica_com_us_east_1" {
+  source = "../modules/aws/acm"
+  domain_name = "*.stg.cloud-pratica.com"
+  providers = {
+    aws = aws.us-east-1
+  }
+}
 
 # # ref: https://registry.terraform.io/modules/terraform-aws-modules/cloudfront/aws/latest
 module "cloudfront_kirara" {
