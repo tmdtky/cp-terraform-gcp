@@ -1,5 +1,6 @@
 resource "aws_ecr_repository" "main" {
-  name = var.name
+  name                 = var.name
+  image_tag_mutability = "IMMUTABLE"
 }
 
 resource "aws_ecr_lifecycle_policy" "retain_latest_3_images" {
