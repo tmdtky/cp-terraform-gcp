@@ -11,3 +11,8 @@ locals {
   base_host   = "stg.cloud-pratica.com"
   kirara_host = "kirara.${local.base_host}"
 }
+
+/************************************************************
+Secret情報を以下に記載する。値は.envrcにて設定する。
+************************************************************/
+variable "slack_bot_token" {}
