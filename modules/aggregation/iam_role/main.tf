@@ -3,7 +3,7 @@ IAMスイッチロール ReadOnlyAccess
 ************************************************************/
 resource "aws_iam_role" "read_only" {
   count = var.allowed_read_only_account_ids != [] ? 1 : 0
-  name  = "read-only-role-${var.env}"
+  name  = "read-only-${var.env}"
   assume_role_policy = jsonencode(
     {
       "Version" : "2012-10-17",
@@ -37,7 +37,7 @@ IAMスイッチロール PowerUserAccess
 ************************************************************/
 resource "aws_iam_role" "power_user" {
   count = var.allowed_power_user_account_ids != [] ? 1 : 0
-  name  = "power-user-role-${var.env}"
+  name  = "power-user-${var.env}"
   assume_role_policy = jsonencode(
     {
       "Version" : "2012-10-17",
@@ -51,8 +51,10 @@ resource "aws_iam_role" "power_user" {
           },
           "Action" : "sts:AssumeRole",
           "Condition" : {
-            "Bool" : {
-              "aws:MultiFactorAuthPresent" : "true"
+            "StringLike" : {
+              "aws:PrincipalArn" : [
+                for account_id in var.allowed_power_user_account_ids : "arn:aws:iam::${account_id}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_*"
+              ]
             }
           }
         }
