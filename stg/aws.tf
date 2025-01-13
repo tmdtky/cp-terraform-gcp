@@ -75,18 +75,18 @@ module "route_table_public" {
 }
 
 module "aggregation_security_group" {
-  source = "../modules/aws/aggregation/security_group"
+  source = "../modules/aggregation/security_group"
   env    = local.env
   vpc_id = module.vpc.id
 }
 
 module "aggregation_s3" {
-  source = "../modules/aws/aggregation/s3"
+  source = "../modules/aggregation/s3"
   env    = local.env
 }
 
 module "aggregation_iam_role" {
-  source = "../modules/aws/aggregation/iam_role"
+  source = "../modules/aggregation/iam_role"
   env    = local.env
 }
 
@@ -101,7 +101,7 @@ module "ec2_bastion" {
 }
 
 module "aggregation_ecr" {
-  source = "../modules/aws/aggregation/ecr"
+  source = "../modules/aggregation/ecr"
   env    = local.env
 }
 
@@ -154,7 +154,7 @@ module "cloudfront_kirara" {
 }
 
 module "aggregation_lambda" {
-  source = "../modules/aws/aggregation/lambda"
+  source = "../modules/aggregation/lambda"
   env    = local.env
   slack_command_executor = {
     role_arn        = module.aggregation_iam_role.role_arn_slack_command_executor
