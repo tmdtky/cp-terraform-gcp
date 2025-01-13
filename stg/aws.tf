@@ -153,12 +153,12 @@ module "cloudfront_kirara" {
   }
 }
 
-module "aggregation_lambda" {
-  source = "../modules/aggregation/lambda"
-  env    = local.env
-  slack_command_executor = {
-    role_arn        = module.aggregation_iam_role.role_arn_slack_command_executor
-    image_uri       = module.aggregation_ecr.arn_slack_command_executor
-    slack_bot_token = var.slack_bot_token
-  }
-}
+# module "aggregation_lambda" {
+#   source = "../modules/aggregation/lambda"
+#   env    = local.env
+#   slack_command_executor = {
+#     role_arn        = module.aggregation_iam_role.role_arn_slack_command_executor
+#     image_uri       = module.aggregation_ecr.arn_slack_command_executor
+#     slack_bot_token = var.slack_bot_token
+#   }
+# }
