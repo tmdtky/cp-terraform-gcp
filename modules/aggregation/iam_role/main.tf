@@ -1,4 +1,72 @@
 /************************************************************
+IAMスイッチロール ReadOnlyAccess
+************************************************************/
+resource "aws_iam_role" "read_only" {
+  count = var.allowed_read_only_account_ids != [] ? 1 : 0
+  name  = "read-only-role-${var.env}"
+  assume_role_policy = jsonencode(
+    {
+      "Version" : "2012-10-17",
+      "Statement" : [
+        {
+          "Effect" : "Allow",
+          "Principal" : {
+            "AWS" : [
+              for account_id in var.allowed_read_only_account_ids : "arn:aws:iam::${account_id}:root"
+            ]
+          },
+          "Action" : "sts:AssumeRole",
+          "Condition" : {
+            "Bool" : {
+              "aws:MultiFactorAuthPresent" : "true"
+            }
+          }
+        }
+      ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "read_only" {
+  count      = var.allowed_read_only_account_ids != [] ? 1 : 0
+  role       = aws_iam_role.read_only[0].name
+  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+}
+
+/************************************************************
+IAMスイッチロール PowerUserAccess
+************************************************************/
+resource "aws_iam_role" "power_user" {
+  count = var.allowed_power_user_account_ids != [] ? 1 : 0
+  name  = "power-user-role-${var.env}"
+  assume_role_policy = jsonencode(
+    {
+      "Version" : "2012-10-17",
+      "Statement" : [
+        {
+          "Effect" : "Allow",
+          "Principal" : {
+            "AWS" : [
+              for account_id in var.allowed_power_user_account_ids : "arn:aws:iam::${account_id}:root"
+            ]
+          },
+          "Action" : "sts:AssumeRole",
+          "Condition" : {
+            "Bool" : {
+              "aws:MultiFactorAuthPresent" : "true"
+            }
+          }
+        }
+      ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "power_user" {
+  count      = var.allowed_power_user_account_ids != [] ? 1 : 0
+  role       = aws_iam_role.power_user[0].name
+  policy_arn = "arn:aws:iam::aws:policy/PowerUserAccess"
+}
+
+/************************************************************
 EC2 bastion
 ************************************************************/
 resource "aws_iam_role" "cp_bastion" {

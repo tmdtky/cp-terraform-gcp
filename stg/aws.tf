@@ -88,6 +88,10 @@ module "aggregation_s3" {
 module "aggregation_iam_role" {
   source = "../modules/aggregation/iam_role"
   env    = local.env
+  // ReadOnlyAccessロールにアクセスできるアカウントID
+  allowed_read_only_account_ids = []
+  // PowerUserAccessロールにアクセスできるアカウントID
+  allowed_power_user_account_ids = []
 }
 
 module "ec2_bastion" {

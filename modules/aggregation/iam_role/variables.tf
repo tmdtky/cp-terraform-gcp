@@ -1,1 +1,3 @@
 variable "env" {}
+variable "allowed_read_only_account_ids" {}
+variable "allowed_power_user_account_ids" {}
