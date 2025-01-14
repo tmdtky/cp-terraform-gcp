@@ -17,6 +17,11 @@ resource "aws_iam_role" "read_only" {
           },
           "Action" : "sts:AssumeRole",
           "Condition" : {
+            "ArnLike" : {
+              "aws:PrincipalArn" : [
+                for account_id in var.allowed_read_only_account_ids : "arn:aws:iam::${account_id}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_*"
+              ]
+            },
             "Bool" : {
               "aws:MultiFactorAuthPresent" : "true"
             }
@@ -51,10 +56,13 @@ resource "aws_iam_role" "power_user" {
           },
           "Action" : "sts:AssumeRole",
           "Condition" : {
-            "StringLike" : {
+            "ArnLike" : {
               "aws:PrincipalArn" : [
                 for account_id in var.allowed_power_user_account_ids : "arn:aws:iam::${account_id}:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_*"
               ]
+            },
+            "Bool" : {
+              "aws:MultiFactorAuthPresent" : "true"
             }
           }
         }
