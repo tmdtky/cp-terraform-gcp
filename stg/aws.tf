@@ -92,7 +92,7 @@ module "aggregation_iam_role" {
   allowed_read_only_account_ids = []
   // PowerUserAccessロールにアクセスできるアカウントID
   allowed_power_user_account_ids = [
-    "225989359336", // ぐらめるstg
+    "225989359336", // ぐらめる
   ]
 }
 
@@ -160,16 +160,16 @@ module "cloudfront_kirara" {
 }
 
 module "rds" {
-  source                     = "../modules/aws/rds"
-  env                        = local.env
-  identifier                 = "cloud-pratica-${local.env}"
-  engine                     = "postgres"
-  family                     = "postgres16"
-  engine_version             = "16.3"
-  instance_class             = "db.t3.micro"
-  username                   = "postgres"
-  subnet_group_name          = "cp-db-subnet-group-${local.env}"
-  parameter_group_name       = "cp-db-parameter-group-${local.env}"
+  source               = "../modules/aws/rds"
+  env                  = local.env
+  identifier           = "cloud-pratica-${local.env}"
+  engine               = "postgres"
+  family               = "postgres16"
+  engine_version       = "16.3"
+  instance_class       = "db.t3.micro"
+  username             = "postgres"
+  subnet_group_name    = "cp-db-subnet-group-${local.env}"
+  parameter_group_name = "cp-db-parameter-group-${local.env}"
   security_group_ids = [
     module.aggregation_security_group.id_rds,
   ]
@@ -177,7 +177,7 @@ module "rds" {
     module.vpc.subnet[local.subnets.private_1a].id,
     module.vpc.subnet[local.subnets.private_1c].id,
   ]
-  multi_az      = false
+  multi_az = false
 }
 
 # module "aggregation_lambda" {

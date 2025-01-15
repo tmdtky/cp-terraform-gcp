@@ -2,7 +2,7 @@ variable "env" {
   type = string
 }
 variable "engine" {
-  type = string
+  type        = string
   description = "DBエンジン"
 }
 variable "subnet_group_name" {
