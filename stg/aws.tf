@@ -91,7 +91,9 @@ module "aggregation_iam_role" {
   // ReadOnlyAccessロールにアクセスできるアカウントID
   allowed_read_only_account_ids = []
   // PowerUserAccessロールにアクセスできるアカウントID
-  allowed_power_user_account_ids = [
+  allowed_power_user_account_ids = []
+  // AdministratorAccessロールにアクセスできるアカウントID
+  allowed_administrator_account_ids = [
     "225989359336", // ぐらめる
   ]
 }

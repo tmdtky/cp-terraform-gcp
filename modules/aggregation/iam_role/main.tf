@@ -55,6 +55,34 @@ resource "aws_iam_role_policy_attachment" "power_user" {
   role       = aws_iam_role.power_user[0].name
   policy_arn = "arn:aws:iam::aws:policy/PowerUserAccess"
 }
+/************************************************************
+IAMスイッチロール AdministratorAccess
+************************************************************/
+resource "aws_iam_role" "administrator" {
+  count = var.allowed_administrator_account_ids != [] ? 1 : 0
+  name  = "administrator-${var.env}"
+  assume_role_policy = jsonencode(
+    {
+      "Version" : "2012-10-17",
+      "Statement" : [
+        {
+          "Effect" : "Allow",
+          "Principal" : {
+            "AWS" : [
+              for account_id in var.allowed_administrator_account_ids : "arn:aws:iam::${account_id}:root"
+            ]
+          },
+          "Action" : "sts:AssumeRole",
+        }
+      ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "administrator" {
+  count      = var.allowed_administrator_account_ids != [] ? 1 : 0
+  role       = aws_iam_role.administrator[0].name
+  policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+}
 
 /************************************************************
 EC2 bastion
