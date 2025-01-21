@@ -4,8 +4,8 @@ module "kirara" {
 }
 
 module "cp_config" {
-  source     = "terraform-aws-modules/s3-bucket/aws"
-  bucket     = "cp-config-${var.env}"
+  source = "terraform-aws-modules/s3-bucket/aws"
+  bucket = "cp-config-${var.env}"
   versioning = {
     enabled = true
   }

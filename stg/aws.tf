@@ -85,6 +85,11 @@ module "aggregation_s3" {
   env    = local.env
 }
 
+module "aggregation_secrets_manager" {
+  source = "../modules/aggregation/secrets_manager"
+  env    = local.env
+}
+
 module "aggregation_iam_role" {
   source = "../modules/aggregation/iam_role"
   env    = local.env
