@@ -22,10 +22,10 @@ resource "aws_security_group" "alb" {
   vpc_id = var.vpc_id
 }
 
-resource "aws_security_group" "backend" {
-  name = "cp-backend-${var.env}"
+resource "aws_security_group" "slack_metrics_backend" {
+  name = "cp-slack-metrics-backend-${var.env}"
   tags = {
-    "Name" = "cp-backend-${var.env}"
+    "Name" = "cp-slack-metrics-backend-${var.env}"
   }
   ingress = [
     {
@@ -61,8 +61,8 @@ resource "aws_security_group" "db" {
       prefix_list_ids  = []
       protocol         = "tcp"
       security_groups = [
-        aws_security_group.backend.id,
         aws_security_group.bastion.id,
+        aws_security_group.slack_metrics_backend.id,
       ]
       self = false
     },

@@ -194,7 +194,17 @@ module "ecs_slack_metrics_backend" {
     name                         = "slack-metrics-backend-${local.env}"
     is_enable_container_insights = true
   }
-  services = []
+  services = [
+    {
+      name = "slack-metrics-api"
+      task_definition = module.aggregation_ecs_task_definition.task_definition_arn_slack_metrics
+      desired_count = 1
+      launch_type = "FARGATE"
+      security_group_ids = [
+        module.aggregation_security_group.id_slack_metrics_api,
+      ]
+    }
+  ]
 }
 
 module "aggregation_ecs_task_definition" {
