@@ -60,8 +60,8 @@ resource "aws_ecs_service" "service" {
 
   network_configuration {
     assign_public_ip = false
-    security_groups  = each.value.security_groups
-    subnets          = each.value.subnets
+    security_groups  = each.value.security_group_ids
+    subnets          = each.value.subnet_ids
   }
   dynamic "service_registries" {
     for_each = each.value.service_discovery_arn != null ? [each.value.service_discovery_arn] : []

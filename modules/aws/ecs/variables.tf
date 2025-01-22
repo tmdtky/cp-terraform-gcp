@@ -17,8 +17,8 @@ variable "services" {
       container_name   = string
       container_port   = number
     })))
-    security_groups                    = list(string)
-    subnets                            = list(string)
+    security_group_ids                 = list(string)
+    subnet_ids                         = list(string)
     deployment_maximum_percent         = number
     deployment_minimum_healthy_percent = number
     enable_execute_command             = bool

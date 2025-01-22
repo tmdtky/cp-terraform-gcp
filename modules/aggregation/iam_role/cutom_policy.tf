@@ -11,7 +11,7 @@ resource "aws_iam_policy" "secrets_manager_readonly" {
           "secretsmanager:GetSecretValue",
           "secretsmanager:DescribeSecret"
         ]
-        Effect = "Allow"
+        Effect   = "Allow"
         Resource = "*"
       }
     ]

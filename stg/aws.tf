@@ -196,13 +196,20 @@ module "ecs_slack_metrics_backend" {
   }
   services = [
     {
-      name = "slack-metrics-api"
-      task_definition = module.aggregation_ecs_task_definition.task_definition_arn_slack_metrics
-      desired_count = 1
-      launch_type = "FARGATE"
+      name            = "slack-metrics-api"
+      task_definition = module.aggregation_ecs_task_definition.arn_slack_metrics
+      desired_count   = 1
+      launch_type     = "FARGATE"
       security_group_ids = [
-        module.aggregation_security_group.id_slack_metrics_api,
+        module.aggregation_security_group.id_slack_metrics_backend
       ]
+      subnet_ids = [
+        module.vpc.subnet[local.subnets.private_1a].id,
+        module.vpc.subnet[local.subnets.private_1c].id,
+      ]
+      deployment_minimum_healthy_percent = 100
+      deployment_maximum_percent         = 200
+      enable_execute_command             = false
     }
   ]
 }
@@ -230,6 +237,6 @@ module "aggregation_ecs_task_definition" {
 
   // Secrets Manager for DB
   secrets_manager_arn_db_host_main_instance = module.aggregation_secrets_manager.arn_db_host_main_instance
-  secrets_manager_arn_db_user_operator = module.aggregation_secrets_manager.arn_db_user_operator
+  secrets_manager_arn_db_user_operator      = module.aggregation_secrets_manager.arn_db_user_operator
   secrets_manager_arn_db_user_slack_metrics = module.aggregation_secrets_manager.arn_db_user_slack_metrics
 }
