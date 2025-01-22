@@ -11,7 +11,7 @@ terraform {
 
 provider "aws" {
   region  = "ap-northeast-1"
-  profile = "cloud-pratica-terraform-stg"
+  profile = "cp-terraform-stg"
 
   default_tags {
     tags = {
@@ -22,7 +22,7 @@ provider "aws" {
 
 provider "aws" {
   region  = "us-east-1"
-  profile = "cloud-pratica-terraform-stg"
+  profile = "cp-terraform-stg"
   alias   = "us-east-1"
 
   default_tags {

@@ -5,3 +5,7 @@ output "arn_kirara_backend" {
 output "arn_db_migrator" {
   value = module.ecr_db_migrator.arn
 }
+
+output "arn_slack_metrics" {
+  value = module.ecr_slack_metrics.arn
+}
