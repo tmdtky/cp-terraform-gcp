@@ -1,10 +1,6 @@
 /************************************************************
 slack metrics
 ************************************************************/
-data "aws_ssm_parameter" "slack_metrics_image_tag" {
-  name = "image-tag-slack-metrics-${var.env}"
-}
-
 resource "aws_ecs_task_definition" "slack_metrics" {
   family                   = "slack-metrics-${var.env}"
   cpu                      = var.ecs_task_specs.slack_metrics.cpu
@@ -17,7 +13,7 @@ resource "aws_ecs_task_definition" "slack_metrics" {
   container_definitions = jsonencode([
     {
       name      = "slack-metrics-app"
-      image     = "${var.ecr_arn_slack_metrics}:${data.aws_ssm_parameter.slack_metrics_image_tag.value}"
+      image     = "${var.ecr_arn_slack_metrics}"
       essential = true
       portMappings = [
         {

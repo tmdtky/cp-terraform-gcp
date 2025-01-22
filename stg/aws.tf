@@ -90,6 +90,11 @@ module "aggregation_secrets_manager" {
   env    = local.env
 }
 
+module "aggregation_parameter_store" {
+  source = "../modules/aggregation/parameter_store"
+  env    = local.env
+}
+
 module "aggregation_iam_role" {
   source = "../modules/aggregation/iam_role"
   env    = local.env
@@ -227,10 +232,10 @@ module "aggregation_ecs_task_definition" {
   }
 
   // ECS Task Execution Role
-  ecs_task_execution_role_arn = module.aggregation_iam_role.role_arn_ecs_task_execution
+  ecs_task_execution_role_arn = "${module.aggregation_iam_role.role_arn_ecs_task_execution}"
 
   // ECR
-  ecr_arn_slack_metrics = module.aggregation_ecr.arn_slack_metrics
+  ecr_arn_slack_metrics = "${module.aggregation_ecr.arn_slack_metrics}:${module.aggregation_parameter_store.image_tag_slack_metrics}"
 
   // ECS Task Role
   ecs_task_role_arn_slack_metrics = module.aggregation_iam_role.role_arn_slack_metrics_backend
