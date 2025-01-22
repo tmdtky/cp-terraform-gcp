@@ -38,6 +38,7 @@ resource "aws_ecs_task_definition" "slack_metrics" {
       logConfiguration = {
         logDriver = "awslogs"
         options = {
+          awslogs-create-group  = "true"
           awslogs-group         = "/ecs/slack-metrics-${var.env}"
           awslogs-stream-prefix = "ecs"
           awslogs-region        = "ap-northeast-1"
