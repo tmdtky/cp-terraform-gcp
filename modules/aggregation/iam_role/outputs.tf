@@ -5,3 +5,11 @@ output "instance_profile_cp_bastion" {
 output "role_arn_cp_slack_command_executor" {
   value = aws_iam_role.cp_slack_command_executor.arn
 }
+
+output "role_arn_ecs_task_execution" {
+  value = aws_iam_role.ecs_task_execution.arn
+}
+
+output "role_arn_slack_metrics_backend" {
+  value = aws_iam_role.slack_metrics_backend.arn
+}

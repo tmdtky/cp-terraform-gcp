@@ -1,5 +1,8 @@
 
-resource "aws_ecs_task_definition" "slack_metrics_backend" {
+/************************************************************
+slack metrics
+************************************************************/
+resource "aws_ecs_task_definition" "slack_metrics" {
   family                   = "slack-metrics-${var.env}"
   cpu                      = var.ecs_task_specs.slack_metrics.cpu
   memory                   = var.ecs_task_specs.slack_metrics.memory
@@ -10,19 +13,19 @@ resource "aws_ecs_task_definition" "slack_metrics_backend" {
 
   container_definitions = jsonencode([
     {
-      name      = "app"
+      name      = "slack-metrics-app"
       image     = "${var.ecr_arn_slack_metrics}:latest"
       essential = true
       portMappings = [
         {
-          hostPort      = 80
+          hostPort      = 8080
           containerPort = 8080
         }
       ]
       secrets = [
         {
           name      = "POSTGRES_MAIN_HOST"
-          valueFrom = "${var.secrets_manager_arn_db_main_host}"
+          valueFrom = "${var.secrets_manager_arn_db_host_main_instance}"
         },
         {
           name      = "POSTGRES_MAIN_USER"
@@ -36,8 +39,7 @@ resource "aws_ecs_task_definition" "slack_metrics_backend" {
       logConfiguration = {
         logDriver = "awslogs"
         options = {
-          awslogs-create-log-group = "true"
-          awslogs-group            = "/ecs/slack-metrics-backend-${var.env}"
+          awslogs-group            = "/ecs/slack-metrics-${var.env}"
           awslogs-stream-prefix    = "ecs"
           awslogs-region           = "ap-southeast-1"
         }

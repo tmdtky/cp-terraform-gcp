@@ -197,12 +197,29 @@ module "ecs_slack_metrics_backend" {
   services = []
 }
 
-# module "aggregation_lambda" {
-#   source = "../modules/aggregation/lambda"
-#   env    = local.env
-#   slack_command_executor = {
-#     role_arn        = module.aggregation_iam_role.role_arn_slack_command_executor
-#     image_uri       = module.aggregation_ecr.arn_slack_command_executor
-#     slack_bot_token = var.slack_bot_token
-#   }
-# }
+module "aggregation_ecs_task_definition" {
+  source = "../modules/aggregation/ecs_task_definition"
+  env    = local.env
+
+  // ECS Task Specs
+  ecs_task_specs = {
+    slack_metrics = {
+      cpu    = 256
+      memory = 512
+    }
+  }
+
+  // ECS Task Execution Role
+  ecs_task_execution_role_arn = module.aggregation_iam_role.role_arn_ecs_task_execution
+
+  // ECR
+  ecr_arn_slack_metrics = module.aggregation_ecr.arn_slack_metrics
+
+  // ECS Task Role
+  ecs_task_role_arn_slack_metrics = module.aggregation_iam_role.role_arn_slack_metrics_backend
+
+  // Secrets Manager for DB
+  secrets_manager_arn_db_host_main_instance = module.aggregation_secrets_manager.arn_db_host_main_instance
+  secrets_manager_arn_db_user_operator = module.aggregation_secrets_manager.arn_db_user_operator
+  secrets_manager_arn_db_user_slack_metrics = module.aggregation_secrets_manager.arn_db_user_slack_metrics
+}
