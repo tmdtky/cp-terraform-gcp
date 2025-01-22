@@ -187,6 +187,16 @@ module "rds" {
   multi_az = false
 }
 
+module "ecs_slack_metrics_backend" {
+  source = "../modules/aws/ecs"
+  env    = local.env
+  cluster = {
+    name                         = "slack-metrics-backend-${local.env}"
+    is_enable_container_insights = true
+  }
+  services = []
+}
+
 # module "aggregation_lambda" {
 #   source = "../modules/aggregation/lambda"
 #   env    = local.env
