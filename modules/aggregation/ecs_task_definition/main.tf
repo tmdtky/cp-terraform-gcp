@@ -13,7 +13,7 @@ resource "aws_ecs_task_definition" "slack_metrics" {
   container_definitions = jsonencode([
     {
       name      = "slack-metrics-app"
-      image     = "${var.ecr_arn_slack_metrics}"
+      image     = "${var.ecr_url_slack_metrics}"
       essential = true
       portMappings = [
         {

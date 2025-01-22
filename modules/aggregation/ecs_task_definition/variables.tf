@@ -20,9 +20,9 @@ variable "secrets_manager_arn_db_user_operator" {}
 variable "secrets_manager_arn_db_user_slack_metrics" {}
 
 /************************************************************
-ECR
+ECR (imageタグを含むURL)
 ************************************************************/
-variable "ecr_arn_slack_metrics" {}
+variable "ecr_url_slack_metrics" {}
 
 /************************************************************
 ECS Task Role
