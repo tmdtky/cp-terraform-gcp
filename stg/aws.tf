@@ -215,6 +215,13 @@ module "ecs_slack_metrics_backend" {
       deployment_minimum_healthy_percent = 100
       deployment_maximum_percent         = 200
       enable_execute_command             = true
+      load_balancers = [
+        {
+          target_group_arn = module.aggregation_target_group.arn_slack_metrics_api
+          container_name   = "api"
+          container_port   = 8080
+        }
+      ]
     }
   ]
 }
@@ -253,7 +260,7 @@ module "alb_cp" {
   host_slack_metrics_api = local.slack_metrics_api_host
   certificate_arn        = module.acm_cloud_pratica_com_ap_northeast_1.arn
   security_group_ids = [
-    module.aggregation_security_group.id_alb
+    module.aggregation_security_group.id_alb_cp
   ]
   subnet_ids = [
     module.vpc.subnet[local.subnets.public_1a].id,

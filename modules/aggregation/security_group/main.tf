@@ -1,4 +1,4 @@
-resource "aws_security_group" "alb" {
+resource "aws_security_group" "alb_cp" {
   name = "cp-alb-${var.env}"
   tags = {
     "Name" = "cp-alb-${var.env}"
@@ -31,13 +31,13 @@ resource "aws_security_group" "slack_metrics_backend" {
     {
       description      = ""
       cidr_blocks      = []
-      from_port        = 80
-      to_port          = 80
+      from_port        = 8080
+      to_port          = 8080
       ipv6_cidr_blocks = []
       prefix_list_ids  = []
       protocol         = "tcp"
       security_groups = [
-        aws_security_group.alb.id,
+        aws_security_group.alb_cp.id,
       ]
       self = false
     },

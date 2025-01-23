@@ -14,13 +14,13 @@ resource "aws_lb_target_group" "target_group" {
 
   health_check {
     enabled             = true
-    healthy_threshold   = 5
-    interval            = 30
+    healthy_threshold   = 3
+    interval            = 10
     matcher             = var.health_check.matcher
     path                = var.health_check.path
     port                = "traffic-port"
     protocol            = "HTTP"
-    timeout             = 25
+    timeout             = 5
     unhealthy_threshold = 2
   }
 }
