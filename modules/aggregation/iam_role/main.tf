@@ -133,23 +133,13 @@ resource "aws_iam_role" "ecs_task_execution" {
 }
 
 resource "aws_iam_role_policy_attachment" "ecs_task_execution_s3" {
+  for_each = {
+    task_execution  = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+    secrets_manager = aws_iam_policy.secrets_manager_readonly.arn
+    s3              = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
+  }
   role       = aws_iam_role.ecs_task_execution.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
-}
-
-resource "aws_iam_role_policy_attachment" "ecs_task_execution_ecr" {
-  role       = aws_iam_role.ecs_task_execution.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
-}
-
-resource "aws_iam_role_policy_attachment" "ecs_task_execution_secrets_manager" {
-  role       = aws_iam_role.ecs_task_execution.name
-  policy_arn = aws_iam_policy.secrets_manager_readonly.arn
-}
-
-resource "aws_iam_role_policy_attachment" "ecs_task_execution_cloud_watch_log_group" {
-  role       = aws_iam_role.ecs_task_execution.name
-  policy_arn = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
+  policy_arn = each.value
 }
 
 /************************************************************
@@ -169,6 +159,15 @@ resource "aws_iam_role" "slack_metrics_backend" {
       }
     ]
   })
+}
+
+resource "aws_iam_role_policy_attachment" "slack_metrics_backend" {
+  for_each = {
+    cloud_watch = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
+    ssm_core    = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+  }
+  role       = aws_iam_role.slack_metrics_backend.name
+  policy_arn = each.value
 }
 
 /************************************************************
