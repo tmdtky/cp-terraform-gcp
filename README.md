@@ -33,7 +33,7 @@ tfenv use [version]
 │       │   ├── ecs
 │       │   ├── rds
 │       │   └── vpc
-│       └── unit // 単一のリソースを作成する場合に使用。ECR、NATなど
+│       └── unit // シンプルなリソースを作成する場合に使用(目安は2つ以下)。ECR、NATなど
 │           ├── acm
 │           ├── alb
 │           ├── ec2
