@@ -1,5 +1,5 @@
 module "vpc" {
-  source         = "../modules/aws/vpc"
+  source         = "../modules/aws/service/vpc"
   vpc_name       = "cloud-pratica-${local.env}"
   vpc_cidr_block = local.vpc_ip_cloud_pratica
   subnets = [
@@ -31,19 +31,19 @@ module "vpc" {
 }
 
 module "internet_gateway" {
-  source = "../modules/aws/internet_gateway"
+  source = "../modules/aws/unit/internet_gateway"
   name   = "cp-igw-${local.env}"
   vpc_id = module.vpc.id
 }
 
 module "nat_1a" {
-  source    = "../modules/aws/nat"
+  source    = "../modules/aws/unit/nat"
   name      = "cp-nat-1a-${local.env}"
   subnet_id = module.vpc.subnet[local.subnets.public_1a].id
 }
 
 module "route_table_private" {
-  source = "../modules/aws/route_table"
+  source = "../modules/aws/unit/route_table"
   name   = "cp-rtb-private-${local.env}"
   vpc_id = module.vpc.id
   subnet_ids = [
@@ -59,7 +59,7 @@ module "route_table_private" {
 }
 
 module "route_table_public" {
-  source = "../modules/aws/route_table"
+  source = "../modules/aws/unit/route_table"
   name   = "cp-rtb-public-${local.env}"
   vpc_id = module.vpc.id
   subnet_ids = [
@@ -74,29 +74,29 @@ module "route_table_public" {
   ]
 }
 
-module "aggregation_security_group" {
-  source = "../modules/aggregation/security_group"
+module "multiple_security_group" {
+  source = "../modules/aws/multiple/security_group"
   env    = local.env
   vpc_id = module.vpc.id
 }
 
-module "aggregation_s3" {
-  source = "../modules/aggregation/s3"
+module "multiple_s3" {
+  source = "../modules/aws/multiple/s3"
   env    = local.env
 }
 
-module "aggregation_secrets_manager" {
-  source = "../modules/aggregation/secrets_manager"
+module "multiple_secrets_manager" {
+  source = "../modules/aws/multiple/secrets_manager"
   env    = local.env
 }
 
-module "aggregation_parameter_store" {
-  source = "../modules/aggregation/parameter_store"
+module "multiple_parameter_store" {
+  source = "../modules/aws/multiple/parameter_store"
   env    = local.env
 }
 
-module "aggregation_iam_role" {
-  source = "../modules/aggregation/iam_role"
+module "multiple_iam_role" {
+  source = "../modules/aws/multiple/iam_role"
   env    = local.env
   // ReadOnlyAccessロールにアクセスできるアカウントID
   allowed_read_only_account_ids = []
@@ -109,22 +109,22 @@ module "aggregation_iam_role" {
 }
 
 module "ec2_bastion" {
-  source               = "../modules/aws/ec2"
+  source               = "../modules/aws/unit/ec2"
   name                 = "cp-bastion-${local.env}"
   subnet_id            = module.vpc.subnet[local.subnets.private_1a].id
-  iam_instance_profile = module.aggregation_iam_role.instance_profile_cp_bastion
+  iam_instance_profile = module.multiple_iam_role.instance_profile_cp_bastion
   security_group_ids = [
-    module.aggregation_security_group.id_bastion,
+    module.multiple_security_group.id_bastion,
   ]
 }
 
-module "aggregation_ecr" {
-  source = "../modules/aggregation/ecr"
+module "multiple_ecr" {
+  source = "../modules/aws/multiple/ecr"
   env    = local.env
 }
 
 module "acm_cloud_pratica_com_ap_northeast_1" {
-  source      = "../modules/aws/acm"
+  source      = "../modules/aws/unit/acm"
   domain_name = "*.stg.cloud-pratica.com"
   providers = {
     aws = aws
@@ -132,7 +132,7 @@ module "acm_cloud_pratica_com_ap_northeast_1" {
 }
 
 module "acm_cloud_pratica_com_us_east_1" {
-  source      = "../modules/aws/acm"
+  source      = "../modules/aws/unit/acm"
   domain_name = "*.stg.cloud-pratica.com"
   providers = {
     aws = aws.us-east-1
@@ -151,15 +151,15 @@ module "cloudfront_kirara" {
   create_origin_access_control = false
   origin = {
     s3_kirara = {
-      origin_id          = module.aggregation_s3.kirara.s3_bucket_id
-      domain_name        = module.aggregation_s3.kirara.s3_bucket_bucket_regional_domain_name
+      origin_id          = module.multiple_s3.kirara.s3_bucket_id
+      domain_name        = module.multiple_s3.kirara.s3_bucket_bucket_regional_domain_name
       condition_attempts = 3
       connection_timeout = 10
     }
   }
 
   default_cache_behavior = {
-    target_origin_id         = module.aggregation_s3.kirara.s3_bucket_id
+    target_origin_id         = module.multiple_s3.kirara.s3_bucket_id
     viewer_protocol_policy   = "https-only"
     cache_policy_id          = "08627262-05a9-4f76-9ded-b50ca2e3a84f" # Managed-Elemental-MediaPackage
     origin_request_policy_id = "59781a5b-3903-41f3-afcb-af62929ccde1" # CORS-CustomOrigin
@@ -172,7 +172,7 @@ module "cloudfront_kirara" {
 }
 
 module "rds" {
-  source               = "../modules/aws/rds"
+  source               = "../modules/aws/service/rds"
   env                  = local.env
   identifier           = "cloud-pratica-${local.env}"
   engine               = "postgres"
@@ -183,7 +183,7 @@ module "rds" {
   subnet_group_name    = "cp-db-subnet-group-${local.env}"
   parameter_group_name = "cp-db-parameter-group-${local.env}"
   security_group_ids = [
-    module.aggregation_security_group.id_rds,
+    module.multiple_security_group.id_rds,
   ]
   private_subnet_ids = [
     module.vpc.subnet[local.subnets.private_1a].id,
@@ -193,7 +193,7 @@ module "rds" {
 }
 
 module "ecs_slack_metrics_backend" {
-  source = "../modules/aggregation/ecs"
+  source = "../modules/aws/service/ecs"
   env    = local.env
   cluster = {
     name                      = "slack-metrics-backend-${local.env}"
@@ -202,11 +202,11 @@ module "ecs_slack_metrics_backend" {
   services = [
     {
       name            = "slack-metrics-api-${local.env}"
-      task_definition = module.aggregation_ecs_task_definition.arn_slack_metrics
+      task_definition = module.multiple_ecs_task_definition.arn_slack_metrics
       desired_count   = 1
       launch_type     = "FARGATE_SPOT"
       security_group_ids = [
-        module.aggregation_security_group.id_slack_metrics_backend
+        module.multiple_security_group.id_slack_metrics_backend
       ]
       subnet_ids = [
         module.vpc.subnet[local.subnets.private_1a].id,
@@ -217,7 +217,7 @@ module "ecs_slack_metrics_backend" {
       enable_execute_command             = true
       load_balancers = [
         {
-          target_group_arn = module.aggregation_target_group.arn_slack_metrics_api
+          target_group_arn = module.multiple_target_group.arn_slack_metrics_api
           container_name   = "api"
           container_port   = 8080
         }
@@ -226,8 +226,8 @@ module "ecs_slack_metrics_backend" {
   ]
 }
 
-module "aggregation_ecs_task_definition" {
-  source = "../modules/aggregation/ecs_task_definition"
+module "multiple_ecs_task_definition" {
+  source = "../modules/aws/multiple/ecs_task_definition"
   env    = local.env
 
   // ECS Task Specs
@@ -239,38 +239,39 @@ module "aggregation_ecs_task_definition" {
   }
 
   // ECS Task Execution Role
-  ecs_task_execution_role_arn = module.aggregation_iam_role.role_arn_ecs_task_execution
+  ecs_task_execution_role_arn = module.multiple_iam_role.role_arn_ecs_task_execution
 
   // ECR
-  ecr_url_slack_metrics = "${module.aggregation_ecr.url_slack_metrics}:${module.aggregation_parameter_store.image_tag_slack_metrics}"
+  ecr_url_slack_metrics = "${module.multiple_ecr.url_slack_metrics}:${module.multiple_parameter_store.image_tag_slack_metrics}"
 
   // ECS Task Role
-  ecs_task_role_arn_slack_metrics = module.aggregation_iam_role.role_arn_slack_metrics_backend
+  ecs_task_role_arn_slack_metrics = module.multiple_iam_role.role_arn_slack_metrics_backend
 
   // S3
-  arn_cp_config_bucket = module.aggregation_s3.arn_cp_config_bucket
+  arn_cp_config_bucket = module.multiple_s3.arn_cp_config_bucket
 
   // Secrets Manager for DB
-  secrets_manager_arn_db_main_instance = module.aggregation_secrets_manager.arn_db_main_instance
+  secrets_manager_arn_db_main_instance = module.multiple_secrets_manager.arn_db_main_instance
 }
 
 module "alb_cp" {
-  source                 = "../modules/aggregation/alb_cp"
+  source                 = "../modules/aws/custom/alb_cp"
   env                    = local.env
   host_slack_metrics_api = local.slack_metrics_api_host
   certificate_arn        = module.acm_cloud_pratica_com_ap_northeast_1.arn
   security_group_ids = [
-    module.aggregation_security_group.id_alb_cp
+    module.multiple_security_group.id_alb_cp
   ]
   subnet_ids = [
     module.vpc.subnet[local.subnets.public_1a].id,
     module.vpc.subnet[local.subnets.public_1c].id,
   ]
-  target_group_arn_slack_metrics_api = module.aggregation_target_group.arn_slack_metrics_api
+  target_group_arn_slack_metrics_api = module.multiple_target_group.arn_slack_metrics_api
 }
 
-module "aggregation_target_group" {
-  source = "../modules/aggregation/target_group"
+module "multiple_target_group" {
+  source = "../modules/aws/multiple/target_group"
   env    = local.env
   vpc_id = module.vpc.id
 }
+

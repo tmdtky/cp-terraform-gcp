@@ -1,5 +1,5 @@
 module "slack_metrics_api" {
-  source = "../../aws/target_group/http"
+  source = "../../unit/target_group/http"
 
   vpc_id = var.vpc_id
   name   = "slack-metrics-api-${var.env}"

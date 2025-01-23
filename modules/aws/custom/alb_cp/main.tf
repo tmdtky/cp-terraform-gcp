@@ -1,6 +1,6 @@
 
 module "alb" {
-  source = "../../aws/alb/alb"
+  source = "../../unit/alb"
 
   name               = "cp-alb-${var.env}"
   security_group_ids = var.security_group_ids
@@ -8,7 +8,7 @@ module "alb" {
 }
 
 module "lister_https" {
-  source                   = "../../aws/alb/listener/https"
+  source                   = "../../service/alb_listener/https"
   load_balancer_arn        = module.alb.arn
   certificate_arn          = var.certificate_arn
   default_target_group_arn = var.target_group_arn_slack_metrics_api
