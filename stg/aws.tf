@@ -204,7 +204,7 @@ module "ecs_slack_metrics_backend" {
       name            = "slack-metrics-api"
       task_definition = module.aggregation_ecs_task_definition.arn_slack_metrics
       desired_count   = 1
-      launch_type     = "FARGATE"
+      launch_type     = "FARGATE_SPOT"
       security_group_ids = [
         module.aggregation_security_group.id_slack_metrics_backend
       ]

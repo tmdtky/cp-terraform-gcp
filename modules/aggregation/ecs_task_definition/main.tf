@@ -41,6 +41,13 @@ resource "aws_ecs_task_definition" "slack_metrics" {
           value = "${var.arn_cp_config_bucket}/slack-metrics-${var.env}.env"
         }
       ]
+      healthCheck = {
+        command     = ["CMD-SHELL", "curl -f http://localhost:8080/api/health || exit 1"]
+        interval    = 30
+        timeout     = 5
+        startPeriod = 0
+        retries     = 3
+      }
       logConfiguration = {
         logDriver = "awslogs"
         options = {
