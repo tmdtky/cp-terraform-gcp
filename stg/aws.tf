@@ -248,7 +248,7 @@ module "aggregation_ecs_task_definition" {
 }
 
 module "alb" {
-  source = "../modules/alb"
+  source = "../modules/aws/alb"
   name   = "cp-alb-${local.env}"
   security_group_ids = [
     module.aggregation_security_group.id_alb
@@ -257,4 +257,10 @@ module "alb" {
     module.vpc.subnet[local.subnets.public_1a].id,
     module.vpc.subnet[local.subnets.public_1c].id,
   ]
+}
+
+module "aggregation_target_group" {
+  source = "../modules/aggregation/target_group"
+  env    = local.env
+  vpc_id = module.vpc.id
 }
