@@ -241,7 +241,5 @@ module "aggregation_ecs_task_definition" {
   ecs_task_role_arn_slack_metrics = module.aggregation_iam_role.role_arn_slack_metrics_backend
 
   // Secrets Manager for DB
-  secrets_manager_arn_db_host_main_instance = module.aggregation_secrets_manager.arn_db_host_main_instance
-  secrets_manager_arn_db_user_operator      = module.aggregation_secrets_manager.arn_db_user_operator
-  secrets_manager_arn_db_user_slack_metrics = module.aggregation_secrets_manager.arn_db_user_slack_metrics
+  secrets_manager_arn_db_main_instance = module.aggregation_secrets_manager.arn_db_main_instance
 }

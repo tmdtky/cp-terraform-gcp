@@ -24,15 +24,15 @@ resource "aws_ecs_task_definition" "slack_metrics" {
       secrets = [
         {
           name      = "POSTGRES_MAIN_HOST"
-          valueFrom = "${var.secrets_manager_arn_db_host_main_instance}"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:host::"
         },
         {
           name      = "POSTGRES_MAIN_USER"
-          valueFrom = "${var.secrets_manager_arn_db_user_slack_metrics}:user::"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:operator_user::"
         },
         {
           name      = "POSTGRES_MAIN_PASSWORD"
-          valueFrom = "${var.secrets_manager_arn_db_user_slack_metrics}:password::"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:operator_password::"
         },
       ]
       logConfiguration = {
