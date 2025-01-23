@@ -2,7 +2,7 @@
 slack metrics
 ************************************************************/
 resource "aws_ecs_task_definition" "slack_metrics" {
-  family                   = "slack-metrics-${var.env}"
+  family                   = "slack-metrics-api-${var.env}"
   cpu                      = var.ecs_task_specs.slack_metrics.cpu
   memory                   = var.ecs_task_specs.slack_metrics.memory
   execution_role_arn       = var.ecs_task_execution_role_arn
@@ -12,7 +12,7 @@ resource "aws_ecs_task_definition" "slack_metrics" {
 
   container_definitions = jsonencode([
     {
-      name      = "slack-metrics-app"
+      name      = "api"
       image     = "${var.ecr_url_slack_metrics}"
       essential = true
       portMappings = [
@@ -52,7 +52,7 @@ resource "aws_ecs_task_definition" "slack_metrics" {
         logDriver = "awslogs"
         options = {
           awslogs-create-group  = "true"
-          awslogs-group         = "/ecs/slack-metrics-${var.env}"
+          awslogs-group         = "/ecs/slack-metrics-api-${var.env}"
           awslogs-stream-prefix = "ecs"
           awslogs-region        = "ap-northeast-1"
         }

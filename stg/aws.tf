@@ -201,7 +201,7 @@ module "ecs_slack_metrics_backend" {
   }
   services = [
     {
-      name            = "slack-metrics-api"
+      name            = "slack-metrics-api-${local.env}"
       task_definition = module.aggregation_ecs_task_definition.arn_slack_metrics
       desired_count   = 1
       launch_type     = "FARGATE_SPOT"
@@ -214,7 +214,7 @@ module "ecs_slack_metrics_backend" {
       ]
       deployment_minimum_healthy_percent = 100
       deployment_maximum_percent         = 200
-      enable_execute_command             = false
+      enable_execute_command             = true
     }
   ]
 }

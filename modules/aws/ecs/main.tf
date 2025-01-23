@@ -22,7 +22,7 @@ resource "aws_ecs_cluster" "cluster" {
 resource "aws_ecs_service" "service" {
   for_each = { for s in var.services : s.name => s }
 
-  name                               = "${var.env}-${each.value.name}-service"
+  name                               = each.value.name
   cluster                            = aws_ecs_cluster.cluster.arn
   deployment_maximum_percent         = each.value.deployment_maximum_percent
   deployment_minimum_healthy_percent = each.value.deployment_minimum_healthy_percent
