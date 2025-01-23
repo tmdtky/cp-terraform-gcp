@@ -8,8 +8,9 @@ locals {
     private_1a = "private-subnet-1a-${local.env}"
     private_1c = "private-subnet-1c-${local.env}"
   }
-  base_host   = "stg.cloud-pratica.com"
-  kirara_host = "kirara.${local.base_host}"
+  base_host              = "stg.cloud-pratica.com"
+  kirara_host            = "kirara.${local.base_host}"
+  slack_metrics_api_host = "sm-api.${local.base_host}"
 }
 
 /************************************************************

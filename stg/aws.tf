@@ -247,9 +247,11 @@ module "aggregation_ecs_task_definition" {
   secrets_manager_arn_db_main_instance = module.aggregation_secrets_manager.arn_db_main_instance
 }
 
-module "alb" {
-  source = "../modules/aws/alb"
-  name   = "cp-alb-${local.env}"
+module "aggregation_alb" {
+  source                 = "../modules/aggregation/alb_main"
+  env                    = local.env
+  host_slack_metrics_api = local.slack_metrics_api_host
+  certificate_arn        = module.acm_cloud_pratica_com_ap_northeast_1.arn
   security_group_ids = [
     module.aggregation_security_group.id_alb
   ]
@@ -257,6 +259,7 @@ module "alb" {
     module.vpc.subnet[local.subnets.public_1a].id,
     module.vpc.subnet[local.subnets.public_1c].id,
   ]
+  target_group_arn_slack_metrics_api = module.aggregation_target_group.arn_slack_metrics_api
 }
 
 module "aggregation_target_group" {
