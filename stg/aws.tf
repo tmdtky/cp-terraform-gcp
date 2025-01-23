@@ -246,3 +246,15 @@ module "aggregation_ecs_task_definition" {
   // Secrets Manager for DB
   secrets_manager_arn_db_main_instance = module.aggregation_secrets_manager.arn_db_main_instance
 }
+
+module "alb" {
+  source = "../modules/alb"
+  name   = "cp-alb-${local.env}"
+  security_group_ids = [
+    module.aggregation_security_group.id_alb
+  ]
+  subnet_ids = [
+    module.vpc.subnet[local.subnets.public_1a].id,
+    module.vpc.subnet[local.subnets.public_1c].id,
+  ]
+}
