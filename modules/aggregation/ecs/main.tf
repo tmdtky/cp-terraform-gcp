@@ -9,7 +9,7 @@ resource "aws_ecs_cluster" "cluster" {
 
   setting {
     name  = "containerInsights"
-    value = var.cluster.is_enable_container_insights ? "enabled" : "disabled"
+    value = var.cluster.enable_container_insights ? "enabled" : "disabled"
   }
 
   lifecycle {

@@ -13,4 +13,3 @@ module "lister_https" {
   certificate_arn          = var.certificate_arn
   default_target_group_arn = var.target_group_arn_slack_metrics_api
 }
-

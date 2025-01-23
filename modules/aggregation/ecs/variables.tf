@@ -1,8 +1,8 @@
 variable "env" {}
 variable "cluster" {
   type = object({
-    name                         = string
-    is_enable_container_insights = bool
+    name                      = string
+    enable_container_insights = bool
   })
 }
 

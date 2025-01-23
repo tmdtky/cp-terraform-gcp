@@ -193,11 +193,11 @@ module "rds" {
 }
 
 module "ecs_slack_metrics_backend" {
-  source = "../modules/aws/ecs"
+  source = "../modules/aggregation/ecs"
   env    = local.env
   cluster = {
-    name                         = "slack-metrics-backend-${local.env}"
-    is_enable_container_insights = true
+    name                      = "slack-metrics-backend-${local.env}"
+    enable_container_insights = true
   }
   services = [
     {
@@ -247,8 +247,8 @@ module "aggregation_ecs_task_definition" {
   secrets_manager_arn_db_main_instance = module.aggregation_secrets_manager.arn_db_main_instance
 }
 
-module "aggregation_alb" {
-  source                 = "../modules/aggregation/alb_main"
+module "alb_cp" {
+  source                 = "../modules/aggregation/alb_cp"
   env                    = local.env
   host_slack_metrics_api = local.slack_metrics_api_host
   certificate_arn        = module.acm_cloud_pratica_com_ap_northeast_1.arn
