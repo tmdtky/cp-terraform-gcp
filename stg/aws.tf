@@ -240,6 +240,9 @@ module "aggregation_ecs_task_definition" {
   // ECS Task Role
   ecs_task_role_arn_slack_metrics = module.aggregation_iam_role.role_arn_slack_metrics_backend
 
+  // S3
+  arn_cp_config_bucket = module.aggregation_s3.arn_cp_config_bucket
+
   // Secrets Manager for DB
   secrets_manager_arn_db_main_instance = module.aggregation_secrets_manager.arn_db_main_instance
 }
