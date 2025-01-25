@@ -192,6 +192,11 @@ module "rds" {
   multi_az = false
 }
 
+module "ses" {
+  source = "../modules/aws/service/ses"
+  domain = "${local.env}.cloud-pratica.com"
+}
+
 module "ecs_slack_metrics_backend" {
   source = "../modules/aws/service/ecs"
   env    = local.env
