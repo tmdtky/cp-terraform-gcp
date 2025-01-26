@@ -1,12 +1,14 @@
+// SES ID
 resource "aws_ses_domain_identity" "main" {
   domain = var.domain
 }
 
-
+// SES DKIM
 resource "aws_ses_domain_dkim" "main" {
   domain = aws_ses_domain_identity.main.domain
 }
 
+// Route53 Record for SES DKIM
 resource "aws_route53_record" "main_amazonses_dkim_record" {
   count   = 3
   zone_id = data.aws_route53_zone.main.zone_id
@@ -20,11 +22,13 @@ data "aws_route53_zone" "main" {
   name = var.domain
 }
 
+// SES Mail From
 resource "aws_ses_domain_mail_from" "main" {
   domain           = aws_ses_domain_identity.main.domain
   mail_from_domain = "mail.${aws_ses_domain_identity.main.domain}"
 }
 
+// Route53 Record for SES Mail From MX
 resource "aws_route53_record" "main_ses_domain_mail_from_mx" {
   zone_id = data.aws_route53_zone.main.zone_id
   name    = var.mail_from_domain_prefix
@@ -33,6 +37,7 @@ resource "aws_route53_record" "main_ses_domain_mail_from_mx" {
   records = ["10 feedback-smtp.${var.region}.amazonses.com"]
 }
 
+// Route53 Record for SES Mail From TXT
 resource "aws_route53_record" "main_ses_domain_mail_from_txt" {
   zone_id = data.aws_route53_zone.main.zone_id
   name    = var.mail_from_domain_prefix
