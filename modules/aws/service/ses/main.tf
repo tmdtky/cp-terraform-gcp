@@ -54,3 +54,21 @@ resource "aws_route53_record" "main_ses_domain_dmarc_record" {
   ttl     = "300"
   records = ["v=DMARC1; p=none;"]
 }
+
+// SES Configuration Set
+resource "aws_ses_configuration_set" "main" {
+  name                       = "my-first-configuration-set"
+  reputation_metrics_enabled = true
+}
+
+//resource "aws_ses_event_destination" "kinesis" {
+//  name                   = "event-to-kinesis"
+//  configuration_set_name = aws_ses_configuration_set.main.name
+//  enabled                = true
+//  matching_types         = ["bounce", "send"]
+//
+//  kinesis_destination {
+//    stream_arn = aws_kinesis_firehose_delivery_stream.example.arn
+//    role_arn   = aws_iam_role.example.arn
+//  }
+//}
