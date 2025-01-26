@@ -193,8 +193,10 @@ module "rds" {
 }
 
 module "ses" {
-  source = "../modules/aws/service/ses"
-  domain = "${local.env}.cloud-pratica.com"
+  source                  = "../modules/aws/service/ses"
+  region                  = "ap-northeast-1"
+  domain                  = "${local.env}.cloud-pratica.com"
+  mail_from_domain_prefix = "mail"
 }
 
 module "ecs_slack_metrics_backend" {
