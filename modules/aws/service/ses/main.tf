@@ -45,3 +45,12 @@ resource "aws_route53_record" "main_ses_domain_mail_from_txt" {
   ttl     = "300"
   records = ["v=spf1 include:amazonses.com ~all"]
 }
+
+// Route53 Record for SES DMARC
+resource "aws_route53_record" "main_ses_domain_dmarc_record" {
+  zone_id = data.aws_route53_zone.main.zone_id
+  name    = "_dmarc"
+  type    = "TXT"
+  ttl     = "300"
+  records = ["v=DMARC1; p=none;"]
+}
