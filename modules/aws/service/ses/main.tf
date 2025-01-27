@@ -61,19 +61,34 @@ resource "aws_ses_configuration_set" "main" {
   reputation_metrics_enabled = true
 }
 
-//resource "aws_ses_event_destination" "firehose" {
-//  name                   = "event-to-firehose"
-//  configuration_set_name = aws_ses_configuration_set.main.name
-//  enabled                = true
-//  matching_types         = ["bounce", "send"]
-//
-//  kinesis_destination {
-//    stream_arn = aws_kinesis_firehose_delivery_stream.example.arn
-//    role_arn   = aws_iam_role.example.arn
-//  }
-//}
+// SES Event Destination
+resource "aws_ses_event_destination" "main" {
+  name                   = "evnet-to-firehose"
+  configuration_set_name = aws_ses_configuration_set.main.name
+  enabled                = true
+  matching_types = [
+    "bounce",
+    "send",
+    "click",
+    "complaint",
+    "delivery",
+    "open",
+    "reject",
+    "renderingFailure",
+  ]
 
-// Firehose
+  kinesis_destination {
+    stream_arn = aws_kinesis_firehose_delivery_stream.main.arn
+    role_arn   = data.aws_iam_role.ses_configuration_set_role.arn
+  }
+}
+
+// IAM Role of SES Configuration Set
+data "aws_iam_role" "ses_configuration_set_role" {
+  name = "SES_Configuration_Sets"
+}
+
+// Firehose for SES Log
 resource "aws_kinesis_firehose_delivery_stream" "main" {
   name        = "PUT-S3-BMUfQ"
   destination = "extended_s3"
@@ -94,6 +109,7 @@ resource "aws_kinesis_firehose_delivery_stream" "main" {
   }
 }
 
+// IAM Role of Firehose for SES Log
 data "aws_iam_role" "ses_log_firehose_role" {
   name = "KinesisFirehoseServiceRole-PUT-S3-B-ap-northeast-1-1737038295355"
 }
