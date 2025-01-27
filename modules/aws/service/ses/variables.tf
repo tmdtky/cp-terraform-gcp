@@ -3,6 +3,11 @@ variable "region" {
   description = "リージョン"
 }
 
+variable "env" {
+  type        = string
+  description = "環境"
+}
+
 variable "domain" {
   type        = string
   description = "SESドメイン名"

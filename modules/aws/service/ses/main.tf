@@ -61,8 +61,8 @@ resource "aws_ses_configuration_set" "main" {
   reputation_metrics_enabled = true
 }
 
-//resource "aws_ses_event_destination" "kinesis" {
-//  name                   = "event-to-kinesis"
+//resource "aws_ses_event_destination" "firehose" {
+//  name                   = "event-to-firehose"
 //  configuration_set_name = aws_ses_configuration_set.main.name
 //  enabled                = true
 //  matching_types         = ["bounce", "send"]
@@ -72,3 +72,14 @@ resource "aws_ses_configuration_set" "main" {
 //    role_arn   = aws_iam_role.example.arn
 //  }
 //}
+
+// Firehose
+//resource "aws_kinesis_firehose_delivery_stream" "main" {
+//  name        = "ses-firehose-${var.domain}"
+//  destination = "s3"
+//}
+
+// S3 Bucket
+resource "aws_s3_bucket" "main" {
+  bucket = "cp-ses-log-${var.env}"
+}
