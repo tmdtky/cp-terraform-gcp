@@ -74,12 +74,31 @@ resource "aws_ses_configuration_set" "main" {
 //}
 
 // Firehose
-//resource "aws_kinesis_firehose_delivery_stream" "main" {
-//  name        = "ses-firehose-${var.domain}"
-//  destination = "s3"
-//}
+resource "aws_kinesis_firehose_delivery_stream" "main" {
+  name        = "PUT-S3-BMUfQ"
+  destination = "extended_s3"
 
-// S3 Bucket
+  extended_s3_configuration {
+    custom_time_zone    = "Asia/Tokyo"
+    error_output_prefix = "error/{firehose:error-output-type}/"
+    role_arn            = data.aws_iam_role.ses_log_firehose_role.arn
+    bucket_arn          = aws_s3_bucket.main.arn
+
+    processing_configuration {
+      enabled = "false"
+    }
+  }
+
+  server_side_encryption {
+    enabled = true
+  }
+}
+
+data "aws_iam_role" "ses_log_firehose_role" {
+  name = "KinesisFirehoseServiceRole-PUT-S3-B-ap-northeast-1-1737038295355"
+}
+
+// S3 Bucket for SES Log
 resource "aws_s3_bucket" "main" {
   bucket = "cp-ses-log-${var.env}"
 }
