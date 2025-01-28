@@ -192,14 +192,6 @@ module "rds" {
   multi_az = false
 }
 
-module "ses" {
-  source                  = "../modules/aws/service/ses"
-  region                  = "ap-northeast-1"
-  env                     = local.env
-  domain                  = "${local.env}.cloud-pratica.com"
-  mail_from_domain_prefix = "mail"
-}
-
 module "ecs_slack_metrics_backend" {
   source = "../modules/aws/service/ecs"
   env    = local.env
@@ -283,3 +275,10 @@ module "multiple_target_group" {
   vpc_id = module.vpc.id
 }
 
+module "ses" {
+  source                  = "../modules/aws/custom/ses"
+  region                  = "ap-northeast-1"
+  env                     = local.env
+  domain                  = "${local.env}.cloud-pratica.com"
+  mail_from_domain_prefix = "mail"
+}
