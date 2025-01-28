@@ -19,5 +19,5 @@ output "role_arn_ses_configuration_set" {
 }
 
 output "role_arn_ses_log_firehose" {
-  value = data.aws_iam_role.ses_log_firehose_role.arn
+  value = aws_iam_role.ses_log_firehose.arn
 }
