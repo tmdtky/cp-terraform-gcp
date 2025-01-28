@@ -57,13 +57,13 @@ resource "aws_route53_record" "main_ses_domain_dmarc_record" {
 
 // SES Configuration Set
 resource "aws_ses_configuration_set" "main" {
-  name                       = "my-first-configuration-set"
+  name                       = "cp-ses-configuration-set-${var.env}"
   reputation_metrics_enabled = true
 }
 
 // SES Event Destination
 resource "aws_ses_event_destination" "main" {
-  name                   = "evnet-to-firehose"
+  name                   = "cp-ses-event-destination-${var.env}"
   configuration_set_name = aws_ses_configuration_set.main.name
   enabled                = true
   matching_types = [
@@ -90,7 +90,7 @@ data "aws_iam_role" "ses_configuration_set_role" {
 
 // Firehose for SES Log
 resource "aws_kinesis_firehose_delivery_stream" "main" {
-  name        = "PUT-S3-BMUfQ"
+  name        = "cp-ses-log-${var.env}"
   destination = "extended_s3"
 
   extended_s3_configuration {
