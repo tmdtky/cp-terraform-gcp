@@ -79,13 +79,8 @@ resource "aws_ses_event_destination" "main" {
 
   kinesis_destination {
     stream_arn = aws_kinesis_firehose_delivery_stream.main.arn
-    role_arn   = data.aws_iam_role.ses_configuration_set_role.arn
+    role_arn   = var.ses_configuration_set_role_arn
   }
-}
-
-// IAM Role of SES Configuration Set
-data "aws_iam_role" "ses_configuration_set_role" {
-  name = "SES_Configuration_Sets"
 }
 
 // Firehose for SES Log
@@ -96,7 +91,7 @@ resource "aws_kinesis_firehose_delivery_stream" "main" {
   extended_s3_configuration {
     custom_time_zone    = "Asia/Tokyo"
     error_output_prefix = "error/{firehose:error-output-type}/"
-    role_arn            = data.aws_iam_role.ses_log_firehose_role.arn
+    role_arn            = var.ses_log_firehose_role_arn
     bucket_arn          = aws_s3_bucket.main.arn
 
     processing_configuration {
@@ -107,11 +102,6 @@ resource "aws_kinesis_firehose_delivery_stream" "main" {
   server_side_encryption {
     enabled = true
   }
-}
-
-// IAM Role of Firehose for SES Log
-data "aws_iam_role" "ses_log_firehose_role" {
-  name = "KinesisFirehoseServiceRole-PUT-S3-B-ap-northeast-1-1737038295355"
 }
 
 // S3 Bucket for SES Log

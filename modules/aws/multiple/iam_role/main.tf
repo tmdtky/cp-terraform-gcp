@@ -188,3 +188,17 @@ resource "aws_iam_role" "cp_slack_command_executor" {
     ]
   })
 }
+
+/************************************************************
+SES Configuration Set
+************************************************************/
+data "aws_iam_role" "ses_configuration_set_role" {
+  name = "SES_Configuration_Sets"
+}
+
+/************************************************************
+Firehose for SES Log
+************************************************************/
+data "aws_iam_role" "ses_log_firehose_role" {
+  name = "KinesisFirehoseServiceRole-PUT-S3-B-ap-northeast-1-1737038295355"
+}

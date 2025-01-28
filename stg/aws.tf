@@ -281,4 +281,10 @@ module "ses" {
   env                     = local.env
   domain                  = "${local.env}.cloud-pratica.com"
   mail_from_domain_prefix = "mail"
+
+  // SES Configuration Set
+  ses_configuration_set_role_arn = module.multiple_iam_role.role_arn_ses_configuration_set
+
+  // Firehose for SES Log
+  ses_log_firehose_role_arn = module.multiple_iam_role.role_arn_ses_log_firehose
 }
