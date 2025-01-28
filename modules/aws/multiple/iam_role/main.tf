@@ -192,8 +192,52 @@ resource "aws_iam_role" "cp_slack_command_executor" {
 /************************************************************
 SES Configuration Set
 ************************************************************/
-data "aws_iam_role" "ses_configuration_set_role" {
+resource "aws_iam_role" "ses_configuration_set" {
   name = "SES_Configuration_Sets"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "ses.amazonaws.com"
+        }
+        Condition = {
+          StringEquals = {
+            "AWS:SourceArn"     = "arn:aws:ses:ap-northeast-1:043309350350:configuration-set/cp-ses-configuration-set-stg"
+            "AWS:SourceAccount" = "043309350350"
+          }
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_policy" "ses_configuration_set" {
+  name = "SES_Configuration_Sets"
+  policy = jsonencode({
+    "Version" : "2012-10-17",
+    "Statement" : [
+      {
+        "Sid" : "0",
+        "Effect" : "Allow",
+        "Action" : "firehose:ListDeliveryStreams",
+        "Resource" : "*"
+      },
+      {
+        "Sid" : "1",
+        "Effect" : "Allow",
+        "Action" : "firehose:*",
+        "Resource" : "arn:aws:firehose:*:043309350350:deliverystream/cp-ses-log-stg"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "ses_configuration_set" {
+  role       = aws_iam_role.ses_configuration_set.name
+  policy_arn = aws_iam_policy.ses_configuration_set.arn
 }
 
 /************************************************************

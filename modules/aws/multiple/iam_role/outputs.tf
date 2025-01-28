@@ -15,7 +15,7 @@ output "role_arn_slack_metrics_backend" {
 }
 
 output "role_arn_ses_configuration_set" {
-  value = data.aws_iam_role.ses_configuration_set_role.arn
+  value = aws_iam_role.ses_configuration_set.arn
 }
 
 output "role_arn_ses_log_firehose" {
