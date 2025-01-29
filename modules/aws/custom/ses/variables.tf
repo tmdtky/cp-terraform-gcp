@@ -19,11 +19,16 @@ variable "mail_from_domain_prefix" {
 }
 
 /************************************************************
-SES Configuration Set
+S3 Bucket for SES Log
+************************************************************/
+variable "ses_log_bucket_arn" {}
+
+/************************************************************
+IAM Role for SES Configuration Set
 ************************************************************/
 variable "ses_configuration_set_role_arn" {}
 
 /************************************************************
-Firehose for SES Log
+IAM Role for Firehose for SES Log
 ************************************************************/
 variable "ses_log_firehose_role_arn" {}

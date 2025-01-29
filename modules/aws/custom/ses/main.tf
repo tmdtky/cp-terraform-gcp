@@ -92,7 +92,7 @@ resource "aws_kinesis_firehose_delivery_stream" "main" {
     custom_time_zone    = "Asia/Tokyo"
     error_output_prefix = "error/{firehose:error-output-type}/"
     role_arn            = var.ses_log_firehose_role_arn
-    bucket_arn          = aws_s3_bucket.main.arn
+    bucket_arn          = var.ses_log_bucket_arn
 
     processing_configuration {
       enabled = "false"
@@ -102,9 +102,4 @@ resource "aws_kinesis_firehose_delivery_stream" "main" {
   server_side_encryption {
     enabled = true
   }
-}
-
-// S3 Bucket for SES Log
-resource "aws_s3_bucket" "main" {
-  bucket = "cp-ses-log-${var.env}"
 }

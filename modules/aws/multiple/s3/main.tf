@@ -10,3 +10,8 @@ module "cp_config" {
     enabled = true
   }
 }
+
+module "ses_log" {
+  source = "terraform-aws-modules/s3-bucket/aws"
+  bucket = "cp-ses-log-${var.env}"
+}
