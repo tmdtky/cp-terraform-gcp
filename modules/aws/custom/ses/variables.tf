@@ -1,21 +1,17 @@
 variable "region" {
-  type        = string
-  description = "リージョン"
+  type = string
 }
 
 variable "env" {
-  type        = string
-  description = "環境"
+  type = string
 }
 
 variable "domain" {
-  type        = string
-  description = "SESドメイン名"
+  type = string
 }
 
 variable "mail_from_domain_prefix" {
-  type        = string
-  description = "SESドメインのメールアドレスのプレフィックス"
+  type = string
 }
 
 /************************************************************
