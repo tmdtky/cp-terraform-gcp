@@ -193,7 +193,7 @@ resource "aws_iam_role" "cp_slack_command_executor" {
 SES Configuration Set
 ************************************************************/
 resource "aws_iam_role" "ses_configuration_set" {
-  name = "SES_Configuration_Sets"
+  name = "cp-ses-configuration-set-${var.env}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -205,7 +205,7 @@ resource "aws_iam_role" "ses_configuration_set" {
         }
         Condition = {
           StringEquals = {
-            "AWS:SourceArn"     = "arn:aws:ses:${var.region}:${var.account_id}:configuration-set/cp-ses-configuration-set-${var.env}"
+            "AWS:SourceArn"     = var.ses_configuration_set_arn
             "AWS:SourceAccount" = var.account_id
           }
         }
@@ -223,7 +223,7 @@ resource "aws_iam_role_policy_attachment" "ses_configuration_set" {
 Firehose for SES Log
 ************************************************************/
 resource "aws_iam_role" "ses_log_firehose" {
-  name = "KinesisFirehoseServiceRole-PUT-S3-B-ap-northeast-1-1737038295355"
+  name = "cp-ses-log-firehose-${var.env}-${var.region}"
   path = "/service-role/"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -240,10 +240,6 @@ resource "aws_iam_role" "ses_log_firehose" {
 }
 
 resource "aws_iam_role_policy_attachment" "ses_log_firehose" {
-  for_each = {
-    ses_log  = aws_iam_policy.ses_log.arn
-    firehose = aws_iam_policy.firehose.arn
-  }
   role       = aws_iam_role.ses_log_firehose.name
-  policy_arn = each.value
+  policy_arn = aws_iam_policy.ses_log_firehose.arn
 }

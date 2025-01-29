@@ -108,6 +108,8 @@ module "multiple_iam_role" {
   allowed_administrator_account_ids = [
     "225989359336", // ぐらめる
   ]
+  // SES Configuration Set
+  ses_configuration_set_arn = module.ses.arn_ses_configuration_set
 }
 
 module "ec2_bastion" {
