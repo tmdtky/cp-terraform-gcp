@@ -20,12 +20,14 @@ resource "aws_route53_record" "main_amazonses_dkim_record" {
 
 // SES Mail From
 resource "aws_ses_domain_mail_from" "main" {
+  count            = var.mail_from_domain_prefix != "" ? 1 : 0
   domain           = aws_ses_domain_identity.main.domain
   mail_from_domain = "${var.mail_from_domain_prefix}.${aws_ses_domain_identity.main.domain}"
 }
 
 // Route53 Record for SES Mail From MX
 resource "aws_route53_record" "main_ses_domain_mail_from_mx" {
+  count   = var.mail_from_domain_prefix != "" ? 1 : 0
   zone_id = var.route53_zone_id
   name    = var.mail_from_domain_prefix
   type    = "MX"
@@ -35,6 +37,7 @@ resource "aws_route53_record" "main_ses_domain_mail_from_mx" {
 
 // Route53 Record for SES Mail From TXT
 resource "aws_route53_record" "main_ses_domain_mail_from_txt" {
+  count   = var.mail_from_domain_prefix != "" ? 1 : 0
   zone_id = var.route53_zone_id
   name    = var.mail_from_domain_prefix
   type    = "TXT"
