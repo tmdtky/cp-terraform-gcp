@@ -292,6 +292,9 @@ module "ses_cp" {
   identifier              = "cp"
   mail_from_domain_prefix = "mail"
 
+  // Route53 Zone
+  route53_zone_id = module.route53_cloud_pratica_com.route53_zone_id
+
   // S3 Bucket for SES Log
   ses_log_bucket_arn = module.multiple_s3.arn_ses_log_bucket
 
