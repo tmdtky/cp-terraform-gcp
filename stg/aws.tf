@@ -143,10 +143,10 @@ module "acm_cloud_pratica_com_us_east_1" {
   }
 }
 
-//module "route53_cloud_pratica_com" {
-//  source = "../modules/aws/unit/route53"
-//  domain = "${local.env}.cloud-pratica.com"
-//}
+module "route53_cloud_pratica_com" {
+  source = "../modules/aws/unit/route53"
+  domain = "${local.env}.cloud-pratica.com"
+}
 
 # # ref: https://registry.terraform.io/modules/terraform-aws-modules/cloudfront/aws/latest
 module "cloudfront_kirara" {
