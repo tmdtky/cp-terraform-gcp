@@ -21,7 +21,7 @@ resource "aws_route53_record" "main_amazonses_dkim_record" {
 // SES Mail From
 resource "aws_ses_domain_mail_from" "main" {
   domain           = aws_ses_domain_identity.main.domain
-  mail_from_domain = "mail.${aws_ses_domain_identity.main.domain}"
+  mail_from_domain = "${var.mail_from_domain_prefix}.${aws_ses_domain_identity.main.domain}"
 }
 
 // Route53 Record for SES Mail From MX
@@ -53,13 +53,13 @@ resource "aws_route53_record" "main_ses_domain_dmarc_record" {
 
 // SES Configuration Set
 resource "aws_ses_configuration_set" "main" {
-  name                       = "cp-ses-configuration-set-${var.env}"
+  name                       = "${var.identifier}-ses-configuration-set-${var.env}"
   reputation_metrics_enabled = true
 }
 
 // SES Event Destination
 resource "aws_ses_event_destination" "main" {
-  name                   = "cp-ses-event-destination-${var.env}"
+  name                   = "${var.identifier}-ses-event-destination-${var.env}"
   configuration_set_name = aws_ses_configuration_set.main.name
   enabled                = true
   matching_types = [
@@ -81,7 +81,7 @@ resource "aws_ses_event_destination" "main" {
 
 // Firehose for SES Log
 resource "aws_kinesis_firehose_delivery_stream" "main" {
-  name        = "cp-ses-log-${var.env}"
+  name        = "${var.identifier}-ses-log-${var.env}"
   destination = "extended_s3"
 
   extended_s3_configuration {
