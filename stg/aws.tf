@@ -109,7 +109,7 @@ module "multiple_iam_role" {
     "225989359336", // ぐらめる
   ]
   // SES Configuration Set
-  ses_configuration_set_arn = module.ses.arn_ses_configuration_set
+  ses_configuration_set_arn = module.ses_cp.arn_ses_configuration_set
 }
 
 module "ec2_bastion" {
@@ -142,6 +142,11 @@ module "acm_cloud_pratica_com_us_east_1" {
     aws = aws.us-east-1
   }
 }
+
+//module "route53_cloud_pratica_com" {
+//  source = "../modules/aws/unit/route53"
+//  domain = "${local.env}.cloud-pratica.com"
+//}
 
 # # ref: https://registry.terraform.io/modules/terraform-aws-modules/cloudfront/aws/latest
 module "cloudfront_kirara" {
@@ -279,11 +284,12 @@ module "multiple_target_group" {
   vpc_id = module.vpc.id
 }
 
-module "ses" {
+module "ses_cp" {
   source                  = "../modules/aws/custom/ses"
   region                  = "ap-northeast-1"
   env                     = local.env
   domain                  = "${local.env}.cloud-pratica.com"
+  identifier              = "cp"
   mail_from_domain_prefix = "mail"
 
   // S3 Bucket for SES Log

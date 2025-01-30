@@ -10,6 +10,10 @@ variable "domain" {
   type = string
 }
 
+variable "identifier" {
+  type = string
+}
+
 variable "mail_from_domain_prefix" {
   type = string
 }
