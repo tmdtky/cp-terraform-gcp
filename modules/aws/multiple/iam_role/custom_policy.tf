@@ -46,7 +46,7 @@ resource "aws_iam_policy" "cp_ses_configuration_set" {
 Firehose for SES Log
 ************************************************************/
 resource "aws_iam_policy" "cp_ses_log_firehose" {
-  name = "cp-ses-log-firehose-${var.env}-${var.region}"
+  name = "cp-ses-log-firehose-${var.env}"
   path = "/service-role/"
   policy = jsonencode({
     "Version" : "2012-10-17",
