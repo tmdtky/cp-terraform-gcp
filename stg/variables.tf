@@ -1,6 +1,7 @@
 locals {
   env                  = "stg"
   account_id           = "043309350350"
+  region               = "ap-northeast-1"
   vpc_ip_cloud_pratica = "10.0.0.0/16"
   subnets = {
     public_1a  = "public-subnet-1a-${local.env}"
@@ -16,4 +17,4 @@ locals {
 /************************************************************
 Secret情報を以下に記載する。値は.envrcにて設定する。
 ************************************************************/
-variable "slack_bot_token" {}
+#variable "slack_bot_token" {}

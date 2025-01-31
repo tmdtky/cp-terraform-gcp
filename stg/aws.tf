@@ -98,6 +98,8 @@ module "multiple_parameter_store" {
 module "multiple_iam_role" {
   source = "../modules/aws/multiple/iam_role"
   env    = local.env
+  region = local.region
+  account_id = local.account_id
   // ReadOnlyAccessロールにアクセスできるアカウントID
   allowed_read_only_account_ids = []
   // PowerUserAccessロールにアクセスできるアカウントID
@@ -106,6 +108,8 @@ module "multiple_iam_role" {
   allowed_administrator_account_ids = [
     "225989359336", // ぐらめる
   ]
+  // SES Configuration Set
+  cp_ses_configuration_set_arn = module.ses_cp.arn_ses_configuration_set
 }
 
 module "ec2_bastion" {
@@ -137,6 +141,11 @@ module "acm_cloud_pratica_com_us_east_1" {
   providers = {
     aws = aws.us-east-1
   }
+}
+
+module "route53_cloud_pratica_com" {
+  source = "../modules/aws/unit/route53"
+  domain = "${local.env}.cloud-pratica.com"
 }
 
 # # ref: https://registry.terraform.io/modules/terraform-aws-modules/cloudfront/aws/latest
@@ -275,3 +284,23 @@ module "multiple_target_group" {
   vpc_id = module.vpc.id
 }
 
+module "ses_cp" {
+  source                  = "../modules/aws/custom/ses"
+  region                  = "ap-northeast-1"
+  env                     = local.env
+  domain                  = "${local.env}.cloud-pratica.com"
+  identifier              = "cp"
+  mail_from_domain_prefix = "mail"
+
+  // Route53 Zone
+  route53_zone_id = module.route53_cloud_pratica_com.route53_zone_id
+
+  // S3 Bucket for SES Log
+  ses_log_bucket_arn = module.multiple_s3.arn_cp_ses_log_bucket
+
+  // IAM Role for SES Configuration Set
+  ses_configuration_set_role_arn = module.multiple_iam_role.role_arn_cp_ses_configuration_set
+
+  // IAM Role for Firehose for SES Log
+  ses_log_firehose_role_arn = module.multiple_iam_role.role_arn_cp_ses_log_firehose
+}
