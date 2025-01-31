@@ -192,7 +192,7 @@ resource "aws_iam_role" "cp_slack_command_executor" {
 /************************************************************
 SES Configuration Set
 ************************************************************/
-resource "aws_iam_role" "ses_configuration_set" {
+resource "aws_iam_role" "cp_ses_configuration_set" {
   name = "cp-ses-configuration-set-${var.env}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -205,7 +205,7 @@ resource "aws_iam_role" "ses_configuration_set" {
         }
         Condition = {
           StringEquals = {
-            "AWS:SourceArn"     = var.ses_configuration_set_arn
+            "AWS:SourceArn"     = var.cp_ses_configuration_set_arn
             "AWS:SourceAccount" = var.account_id
           }
         }
@@ -214,15 +214,15 @@ resource "aws_iam_role" "ses_configuration_set" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "ses_configuration_set" {
-  role       = aws_iam_role.ses_configuration_set.name
-  policy_arn = aws_iam_policy.ses_configuration_set.arn
+resource "aws_iam_role_policy_attachment" "cp_ses_configuration_set" {
+  role       = aws_iam_role.cp_ses_configuration_set.name
+  policy_arn = aws_iam_policy.cp_ses_configuration_set.arn
 }
 
 /************************************************************
 Firehose for SES Log
 ************************************************************/
-resource "aws_iam_role" "ses_log_firehose" {
+resource "aws_iam_role" "cp_ses_log_firehose" {
   name = "cp-ses-log-firehose-${var.env}-${var.region}"
   path = "/service-role/"
   assume_role_policy = jsonencode({
@@ -239,7 +239,7 @@ resource "aws_iam_role" "ses_log_firehose" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "ses_log_firehose" {
-  role       = aws_iam_role.ses_log_firehose.name
-  policy_arn = aws_iam_policy.ses_log_firehose.arn
+resource "aws_iam_role_policy_attachment" "cp_ses_log_firehose" {
+  role       = aws_iam_role.cp_ses_log_firehose.name
+  policy_arn = aws_iam_policy.cp_ses_log_firehose.arn
 }

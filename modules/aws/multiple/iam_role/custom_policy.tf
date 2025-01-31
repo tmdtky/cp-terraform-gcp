@@ -21,7 +21,7 @@ resource "aws_iam_policy" "secrets_manager_readonly" {
 /************************************************************
 SES Configuration Set
 ************************************************************/
-resource "aws_iam_policy" "ses_configuration_set" {
+resource "aws_iam_policy" "cp_ses_configuration_set" {
   name = "cp-ses-configuration-set-${var.env}"
   policy = jsonencode({
     "Version" : "2012-10-17",
@@ -45,7 +45,7 @@ resource "aws_iam_policy" "ses_configuration_set" {
 /************************************************************
 Firehose for SES Log
 ************************************************************/
-resource "aws_iam_policy" "ses_log_firehose" {
+resource "aws_iam_policy" "cp_ses_log_firehose" {
   name = "cp-ses-log-firehose-${var.env}-${var.region}"
   path = "/service-role/"
   policy = jsonencode({

@@ -109,7 +109,7 @@ module "multiple_iam_role" {
     "225989359336", // ぐらめる
   ]
   // SES Configuration Set
-  ses_configuration_set_arn = module.ses_cp.arn_ses_configuration_set
+  cp_ses_configuration_set_arn = module.ses_cp.arn_ses_configuration_set
 }
 
 module "ec2_bastion" {
@@ -299,8 +299,8 @@ module "ses_cp" {
   ses_log_bucket_arn = module.multiple_s3.arn_ses_log_bucket
 
   // IAM Role for SES Configuration Set
-  ses_configuration_set_role_arn = module.multiple_iam_role.role_arn_ses_configuration_set
+  ses_configuration_set_role_arn = module.multiple_iam_role.role_arn_cp_ses_configuration_set
 
   // IAM Role for Firehose for SES Log
-  ses_log_firehose_role_arn = module.multiple_iam_role.role_arn_ses_log_firehose
+  ses_log_firehose_role_arn = module.multiple_iam_role.role_arn_cp_ses_log_firehose
 }
