@@ -296,7 +296,7 @@ module "ses_cp" {
   route53_zone_id = module.route53_cloud_pratica_com.route53_zone_id
 
   // S3 Bucket for SES Log
-  ses_log_bucket_arn = module.multiple_s3.arn_ses_log_bucket
+  ses_log_bucket_arn = module.multiple_s3.arn_cp_ses_log_bucket
 
   // IAM Role for SES Configuration Set
   ses_configuration_set_role_arn = module.multiple_iam_role.role_arn_cp_ses_configuration_set
