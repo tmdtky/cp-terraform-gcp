@@ -276,7 +276,8 @@ resource "aws_iam_role_policy_attachment" "cp_github_actions" {
   for_each = {
     ecr           = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser"
     ecs           = aws_iam_policy.ecs_write.arn
-    lambda_update = aws_iam_policy.lambda_update.arn
+    lambda = aws_iam_policy.lambda_update.arn
+    parameter_store = aws_iam_policy.parameter_store_update.arn
   }
   role       = aws_iam_role.cp_github_actions.name
   policy_arn = each.value
