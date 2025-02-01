@@ -243,3 +243,30 @@ resource "aws_iam_role_policy_attachment" "cp_ses_log_firehose" {
   role       = aws_iam_role.cp_ses_log_firehose.name
   policy_arn = aws_iam_policy.cp_ses_log_firehose.arn
 }
+
+/************************************************************
+Github Actions デプロイ用
+************************************************************/
+resource "aws_iam_role" "cp_github_actions" {
+  name               = "cp-github-actions-${var.env}"
+  assume_role_policy = data.aws_iam_policy_document.github_actions.json
+}
+
+data "aws_iam_policy_document" "github_actions" {
+  statement {
+    actions = [
+      "sts:AssumeRoleWithWebIdentity",
+    ]
+    principals {
+      type = "Federated"
+      identifiers = [
+        var.oidc_github_actions_arn
+      ]
+    }
+    condition {
+      test     = "StringLike"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = local.repository_full_paths
+    }
+  }
+}

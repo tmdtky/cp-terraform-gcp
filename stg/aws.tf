@@ -95,6 +95,11 @@ module "multiple_parameter_store" {
   env    = local.env
 }
 
+
+module "oidc_github_actions" {
+  source = "../modules/aws/custom/oidc_github_actions"
+}
+
 module "multiple_iam_role" {
   source     = "../modules/aws/multiple/iam_role"
   env        = local.env
@@ -112,6 +117,8 @@ module "multiple_iam_role" {
   ]
   // SES Configuration Set
   cp_ses_configuration_set_arn = module.ses_cp.arn_ses_configuration_set
+  // Github Actions OIDC Provider
+  oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
 }
 
 module "ec2_bastion" {
