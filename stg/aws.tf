@@ -96,9 +96,9 @@ module "multiple_parameter_store" {
 }
 
 module "multiple_iam_role" {
-  source = "../modules/aws/multiple/iam_role"
-  env    = local.env
-  region = local.region
+  source     = "../modules/aws/multiple/iam_role"
+  env        = local.env
+  region     = local.region
   account_id = local.account_id
   // ReadOnlyAccessロールにアクセスできるアカウントID
   allowed_read_only_account_ids = []
@@ -107,6 +107,7 @@ module "multiple_iam_role" {
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
     "225989359336", // ぐらめる
+    "481665114601", // ゆうすけ
   ]
   // SES Configuration Set
   cp_ses_configuration_set_arn = module.ses_cp.arn_ses_configuration_set
