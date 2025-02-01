@@ -7,17 +7,17 @@ variable "env" {
 }
 
 variable "domain" {
-  type = string
+  type        = string
   description = "メールドメイン ex) cloud-pratica.com"
 }
 
 variable "identifier" {
-  type = string
+  type        = string
   description = "メールドメインの識別子 ex) cp"
 }
 
 variable "mail_from_domain_prefix" {
-  type = string
+  type        = string
   description = "カスタム MAIL FROM ドメインのプレフィックス ex) mail"
 }
 

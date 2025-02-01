@@ -9,7 +9,7 @@ resource "aws_sesv2_configuration_set" "main" {
 
 // SES ID
 resource "aws_sesv2_email_identity" "main" {
-  email_identity = var.domain
+  email_identity         = var.domain
   configuration_set_name = aws_sesv2_configuration_set.main.configuration_set_name
 }
 
@@ -75,7 +75,7 @@ resource "aws_sesv2_configuration_set_event_destination" "main" {
       iam_role_arn        = var.ses_configuration_set_role_arn
     }
 
-    enabled              = true
+    enabled = true
     matching_event_types = [
       "BOUNCE",
       "SEND",

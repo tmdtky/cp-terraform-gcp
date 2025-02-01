@@ -182,3 +182,43 @@ resource "aws_iam_policy" "cp_ses_log_firehose" {
     ]
   })
 }
+
+/************************************************************
+ECS Write
+************************************************************/
+resource "aws_iam_policy" "ecs_write" {
+  name = "ecs-write-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "ecs:UpdateService",
+          "ecs:RunTask"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
+Lambda Update
+************************************************************/
+resource "aws_iam_policy" "lambda_update" {
+  name = "lambda-update-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "lambda:UpdateFunctionCode",
+          "lambda:UpdateFunctionConfiguration"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
