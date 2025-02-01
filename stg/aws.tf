@@ -103,11 +103,12 @@ module "multiple_iam_role" {
   // ReadOnlyAccessロールにアクセスできるアカウントID
   allowed_read_only_account_ids = []
   // PowerUserAccessロールにアクセスできるアカウントID
-  allowed_power_user_account_ids = []
+  allowed_power_user_account_ids = [
+    "481665114601", // ゆうすけ
+  ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
     "225989359336", // ぐらめる
-    "481665114601", // ゆうすけ
   ]
   // SES Configuration Set
   cp_ses_configuration_set_arn = module.ses_cp.arn_ses_configuration_set
