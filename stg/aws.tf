@@ -116,7 +116,7 @@ module "multiple_iam_role" {
 module "ec2_bastion" {
   source               = "../modules/aws/unit/ec2"
   name                 = "cp-bastion-${local.env}"
-  subnet_id            = module.vpc.subnet[local.subnets.private_1a].id
+  subnet_id            = module.vpc.subnet[local.subnets.public_1a].id
   iam_instance_profile = module.multiple_iam_role.instance_profile_cp_bastion
   security_group_ids = [
     module.multiple_security_group.id_bastion,
