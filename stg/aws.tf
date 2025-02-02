@@ -110,6 +110,7 @@ module "multiple_iam_role" {
   // PowerUserAccessロールにアクセスできるアカウントID
   allowed_power_user_account_ids = [
     "481665114601", // ゆうすけ
+    "061039761612", // suzuki shinnosuke
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
