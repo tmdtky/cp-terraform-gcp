@@ -46,6 +46,16 @@ resource "aws_security_group" "slack_metrics_backend" {
   vpc_id = var.vpc_id
 }
 
+resource "aws_security_group" "db_migrator" {
+  name = "cp-db-migrator-${var.env}"
+  tags = {
+    "Name" = "cp-db-migrator-${var.env}"
+  }
+  ingress = []
+  egress  = local.default_egress
+  vpc_id  = var.vpc_id
+}
+
 resource "aws_security_group" "db" {
   name = "cp-db-${var.env}"
   tags = {
@@ -63,6 +73,7 @@ resource "aws_security_group" "db" {
       security_groups = [
         aws_security_group.bastion.id,
         aws_security_group.slack_metrics_backend.id,
+        aws_security_group.db_migrator.id,
       ]
       self = false
     },
