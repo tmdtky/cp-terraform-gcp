@@ -137,6 +137,7 @@ resource "aws_iam_role_policy_attachment" "ecs_task_execution_s3" {
     task_execution  = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
     secrets_manager = aws_iam_policy.secrets_manager_readonly.arn
     s3              = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
+    cloudwatch      = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
   }
   role       = aws_iam_role.ecs_task_execution.name
   policy_arn = each.value
