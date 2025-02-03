@@ -92,6 +92,12 @@ resource "aws_ecs_task_definition" "db_migrator" {
           valueFrom = "${var.secrets_manager_arn_db_main_instance}:operator_password::"
         },
       ]
+      environmentFiles = [
+        {
+          type  = "s3"
+          value = "${var.arn_cp_config_bucket}/db-migrator-${var.env}.env"
+        }
+      ]
       logConfiguration = {
         logDriver = "awslogs"
         options = {
