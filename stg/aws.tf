@@ -111,7 +111,7 @@ module "multiple_iam_role" {
   allowed_power_user_account_ids = [
     "481665114601", // ゆうすけ
     "061039761612", // suzuki shinnosuke
-    "225989372937", // Masahiro Nakamura
+    "050752654807", // Masahiro Nakamura
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
