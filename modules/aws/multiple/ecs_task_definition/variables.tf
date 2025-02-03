@@ -11,6 +11,10 @@ variable "ecs_task_specs" {
       cpu    = number
       memory = number
     })
+    db_migrator = object({
+      cpu    = number
+      memory = number
+    })
   })
 }
 
@@ -18,8 +22,10 @@ variable "ecs_task_specs" {
 ECR (imageタグを含むURL)
 ************************************************************/
 variable "ecr_url_slack_metrics" {}
+variable "ecr_url_db_migrator" {}
 
 /************************************************************
 ECS Task Role
 ************************************************************/
 variable "ecs_task_role_arn_slack_metrics" {}
+variable "ecs_task_role_arn_db_migrator" {}

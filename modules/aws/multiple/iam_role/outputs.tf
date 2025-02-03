@@ -21,3 +21,7 @@ output "role_arn_cp_ses_configuration_set" {
 output "role_arn_cp_ses_log_firehose" {
   value = aws_iam_role.cp_ses_log_firehose.arn
 }
+
+output "role_arn_db_migrator" {
+  value = aws_iam_role.db_migrator.arn
+}

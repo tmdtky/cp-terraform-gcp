@@ -256,6 +256,10 @@ module "multiple_ecs_task_definition" {
       cpu    = 256
       memory = 512
     }
+    db_migrator = {
+      cpu    = 256
+      memory = 512
+    }
   }
 
   // ECS Task Execution Role
@@ -263,10 +267,11 @@ module "multiple_ecs_task_definition" {
 
   // ECR
   ecr_url_slack_metrics = "${module.multiple_ecr.url_slack_metrics}:${module.multiple_parameter_store.image_tag_slack_metrics}"
+  ecr_url_db_migrator = "${module.multiple_ecr.url_db_migrator}:${module.multiple_parameter_store.image_tag_db_migrator}"
 
   // ECS Task Role
   ecs_task_role_arn_slack_metrics = module.multiple_iam_role.role_arn_slack_metrics_backend
-
+  ecs_task_role_arn_db_migrator = module.multiple_iam_role.role_arn_db_migrator
   // S3
   arn_cp_config_bucket = module.multiple_s3.arn_cp_config_bucket
 

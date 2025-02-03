@@ -60,3 +60,47 @@ resource "aws_ecs_task_definition" "slack_metrics" {
     }
   ])
 }
+
+/************************************************************
+DB Migration
+************************************************************/
+resource "aws_ecs_task_definition" "db_migrator" {
+  family                   = "db-migrator-${var.env}"
+  cpu                      = var.ecs_task_specs.db_migrator.cpu
+  memory                   = var.ecs_task_specs.db_migrator.memory
+  execution_role_arn       = var.ecs_task_execution_role_arn
+  task_role_arn            = var.ecs_task_role_arn_db_migrator
+  network_mode             = "awsvpc"
+  requires_compatibilities = ["FARGATE"]
+
+  container_definitions = jsonencode([
+    {
+      name      = "app"
+      image     = "${var.ecr_url_db_migrator}"
+      essential = true
+      secrets = [
+        {
+          name      = "DB_HOST"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:host::"
+        },
+        {
+          name      = "DB_USER"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:operator_user::"
+        },
+        {
+          name      = "DB_PASSWORD"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:operator_password::"
+        },
+      ]
+      logConfiguration = {
+        logDriver = "awslogs"
+        options = {
+          awslogs-create-group  = "true"
+          awslogs-group         = "/ecs/db-migrator-${var.env}"
+          awslogs-stream-prefix = "ecs"
+          awslogs-region        = "ap-northeast-1"
+        }
+      }
+    }
+  ])
+}

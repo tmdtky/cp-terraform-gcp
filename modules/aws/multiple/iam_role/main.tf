@@ -171,6 +171,25 @@ resource "aws_iam_role_policy_attachment" "slack_metrics_backend" {
 }
 
 /************************************************************
+ECSタスク db-migrator
+************************************************************/
+resource "aws_iam_role" "db_migrator" {
+  name = "db-migrator-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "ecs-tasks.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+/************************************************************
 Lambda slack-command-executor
 ************************************************************/
 resource "aws_iam_role" "cp_slack_command_executor" {
