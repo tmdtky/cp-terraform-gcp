@@ -212,11 +212,11 @@ module "rds" {
   multi_az = false
 }
 
-module "ecs_slack_metrics_backend" {
+module "ecs_cloud_pratica_backend" {
   source = "../modules/aws/service/ecs"
   env    = local.env
   cluster = {
-    name                      = "slack-metrics-backend-${local.env}"
+    name                      = "cloud-pratica-backend-${local.env}"
     enable_container_insights = true
   }
   services = [
