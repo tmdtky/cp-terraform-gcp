@@ -146,8 +146,8 @@ resource "aws_iam_role_policy_attachment" "ecs_task_execution_s3" {
 /************************************************************
 slack-metrics-backend
 ************************************************************/
-resource "aws_iam_role" "slack_metrics_backend" {
-  name = "slack-metrics-backend-${var.env}"
+resource "aws_iam_role" "cp_slack_metrics_backend" {
+  name = "cp-slack-metrics-backend-${var.env}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -162,20 +162,20 @@ resource "aws_iam_role" "slack_metrics_backend" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "slack_metrics_backend" {
+resource "aws_iam_role_policy_attachment" "cp_slack_metrics_backend" {
   for_each = {
     cloud_watch = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
     ssm_core    = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
   }
-  role       = aws_iam_role.slack_metrics_backend.name
+  role       = aws_iam_role.cp_slack_metrics_backend.name
   policy_arn = each.value
 }
 
 /************************************************************
 ECSタスク db-migrator
 ************************************************************/
-resource "aws_iam_role" "db_migrator" {
-  name = "db-migrator-${var.env}"
+resource "aws_iam_role" "cp_db_migrator" {
+  name = "cp-db-migrator-${var.env}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [

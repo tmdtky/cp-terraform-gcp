@@ -270,8 +270,8 @@ module "multiple_ecs_task_definition" {
   ecr_url_db_migrator = "${module.multiple_ecr.url_db_migrator}:${module.multiple_parameter_store.image_tag_db_migrator}"
 
   // ECS Task Role
-  ecs_task_role_arn_slack_metrics = module.multiple_iam_role.role_arn_slack_metrics_backend
-  ecs_task_role_arn_db_migrator = module.multiple_iam_role.role_arn_db_migrator
+  ecs_task_role_arn_slack_metrics = module.multiple_iam_role.role_arn_cp_slack_metrics_backend
+  ecs_task_role_arn_db_migrator = module.multiple_iam_role.role_arn_cp_db_migrator
   // S3
   arn_cp_config_bucket = module.multiple_s3.arn_cp_config_bucket
 
