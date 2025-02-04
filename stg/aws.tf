@@ -112,6 +112,7 @@ module "multiple_iam_role" {
     "481665114601", // ゆうすけ
     "061039761612", // suzuki shinnosuke
     "050752654807", // Masahiro Nakamura
+    "209479291256", // Yota K
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
