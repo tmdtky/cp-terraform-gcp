@@ -1,11 +1,27 @@
-variable "env" {}
-variable "region" {}
-variable "account_id" {}
-variable "allowed_read_only_account_ids" {}
-variable "allowed_power_user_account_ids" {}
-variable "allowed_administrator_account_ids" {}
-variable "cp_ses_configuration_set_arn" {}
-variable "oidc_github_actions_arn" {}
+variable "env" {
+  type = string
+}
+variable "region" {
+  type = string
+}
+variable "account_id" {
+  type = string
+}
+variable "allowed_read_only_account_ids" {
+  type = list(string)
+}
+variable "allowed_power_user_account_ids" {
+  type = list(string)
+}
+variable "allowed_administrator_account_ids" {
+  type = list(string)
+}
+variable "cp_ses_configuration_set_arn" {
+  type = string
+}
+variable "oidc_github_actions_arn" {
+  type = string
+}
 locals {
   github_organization_name = "cloud-pratica"
   allowed_repositories = [
@@ -14,4 +30,10 @@ locals {
   repository_full_paths = [
     for repository in local.allowed_repositories : "repo:${local.github_organization_name}/${repository}:*"
   ]
+}
+
+locals {
+  allowed_read_only_account_ids = length(var.allowed_read_only_account_ids) > 0 ? var.allowed_read_only_account_ids : [var.account_id]
+  allowed_power_user_account_ids = length(var.allowed_power_user_account_ids) > 0 ? var.allowed_power_user_account_ids : [var.account_id]
+  allowed_administrator_account_ids = length(var.allowed_administrator_account_ids) > 0 ? var.allowed_administrator_account_ids : [var.account_id]
 }

@@ -2,8 +2,7 @@
 IAMスイッチロール ReadOnlyAccess
 ************************************************************/
 resource "aws_iam_role" "read_only" {
-  count = var.allowed_read_only_account_ids != [] ? 1 : 0
-  name  = "read-only-${var.env}"
+  name = "read-only-${var.env}"
   assume_role_policy = jsonencode(
     {
       "Version" : "2012-10-17",
@@ -12,7 +11,7 @@ resource "aws_iam_role" "read_only" {
           "Effect" : "Allow",
           "Principal" : {
             "AWS" : [
-              for account_id in var.allowed_read_only_account_ids : "arn:aws:iam::${account_id}:root"
+              for account_id in local.allowed_read_only_account_ids : "arn:aws:iam::${account_id}:root"
             ]
           },
           "Action" : "sts:AssumeRole",
@@ -22,17 +21,18 @@ resource "aws_iam_role" "read_only" {
 }
 
 resource "aws_iam_role_policy_attachment" "read_only" {
-  count      = var.allowed_read_only_account_ids != [] ? 1 : 0
-  role       = aws_iam_role.read_only[0].name
-  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+  for_each = {
+    read_only = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+  }
+  role       = aws_iam_role.read_only.name
+  policy_arn = each.value
 }
 
 /************************************************************
 IAMスイッチロール PowerUserAccess
 ************************************************************/
 resource "aws_iam_role" "power_user" {
-  count = var.allowed_power_user_account_ids != [] ? 1 : 0
-  name  = "power-user-${var.env}"
+  name = "power-user-${var.env}"
   assume_role_policy = jsonencode(
     {
       "Version" : "2012-10-17",
@@ -41,7 +41,7 @@ resource "aws_iam_role" "power_user" {
           "Effect" : "Allow",
           "Principal" : {
             "AWS" : [
-              for account_id in var.allowed_power_user_account_ids : "arn:aws:iam::${account_id}:root"
+              for account_id in local.allowed_power_user_account_ids : "arn:aws:iam::${account_id}:root"
             ]
           },
           "Action" : "sts:AssumeRole",
@@ -51,15 +51,18 @@ resource "aws_iam_role" "power_user" {
 }
 
 resource "aws_iam_role_policy_attachment" "power_user" {
-  count      = var.allowed_power_user_account_ids != [] ? 1 : 0
-  role       = aws_iam_role.power_user[0].name
-  policy_arn = "arn:aws:iam::aws:policy/PowerUserAccess"
+  for_each = {
+    power_user = "arn:aws:iam::aws:policy/PowerUserAccess"
+    read_iam   = aws_iam_policy.read_iam.arn
+  }
+  role       = aws_iam_role.power_user.name
+  policy_arn = each.value
 }
+
 /************************************************************
 IAMスイッチロール AdministratorAccess
 ************************************************************/
 resource "aws_iam_role" "administrator" {
-  count = var.allowed_administrator_account_ids != [] ? 1 : 0
   name  = "administrator-${var.env}"
   assume_role_policy = jsonencode(
     {
@@ -69,7 +72,7 @@ resource "aws_iam_role" "administrator" {
           "Effect" : "Allow",
           "Principal" : {
             "AWS" : [
-              for account_id in var.allowed_administrator_account_ids : "arn:aws:iam::${account_id}:root"
+              for account_id in local.allowed_administrator_account_ids : "arn:aws:iam::${account_id}:root"
             ]
           },
           "Action" : "sts:AssumeRole",
@@ -79,9 +82,11 @@ resource "aws_iam_role" "administrator" {
 }
 
 resource "aws_iam_role_policy_attachment" "administrator" {
-  count      = var.allowed_administrator_account_ids != [] ? 1 : 0
-  role       = aws_iam_role.administrator[0].name
-  policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+  for_each = {
+    administrator = "arn:aws:iam::aws:policy/AdministratorAccess"
+  }
+  role       = aws_iam_role.administrator.name
+  policy_arn = each.value
 }
 
 /************************************************************
@@ -294,9 +299,9 @@ data "aws_iam_policy_document" "github_actions" {
 
 resource "aws_iam_role_policy_attachment" "cp_github_actions" {
   for_each = {
-    ecr           = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser"
-    ecs           = aws_iam_policy.ecs_write.arn
-    lambda = aws_iam_policy.lambda_update.arn
+    ecr             = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser"
+    ecs             = aws_iam_policy.ecs_write.arn
+    lambda          = aws_iam_policy.lambda_update.arn
     parameter_store = aws_iam_policy.parameter_store_update.arn
   }
   role       = aws_iam_role.cp_github_actions.name

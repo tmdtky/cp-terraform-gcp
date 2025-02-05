@@ -239,3 +239,30 @@ resource "aws_iam_policy" "parameter_store_update" {
     ]
   })
 }
+
+
+/************************************************************
+Read IAM
+************************************************************/
+resource "aws_iam_policy" "read_iam" {
+  name = "read-iam-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "iam:GetUser",
+          "iam:ListUsers",
+          "iam:GetRole",
+          "iam:ListRoles",
+          "iam:GetPolicy",
+          "iam:ListPolicies",
+          "iam:GetPolicyVersion",
+          "iam:ListPolicyVersions"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
