@@ -322,3 +322,8 @@ module "ses_cp" {
   // IAM Role for Firehose for SES Log
   ses_log_firehose_role_arn = module.multiple_iam_role.role_arn_cp_ses_log_firehose
 }
+
+module "scheduler_group_slack_metrics" {
+  source = "../modules/aws/unit/scheduler_group"
+  name   = "slack-metrics-${local.env}"
+}

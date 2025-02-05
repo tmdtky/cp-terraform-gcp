@@ -63,7 +63,7 @@ resource "aws_iam_role_policy_attachment" "power_user" {
 IAMスイッチロール AdministratorAccess
 ************************************************************/
 resource "aws_iam_role" "administrator" {
-  name  = "administrator-${var.env}"
+  name = "administrator-${var.env}"
   assume_role_policy = jsonencode(
     {
       "Version" : "2012-10-17",
