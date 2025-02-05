@@ -242,10 +242,10 @@ resource "aws_iam_policy" "parameter_store_update" {
 
 
 /************************************************************
-Read IAM
+IAM Read Policy
 ************************************************************/
-resource "aws_iam_policy" "read_iam" {
-  name = "read-iam-${var.env}"
+resource "aws_iam_policy" "iam_read_policy" {
+  name = "iam-read-policy-${var.env}"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -259,7 +259,14 @@ resource "aws_iam_policy" "read_iam" {
           "iam:GetPolicy",
           "iam:ListPolicies",
           "iam:GetPolicyVersion",
-          "iam:ListPolicyVersions"
+          "iam:ListPolicyVersions",
+          "iam:ListRolePolicies",
+          "iam:GetRolePolicy",
+          "iam:ListAttachedRolePolicies",
+          "iam:GetUserPolicy",
+          "iam:ListUserPolicies",
+          "iam:ListAttachedUserPolicies",
+          "iam:GetAccountAuthorizationDetails"
         ]
         Resource = "*"
       }

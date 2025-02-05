@@ -53,7 +53,7 @@ resource "aws_iam_role" "power_user" {
 resource "aws_iam_role_policy_attachment" "power_user" {
   for_each = {
     power_user = "arn:aws:iam::aws:policy/PowerUserAccess"
-    read_iam   = aws_iam_policy.read_iam.arn
+    read_iam   = aws_iam_policy.iam_read_policy.arn
   }
   role       = aws_iam_role.power_user.name
   policy_arn = each.value
