@@ -215,61 +215,6 @@ resource "aws_iam_role" "cp_slack_command_executor" {
 }
 
 /************************************************************
-SES Configuration Set
-************************************************************/
-resource "aws_iam_role" "cp_ses_configuration_set" {
-  name = "cp-ses-configuration-set-${var.env}"
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Action = "sts:AssumeRole"
-        Effect = "Allow"
-        Principal = {
-          Service = "ses.amazonaws.com"
-        }
-        Condition = {
-          StringEquals = {
-            "AWS:SourceArn"     = var.cp_ses_configuration_set_arn
-            "AWS:SourceAccount" = var.account_id
-          }
-        }
-      }
-    ]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "cp_ses_configuration_set" {
-  role       = aws_iam_role.cp_ses_configuration_set.name
-  policy_arn = aws_iam_policy.cp_ses_configuration_set.arn
-}
-
-/************************************************************
-Firehose for SES Log
-************************************************************/
-resource "aws_iam_role" "cp_ses_log_firehose" {
-  name = "cp-ses-log-firehose-${var.env}"
-  path = "/service-role/"
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Action = "sts:AssumeRole"
-        Effect = "Allow"
-        Principal = {
-          Service = "firehose.amazonaws.com"
-        }
-      }
-    ]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "cp_ses_log_firehose" {
-  role       = aws_iam_role.cp_ses_log_firehose.name
-  policy_arn = aws_iam_policy.cp_ses_log_firehose.arn
-}
-
-/************************************************************
 Github Actions デプロイ用
 ************************************************************/
 resource "aws_iam_role" "cp_github_actions" {

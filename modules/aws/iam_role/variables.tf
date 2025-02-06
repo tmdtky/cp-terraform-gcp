@@ -16,9 +16,6 @@ variable "allowed_power_user_account_ids" {
 variable "allowed_administrator_account_ids" {
   type = list(string)
 }
-variable "cp_ses_configuration_set_arn" {
-  type = string
-}
 variable "oidc_github_actions_arn" {
   type = string
 }

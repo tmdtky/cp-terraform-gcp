@@ -1,5 +1,5 @@
 module "vpc" {
-  source         = "../modules/aws/service/vpc"
+  source         = "../modules/aws/vpc"
   vpc_name       = "cloud-pratica-${local.env}"
   vpc_cidr_block = local.vpc_ip_cloud_pratica
   subnets = [
@@ -31,12 +31,12 @@ module "vpc" {
 }
 
 module "multiple_s3" {
-  source = "../modules/aws/multiple/s3"
+  source = "../modules/aws/s3"
   env    = local.env
 }
 
 module "multiple_iam_role" {
-  source     = "../modules/aws/multiple/iam_role"
+  source     = "../modules/aws/iam_role"
   env        = local.env
   region     = local.region
   account_id = local.account_id

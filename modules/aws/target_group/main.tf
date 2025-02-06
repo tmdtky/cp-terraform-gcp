@@ -1,7 +1,7 @@
 
-resource "aws_lb_target_group" "target_group" {
+resource "aws_lb_target_group" "slack_metrics_api" {
   vpc_id                            = var.vpc_id
-  name                              = var.name
+  name                              = "slack-metrics-api-${var.env}"
   deregistration_delay              = "300"
   ip_address_type                   = "ipv4"
   load_balancing_algorithm_type     = "round_robin"
@@ -16,8 +16,8 @@ resource "aws_lb_target_group" "target_group" {
     enabled             = true
     healthy_threshold   = 3
     interval            = 10
-    matcher             = var.health_check.matcher
-    path                = var.health_check.path
+    matcher             = "200"
+    path                = "/api/health"
     port                = "traffic-port"
     protocol            = "HTTP"
     timeout             = 5

@@ -1,0 +1,110 @@
+/************************************************************
+Secrets Manager Readonly
+************************************************************/
+resource "aws_iam_policy" "secrets_manager_readonly" {
+  name = "secrets-manager-readonly-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = [
+          "secretsmanager:GetSecretValue",
+          "secretsmanager:DescribeSecret"
+        ]
+        Effect   = "Allow"
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
+ECS Write
+************************************************************/
+resource "aws_iam_policy" "ecs_write" {
+  name = "ecs-write-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "ecs:UpdateService",
+          "ecs:RunTask"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
+Lambda Update
+************************************************************/
+resource "aws_iam_policy" "lambda_update" {
+  name = "lambda-update-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "lambda:UpdateFunctionCode",
+          "lambda:UpdateFunctionConfiguration"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
+Parameter Store Update
+************************************************************/
+resource "aws_iam_policy" "parameter_store_update" {
+  name = "parameter-store-update-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = "ssm:PutParameter"
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+
+/************************************************************
+IAM Read Policy
+************************************************************/
+resource "aws_iam_policy" "iam_read_policy" {
+  name = "iam-read-policy-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "iam:GetUser",
+          "iam:ListUsers",
+          "iam:GetRole",
+          "iam:ListRoles",
+          "iam:GetPolicy",
+          "iam:ListPolicies",
+          "iam:GetPolicyVersion",
+          "iam:ListPolicyVersions",
+          "iam:ListRolePolicies",
+          "iam:GetRolePolicy",
+          "iam:ListAttachedRolePolicies",
+          "iam:GetUserPolicy",
+          "iam:ListUserPolicies",
+          "iam:ListAttachedUserPolicies",
+          "iam:GetAccountAuthorizationDetails"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
