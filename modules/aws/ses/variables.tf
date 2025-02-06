@@ -1,9 +1,10 @@
-variable "region" {
+variable "env" {
   type = string
 }
 
-variable "env" {
+variable "region" {
   type = string
+  default = "ap-northeast-1"
 }
 
 variable "domain" {

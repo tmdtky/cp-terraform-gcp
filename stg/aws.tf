@@ -305,7 +305,6 @@ module "target_group" {
 
 module "ses_cp" {
   source                  = "../modules/aws/ses"
-  region                  = "ap-northeast-1"
   env                     = local.env
   domain                  = "${local.env}.cloud-pratica.com"
   identifier              = "cp"

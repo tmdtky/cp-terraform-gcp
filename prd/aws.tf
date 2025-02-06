@@ -30,12 +30,16 @@ module "vpc" {
   ]
 }
 
-module "multiple_s3" {
+module "s3" {
   source = "../modules/aws/s3"
   env    = local.env
 }
 
-module "multiple_iam_role" {
+module "oidc_github_actions" {
+  source = "../modules/aws/oidc_github_actions"
+}
+
+module "iam_role" {
   source     = "../modules/aws/iam_role"
   env        = local.env
   region     = local.region
@@ -48,32 +52,20 @@ module "multiple_iam_role" {
   allowed_administrator_account_ids = [
     "225989359336", // ぐらめる
   ]
-  // SES Configuration Set
-  cp_ses_configuration_set_arn = module.ses_cp.arn_ses_configuration_set
+  // Github Actions OIDC Provider
+  oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
 }
 
 module "route53_cloud_pratica_com" {
-  source = "../modules/aws/unit/route53"
-  domain = "cloud-pratica.com"
+  source = "../modules/aws/route53"
+  zone_name = local.base_host
+  records = []
 }
 
 module "ses_cp" {
-  source                  = "../modules/aws/custom/ses"
-  region                  = "ap-northeast-1"
+  source                  = "../modules/aws/ses"
   env                     = local.env
   domain                  = "cloud-pratica.com"
   identifier              = "cp"
   mail_from_domain_prefix = "mail"
-
-  // Route53 Zone
-  route53_zone_id = module.route53_cloud_pratica_com.route53_zone_id
-
-  // S3 Bucket for SES Log
-  ses_log_bucket_arn = module.multiple_s3.arn_cp_ses_log_bucket
-
-  // IAM Role for SES Configuration Set
-  ses_configuration_set_role_arn = module.multiple_iam_role.role_arn_cp_ses_configuration_set
-
-  // IAM Role for Firehose for SES Log
-  ses_log_firehose_role_arn = module.multiple_iam_role.role_arn_cp_ses_log_firehose
 }
