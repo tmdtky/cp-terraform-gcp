@@ -253,7 +253,11 @@ module "ecs_task_definition" {
 
   // ECS Task Specs
   ecs_task_specs = {
-    slack_metrics = {
+    slack_metrics_api = {
+      cpu    = 256
+      memory = 512
+    }
+    slack_metrics_batch = {
       cpu    = 256
       memory = 512
     }
@@ -281,9 +285,9 @@ module "ecs_task_definition" {
 }
 
 module "alb_cp" {
-  source = "../modules/aws/alb"
-  name   = "cp-alb-${local.env}"
-  env    = local.env
+  source             = "../modules/aws/alb"
+  name               = "cp-alb-${local.env}"
+  env                = local.env
   security_group_ids = [module.security_group.id_alb_cp]
   subnet_ids = [
     module.vpc.subnet[local.subnets.public_1a].id,
@@ -293,7 +297,7 @@ module "alb_cp" {
   https_listener = {
     certificate_arn          = module.acm_cloud_pratica_com_ap_northeast_1.arn
     default_target_group_arn = module.target_group.arn_slack_metrics_api
-    listener_rules = []
+    listener_rules           = []
   }
 }
 

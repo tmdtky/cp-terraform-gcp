@@ -1,10 +1,10 @@
 /************************************************************
-slack metrics
+slack metrics api
 ************************************************************/
 resource "aws_ecs_task_definition" "slack_metrics" {
   family                   = "slack-metrics-api-${var.env}"
-  cpu                      = var.ecs_task_specs.slack_metrics.cpu
-  memory                   = var.ecs_task_specs.slack_metrics.memory
+  cpu                      = var.ecs_task_specs.slack_metrics_api.cpu
+  memory                   = var.ecs_task_specs.slack_metrics_api.memory
   execution_role_arn       = var.ecs_task_execution_role_arn
   task_role_arn            = var.ecs_task_role_arn_slack_metrics
   network_mode             = "awsvpc"
@@ -28,11 +28,11 @@ resource "aws_ecs_task_definition" "slack_metrics" {
         },
         {
           name      = "POSTGRES_MAIN_USER"
-          valueFrom = "${var.secrets_manager_arn_db_main_instance}:operator_user::"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:slack_metrics_user::"
         },
         {
           name      = "POSTGRES_MAIN_PASSWORD"
-          valueFrom = "${var.secrets_manager_arn_db_main_instance}:operator_password::"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:slack_metrics_password::"
         },
       ]
       environmentFiles = [
@@ -53,6 +53,57 @@ resource "aws_ecs_task_definition" "slack_metrics" {
         options = {
           awslogs-create-group  = "true"
           awslogs-group         = "/ecs/slack-metrics-api-${var.env}"
+          awslogs-stream-prefix = "ecs"
+          awslogs-region        = "ap-northeast-1"
+        }
+      }
+    }
+  ])
+}
+
+/************************************************************
+slack metrics batch
+************************************************************/
+resource "aws_ecs_task_definition" "slack_metrics_batch" {
+  family                   = "slack-metrics-batch-${var.env}"
+  cpu                      = var.ecs_task_specs.slack_metrics_batch.cpu
+  memory                   = var.ecs_task_specs.slack_metrics_batch.memory
+  execution_role_arn       = var.ecs_task_execution_role_arn
+  task_role_arn            = var.ecs_task_role_arn_slack_metrics
+  network_mode             = "awsvpc"
+  requires_compatibilities = ["FARGATE"]
+
+  container_definitions = jsonencode([
+    {
+      name         = "batch"
+      image        = "${var.ecr_url_slack_metrics}"
+      essential    = true
+      portMappings = []
+      secrets = [
+        {
+          name      = "POSTGRES_MAIN_HOST"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:host::"
+        },
+        {
+          name      = "POSTGRES_MAIN_USER"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:slack_metrics_user::"
+        },
+        {
+          name      = "POSTGRES_MAIN_PASSWORD"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:slack_metrics_password::"
+        },
+      ]
+      environmentFiles = [
+        {
+          type  = "s3"
+          value = "${var.arn_cp_config_bucket}/slack-metrics-${var.env}.env"
+        }
+      ]
+      logConfiguration = {
+        logDriver = "awslogs"
+        options = {
+          awslogs-create-group  = "true"
+          awslogs-group         = "/ecs/slack-metrics-batch-${var.env}"
           awslogs-stream-prefix = "ecs"
           awslogs-region        = "ap-northeast-1"
         }
