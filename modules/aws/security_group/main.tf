@@ -91,13 +91,24 @@ resource "aws_security_group" "bastion" {
   egress  = local.default_egress
   vpc_id  = var.vpc_id
 }
-
 resource "aws_security_group" "nat" {
   name = "cp-nat-${var.env}"
   tags = {
     "Name" = "cp-nat-${var.env}"
   }
-  ingress = []
-  egress  = local.default_egress
-  vpc_id  = var.vpc_id
+  ingress = [
+    {
+      description      = "Allow traffic from private subnets on ports 80 and 443"
+      cidr_blocks      = ["10.0.128.0/18", "10.0.192.0/18"]
+      from_port        = 80
+      to_port          = 443
+      protocol         = "tcp"
+      ipv6_cidr_blocks = []
+      prefix_list_ids  = []
+      security_groups  = []
+      self             = false
+    },
+  ]
+  egress = local.default_egress
+  vpc_id = var.vpc_id
 }
