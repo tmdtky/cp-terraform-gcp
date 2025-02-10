@@ -143,6 +143,15 @@ module "ec2_bastion" {
   security_group_ids   = [module.security_group.id_bastion]
 }
 
+module "ec2_nat" {
+  source = "../modules/aws/ec2"
+  name = "cp-nat-${local.env}"
+  subnet_id = module.vpc.subnet[local.subnets.public_1a].id
+  iam_instance_profile = module.iam_role.instance_profile_cp_nat
+  security_group_ids = [module.security_group.id_bastion]
+  enable_elastic_ip = true
+}
+
 module "ecr" {
   source = "../modules/aws/ecr"
   env    = local.env

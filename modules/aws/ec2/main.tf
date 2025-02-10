@@ -13,3 +13,15 @@ resource "aws_instance" "main" {
     volume_type           = var.volume_type
   }
 }
+
+resource "aws_eip" "main" {
+  count = var.enable_elastic_ip ? 1 : 0
+  domain   = "vpc"
+}
+
+resource "aws_eip_association" "main" {
+  count = var.enable_elastic_ip ? 1 : 0
+  instance_id   = aws_instance.main.id
+  allocation_id = aws_eip.main[0].id
+}
+

@@ -14,6 +14,10 @@ variable "volume_type" {
   type    = string
   default = "gp3"
 }
+variable "enable_elastic_ip" {
+  type    = bool
+  default = false
+}
 
 locals {
   ami_amazon_linux_2023 = "ami-023ff3d4ab11b2525"
