@@ -8,6 +8,7 @@ resource "aws_route_table" "route_table" {
       gateway_id                = route.value.internet_gateway_id
       nat_gateway_id            = route.value.nat_gateway_id
       vpc_peering_connection_id = route.value.vpc_peering_connection_id
+      network_interface_id      = route.value.network_interface_id
     }
   }
   tags = {
