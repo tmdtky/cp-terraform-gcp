@@ -63,7 +63,7 @@ module "route_table_private" {
   routes = [
     {
       cidr_block     = "0.0.0.0/0"
-      network_interface_id = module.ec2_nat.network_interface_id
+      nat_gateway_id = module.nat_1a.id
     },
   ]
 }
