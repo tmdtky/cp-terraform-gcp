@@ -98,11 +98,11 @@ resource "aws_security_group" "nat" {
   }
   ingress = [
     {
-      description      = "Allow traffic from private subnets on ports 80 and 443"
-      cidr_blocks      = ["10.0.128.0/18", "10.0.192.0/18"]
-      from_port        = 80
-      to_port          = 443
-      protocol         = "tcp"
+      description      = "Allow traffic from private subnets"
+      cidr_blocks      = var.private_subnets
+      from_port        = 0
+      to_port          = 0
+      protocol         = -1
       ipv6_cidr_blocks = []
       prefix_list_ids  = []
       security_groups  = []

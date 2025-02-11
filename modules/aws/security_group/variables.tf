@@ -1,5 +1,6 @@
 variable "env" {}
 variable "vpc_id" {}
+variable "private_subnets" {}
 
 locals {
   default_egress = [

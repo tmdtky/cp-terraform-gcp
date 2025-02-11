@@ -45,13 +45,6 @@ module "internet_gateway" {
   name   = "cp-igw-${local.env}"
   vpc_id = module.vpc.id
 }
-
-module "nat_1a" {
-  source    = "../modules/aws/nat"
-  name      = "cp-nat-1a-${local.env}"
-  subnet_id = module.vpc.subnet[local.subnets.public_1a].id
-}
-
 module "route_table_private" {
   source = "../modules/aws/route_table"
   name   = "cp-rtb-private-${local.env}"
@@ -62,8 +55,8 @@ module "route_table_private" {
   ]
   routes = [
     {
-      cidr_block     = "0.0.0.0/0"
-      nat_gateway_id = module.nat_1a.id
+      cidr_block           = "0.0.0.0/0"
+      network_interface_id = module.ec2_nat_1a.network_interface_id
     },
   ]
 }
@@ -84,10 +77,20 @@ module "route_table_public" {
   ]
 }
 
+module "elastic_ip" {
+  source             = "../modules/aws/elastic_ip"
+  env                = local.env
+  nat_1a_instance_id = module.ec2_nat_1a.id
+}
+
 module "security_group" {
   source = "../modules/aws/security_group"
   env    = local.env
   vpc_id = module.vpc.id
+  private_subnets = [
+    module.vpc.subnet[local.subnets.private_1a].cidr_block,
+    module.vpc.subnet[local.subnets.private_1c].cidr_block,
+  ]
 }
 
 module "s3" {
@@ -143,13 +146,13 @@ module "ec2_bastion" {
   security_group_ids   = [module.security_group.id_bastion]
 }
 
-module "ec2_nat" {
+module "ec2_nat_1a" {
   source               = "../modules/aws/ec2"
-  name                 = "cp-nat-${local.env}"
+  name                 = "cp-nat-1a-${local.env}"
   subnet_id            = module.vpc.subnet[local.subnets.public_1a].id
   iam_instance_profile = module.iam_role.instance_profile_cp_nat
   security_group_ids   = [module.security_group.id_nat]
-  enable_elastic_ip    = true
+  source_dest_check    = false
 }
 
 module "ecr" {
