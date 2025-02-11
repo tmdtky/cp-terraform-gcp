@@ -1,7 +1,7 @@
 variable "name" {}
 variable "instance_type" {
   type    = string
-  default = "t2.nano"
+  default = "t2.micro"
 }
 variable "subnet_id" {}
 variable "security_group_ids" {}
