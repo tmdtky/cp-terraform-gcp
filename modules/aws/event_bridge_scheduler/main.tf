@@ -2,8 +2,8 @@ resource "aws_scheduler_schedule_group" "slack_metrics" {
   name = "slack-metrics-${var.env}"
 }
 
-resource "aws_scheduler_schedule" "sync_workspace" {
-  name = "sync-workspace-${var.env}"
+resource "aws_scheduler_schedule" "sync_workspaces" {
+  name = "sync-workspaces-${var.env}"
   flexible_time_window {
     mode = "OFF"
   }
@@ -27,7 +27,6 @@ resource "aws_scheduler_schedule" "sync_workspace" {
       containerOverrides = [
         {
           name    = "batch"
-          command = ["sh", "-c", "./main -wid=1"]
           environment = [
             {
               name  = "MODE"
@@ -35,7 +34,7 @@ resource "aws_scheduler_schedule" "sync_workspace" {
             },
             {
               name  = "TYPE"
-              value = "sync-workspace"
+              value = "sync-workspaces"
             }
           ]
         }
