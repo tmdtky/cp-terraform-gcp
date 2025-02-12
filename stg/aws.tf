@@ -220,11 +220,8 @@ module "rds_cp" {
   subnet_group_name    = "cp-db-subnet-group-${local.env}"
   parameter_group_name = "cp-db-parameter-group-${local.env}"
   security_group_ids   = [module.security_group.id_rds]
-  private_subnet_ids = [
-    module.vpc.subnet[local.subnets.private_1a].id,
-    module.vpc.subnet[local.subnets.private_1c].id,
-  ]
-  multi_az = false
+  private_subnet_ids   = local.private_subnet_ids
+  multi_az             = false
 }
 
 module "ecs_cloud_pratica_backend" {
@@ -237,7 +234,7 @@ module "ecs_cloud_pratica_backend" {
   services = [
     {
       name            = "slack-metrics-api-${local.env}"
-      task_definition = module.ecs_task_definition.arn_slack_metrics
+      task_definition = module.ecs_task_definition.arn_slack_metrics_api
       desired_count   = 1
       launch_type     = "FARGATE_SPOT"
       security_group_ids = [
@@ -330,6 +327,14 @@ module "ses_cp" {
 }
 
 module "event_bridge_scheduler" {
-  source = "../modules/aws/event_bridge_scheduler"
-  env    = local.env
+  source                           = "../modules/aws/event_bridge_scheduler"
+  env                              = local.env
+  private_subnet_ids               = local.private_subnet_ids
+  iam_role_arn_scheduler_execution = module.iam_role.role_arn_cp_scheduler_execution
+
+  slack_metrics = {
+    ecs_cluster_arn                          = module.ecs_cloud_pratica_backend.cluster_arn
+    ecs_task_definition_arn_without_revision = module.ecs_task_definition.arn_without_revision_slack_metrics_batch
+    security_group_id                        = module.security_group.id_slack_metrics_backend
+  }
 }

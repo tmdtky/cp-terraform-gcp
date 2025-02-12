@@ -1,7 +1,7 @@
 /************************************************************
 slack metrics api
 ************************************************************/
-resource "aws_ecs_task_definition" "slack_metrics" {
+resource "aws_ecs_task_definition" "slack_metrics_api" {
   family                   = "slack-metrics-api-${var.env}"
   cpu                      = var.ecs_task_specs.slack_metrics_api.cpu
   memory                   = var.ecs_task_specs.slack_metrics_api.memory
