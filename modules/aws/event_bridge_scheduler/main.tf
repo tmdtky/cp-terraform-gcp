@@ -3,7 +3,8 @@ resource "aws_scheduler_schedule_group" "slack_metrics" {
 }
 
 resource "aws_scheduler_schedule" "sync_workspaces" {
-  name = "sync-workspaces-${var.env}"
+  name       = "sync-workspaces-${var.env}"
+  group_name = aws_scheduler_schedule_group.slack_metrics.name
   flexible_time_window {
     mode = "OFF"
   }
@@ -26,7 +27,7 @@ resource "aws_scheduler_schedule" "sync_workspaces" {
     input = jsonencode({
       containerOverrides = [
         {
-          name    = "batch"
+          name = "batch"
           environment = [
             {
               name  = "MODE"
