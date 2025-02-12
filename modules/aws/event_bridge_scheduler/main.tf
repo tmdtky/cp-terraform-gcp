@@ -11,7 +11,7 @@ resource "aws_scheduler_schedule" "sync_workspaces" {
   schedule_expression          = "cron(0 1 * * ? *)"
   schedule_expression_timezone = "Asia/Tokyo"
   target {
-    role_arn = var.iam_role_arn_scheduler_execution
+    role_arn = var.iam_role_arn_scheduler_slack_metrics
     arn      = var.slack_metrics.ecs_cluster_arn
     ecs_parameters {
       enable_ecs_managed_tags = true

@@ -1,7 +1,7 @@
 variable "env" {
   type = string
 }
-variable "iam_role_arn_scheduler_execution" {
+variable "iam_role_arn_scheduler_slack_metrics" {
   type = string
 }
 variable "private_subnet_ids" {

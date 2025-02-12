@@ -303,8 +303,8 @@ resource "aws_iam_role_policy_attachment" "cp_github_actions" {
 /************************************************************
 EventBridge Scheduler実行ロール
 ************************************************************/
-resource "aws_iam_role" "cp_scheduler_execution" {
-  name = "cp-scheduler-execution-${var.env}"
+resource "aws_iam_role" "cp_scheduler_slack_metrics" {
+  name = "cp-scheduler-slack-metrics-${var.env}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -319,11 +319,11 @@ resource "aws_iam_role" "cp_scheduler_execution" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "cp_scheduler_execution" {
+resource "aws_iam_role_policy_attachment" "cp_scheduler_slack_metrics" {
   for_each = {
-    ecs_run_task = aws_iam_policy.ecs_run_task.arn
-    pass_role    = aws_iam_policy.pass_role.arn
+    ecs_run_task          = aws_iam_policy.ecs_run_task.arn
+    pass_role_to_ecs_task = aws_iam_policy.pass_role_to_ecs_task.arn
   }
-  role       = aws_iam_role.cp_scheduler_execution.name
+  role       = aws_iam_role.cp_scheduler_slack_metrics.name
   policy_arn = each.value
 }

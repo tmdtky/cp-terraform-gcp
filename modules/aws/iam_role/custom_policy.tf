@@ -127,10 +127,10 @@ resource "aws_iam_policy" "iam_read_policy" {
 }
 
 /************************************************************
-PassRole
+PassRole to ECS Task
 ************************************************************/
-resource "aws_iam_policy" "pass_role" {
-  name = "pass-role-${var.env}"
+resource "aws_iam_policy" "pass_role_to_ecs_task" {
+  name = "pass-role-to-ecs-task-${var.env}"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -138,6 +138,11 @@ resource "aws_iam_policy" "pass_role" {
         Effect   = "Allow"
         Action   = "iam:PassRole"
         Resource = "*"
+        Condition = {
+          StringEquals = {
+            "iam:PassedToService" = "ecs-tasks.amazonaws.com"
+          }
+        }
       }
     ]
   })
