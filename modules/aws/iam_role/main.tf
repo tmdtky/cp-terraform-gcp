@@ -289,7 +289,6 @@ data "aws_iam_policy_document" "github_actions" {
   }
 }
 
-
 resource "aws_iam_role_policy_attachment" "cp_github_actions" {
   for_each = {
     ecr             = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser"
@@ -298,5 +297,33 @@ resource "aws_iam_role_policy_attachment" "cp_github_actions" {
     parameter_store = aws_iam_policy.parameter_store_update.arn
   }
   role       = aws_iam_role.cp_github_actions.name
+  policy_arn = each.value
+}
+
+/************************************************************
+EventBridge Scheduler実行ロール
+************************************************************/
+resource "aws_iam_role" "cp_scheduler_execution" {
+  name = "cp-scheduler-execution-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "scheduler.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_scheduler_execution" {
+  for_each = {
+    ecs_run_task = aws_iam_policy.ecs_run_task.arn
+    pass_role    = aws_iam_policy.pass_role.arn
+  }
+  role       = aws_iam_role.cp_scheduler_execution.name
   policy_arn = each.value
 }

@@ -39,6 +39,23 @@ resource "aws_iam_policy" "ecs_write" {
 }
 
 /************************************************************
+ECS RunTask
+************************************************************/
+resource "aws_iam_policy" "ecs_run_task" {
+  name = "ecs-run-task-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = "ecs:RunTask"
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
 Lambda Update
 ************************************************************/
 resource "aws_iam_policy" "lambda_update" {
@@ -103,6 +120,23 @@ resource "aws_iam_policy" "iam_read_policy" {
           "iam:ListAttachedUserPolicies",
           "iam:GetAccountAuthorizationDetails"
         ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
+PassRole
+************************************************************/
+resource "aws_iam_policy" "pass_role" {
+  name = "pass-role-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = "iam:PassRole"
         Resource = "*"
       }
     ]
