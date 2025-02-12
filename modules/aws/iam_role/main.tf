@@ -178,25 +178,6 @@ resource "aws_iam_role_policy_attachment" "ecs_task_execution_s3" {
 }
 
 /************************************************************
-EventBridge Scheduler Execution Role
-************************************************************/
-resource "aws_iam_role" "scheduler_execution" {
-  name = "scheduler-execution-${var.env}"
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Action = "sts:AssumeRole"
-        Effect = "Allow"
-        Principal = {
-          Service = "scheduler.amazonaws.com"
-        }
-      }
-    ]
-  })
-}
-
-/************************************************************
 slack-metrics-backend
 ************************************************************/
 resource "aws_iam_role" "cp_slack_metrics_backend" {
