@@ -273,7 +273,7 @@ data "aws_iam_policy_document" "github_actions" {
 resource "aws_iam_role_policy_attachment" "cp_github_actions" {
   for_each = {
     ecr             = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser"
-    ecs             = aws_iam_policy.ecs_write.arn
+    ecs             = "arn:aws:iam::aws:policy/AmazonECS_FullAccess"
     lambda          = aws_iam_policy.lambda_update.arn
     parameter_store = aws_iam_policy.parameter_store_update.arn
   }
