@@ -59,6 +59,9 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
       }
     }
   ])
+  lifecycle {
+    ignore_changes = [container_definitions]
+  }
 }
 
 /************************************************************
@@ -110,6 +113,9 @@ resource "aws_ecs_task_definition" "slack_metrics_batch" {
       }
     }
   ])
+  lifecycle {
+    ignore_changes = [container_definitions]
+  }
 }
 
 /************************************************************
@@ -160,4 +166,7 @@ resource "aws_ecs_task_definition" "db_migrator" {
       }
     }
   ])
+  lifecycle {
+    ignore_changes = [container_definitions]
+  }
 }
