@@ -76,22 +76,24 @@ resource "aws_iam_policy" "lambda_update" {
 }
 
 /************************************************************
-Parameter Store Update
+Parameter Store Read and Write
 ************************************************************/
-resource "aws_iam_policy" "parameter_store_update" {
-  name = "parameter-store-update-${var.env}"
+resource "aws_iam_policy" "parameter_store_read_write" {
+  name = "parameter-store-read-write-${var.env}"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
       {
         Effect   = "Allow"
-        Action   = "ssm:PutParameter"
+        Action   = [
+          "ssm:PutParameter",
+          "ssm:GetParameter"
+        ]
         Resource = "*"
       }
     ]
   })
 }
-
 
 /************************************************************
 IAM Read Policy
