@@ -200,6 +200,7 @@ resource "aws_iam_role_policy_attachment" "cp_slack_metrics_backend" {
   for_each = {
     cloud_watch = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
     ssm_core    = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+    sqs         = aws_iam_policy.sqs_read_write.arn
   }
   role       = aws_iam_role.cp_slack_metrics_backend.name
   policy_arn = each.value

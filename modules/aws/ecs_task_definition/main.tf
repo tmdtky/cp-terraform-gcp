@@ -59,9 +59,9 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
       }
     },
     {
-      name      = "worker"
-      image     = "${var.ecr_url_slack_metrics}"
-      essential = true
+      name         = "worker"
+      image        = "${var.ecr_url_slack_metrics}"
+      essential    = true
       portMappings = []
       secrets = [
         {

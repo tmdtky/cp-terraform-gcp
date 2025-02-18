@@ -149,3 +149,25 @@ resource "aws_iam_policy" "pass_role_to_ecs_task" {
     ]
   })
 }
+
+/************************************************************
+SQS Read and Write
+************************************************************/
+resource "aws_iam_policy" "sqs_read_write" {
+  name = "sqs-read-write-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "sqs:SendMessage",
+          "sqs:ReceiveMessage",
+          "sqs:DeleteMessage"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
