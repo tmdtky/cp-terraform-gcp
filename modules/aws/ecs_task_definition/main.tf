@@ -57,6 +57,7 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
           awslogs-region        = "ap-northeast-1"
         }
       }
+      readonlyRootFilesystem = true
     },
     {
       name         = "worker"
@@ -105,6 +106,7 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
           awslogs-region        = "ap-northeast-1"
         }
       }
+      readonlyRootFilesystem = true
     }
   ])
   lifecycle {
@@ -159,6 +161,7 @@ resource "aws_ecs_task_definition" "slack_metrics_batch" {
           awslogs-region        = "ap-northeast-1"
         }
       }
+      readonlyRootFilesystem = true
     }
   ])
   lifecycle {
@@ -212,6 +215,7 @@ resource "aws_ecs_task_definition" "db_migrator" {
           awslogs-region        = "ap-northeast-1"
         }
       }
+      readonlyRootFilesystem = true
     }
   ])
   lifecycle {
