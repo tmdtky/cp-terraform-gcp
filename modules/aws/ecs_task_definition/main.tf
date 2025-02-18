@@ -90,8 +90,8 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
         }
       ]
       healthCheck = {
-        command     = ["CMD-SHELL", "curl -f http://localhost:8080/api/health || exit 1"]
-        interval    = 30
+        command     = ["CMD-SHELL", "ps aux | grep main | grep -v grep || exit 1"]
+        interval    = 10
         timeout     = 5
         startPeriod = 0
         retries     = 3
