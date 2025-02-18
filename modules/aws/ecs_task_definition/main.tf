@@ -57,6 +57,54 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
           awslogs-region        = "ap-northeast-1"
         }
       }
+    },
+    {
+      name      = "worker"
+      image     = "${var.ecr_url_slack_metrics}"
+      essential = true
+      portMappings = []
+      secrets = [
+        {
+          name      = "POSTGRES_MAIN_HOST"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:host::"
+        },
+        {
+          name      = "POSTGRES_MAIN_USER"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:slack_metrics_user::"
+        },
+        {
+          name      = "POSTGRES_MAIN_PASSWORD"
+          valueFrom = "${var.secrets_manager_arn_db_main_instance}:slack_metrics_password::"
+        },
+      ],
+      environment = [
+        {
+          name  = "MODE"
+          value = "sqs"
+        }
+      ],
+      environmentFiles = [
+        {
+          type  = "s3"
+          value = "${var.arn_cp_config_bucket}/slack-metrics-${var.env}.env"
+        }
+      ]
+      healthCheck = {
+        command     = ["CMD-SHELL", "curl -f http://localhost:8080/api/health || exit 1"]
+        interval    = 30
+        timeout     = 5
+        startPeriod = 0
+        retries     = 3
+      }
+      logConfiguration = {
+        logDriver = "awslogs"
+        options = {
+          awslogs-create-group  = "true"
+          awslogs-group         = "/ecs/slack-metrics-worker-${var.env}"
+          awslogs-stream-prefix = "ecs"
+          awslogs-region        = "ap-northeast-1"
+        }
+      }
     }
   ])
   lifecycle {
