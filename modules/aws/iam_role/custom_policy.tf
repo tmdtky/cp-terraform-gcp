@@ -171,3 +171,19 @@ resource "aws_iam_policy" "sqs_read_write" {
   })
 }
 
+/************************************************************
+SES Send Email
+************************************************************/
+resource "aws_iam_policy" "ses_send_email" {
+  name = "ses-send-email-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = ["ses:SendEmail", "ses:SendRawEmail"]
+        Resource = "*"
+      }
+    ]
+  })
+}
