@@ -67,6 +67,6 @@ resource "aws_route53_record" "ses_dkim_cname" {
   zone_id = aws_route53_zone.zone.zone_id
   name    = "${element(var.ses.dkim_tokens, count.index)}._domainkey"
   type    = "CNAME"
-  ttl     = "300"
+  ttl     = "1800"
   records = ["${element(var.ses.dkim_tokens, count.index)}.dkim.amazonses.com"]
 }
