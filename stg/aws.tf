@@ -229,7 +229,7 @@ module "ecs_cloud_pratica_backend" {
   env    = local.env
   cluster = {
     name                      = "cloud-pratica-backend-${local.env}"
-    enable_container_insights = true
+    enable_container_insights = false
   }
   services = [
     {
