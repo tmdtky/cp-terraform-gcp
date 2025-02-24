@@ -49,9 +49,7 @@ module "iam_role" {
   // PowerUserAccessロールにアクセスできるアカウントID
   allowed_power_user_account_ids = []
   // AdministratorAccessロールにアクセスできるアカウントID
-  allowed_administrator_account_ids = [
-    "225989359336", // ぐらめる
-  ]
+  allowed_administrator_account_ids = []
   // Github Actions OIDC Provider
   oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
 }

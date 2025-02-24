@@ -30,10 +30,6 @@ resource "aws_scheduler_schedule" "sync_workspaces" {
           name = "batch"
           environment = [
             {
-              name  = "MODE"
-              value = "batch"
-            },
-            {
               name  = "TYPE"
               value = "sync-workspaces"
             }
