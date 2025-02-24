@@ -84,4 +84,7 @@ resource "aws_scheduler_schedule" "sync_users" {
       maximum_retry_attempts       = 3
     }
   }
+  lifecycle {
+    ignore_changes = [schedule_expression]
+  }
 }
