@@ -61,8 +61,8 @@ resource "aws_ssm_parameter" "ecspresso_sg_id_slack_metrics_backend" {
   }
 }
 
-resource "aws_ssm_parameter" "ecspresso_target_group_arn_slack_metrics_api" {
-  name  = "/ecspresso-${var.env}/target-group-arn-slack-metrics-api"
+resource "aws_ssm_parameter" "ecspresso_tg_arn_slack_metrics_api" {
+  name  = "/ecspresso-${var.env}/tg-arn-slack-metrics-api"
   type  = "String"
   value = "value"
   lifecycle {

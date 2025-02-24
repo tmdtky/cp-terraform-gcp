@@ -87,7 +87,27 @@ resource "aws_iam_policy" "parameter_store_read_write" {
         Effect = "Allow"
         Action = [
           "ssm:PutParameter",
-          "ssm:GetParameter"
+          "ssm:GetParameter",
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
+Secrets Manager Read Policy
+************************************************************/
+resource "aws_iam_policy" "secrets_manager_read_policy" {
+  name = "secrets-manager-read-policy-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "secretsmanager:GetSecretValue",
+          "secretsmanager:DescribeSecret"
         ]
         Resource = "*"
       }
