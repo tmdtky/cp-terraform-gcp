@@ -333,7 +333,7 @@ resource "aws_iam_role" "cp_slack_metrics_client" {
 
 resource "aws_iam_role_policy_attachment" "cp_slack_metrics_client" {
   for_each = {
-    cloudwatch = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
+    cloudwatch = aws_iam_policy.cloud_watch_logs_write.arn
   }
   role       = aws_iam_role.cp_slack_metrics_client.name
   policy_arn = each.value
