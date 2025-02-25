@@ -311,3 +311,30 @@ resource "aws_iam_role_policy_attachment" "cp_scheduler_slack_metrics" {
   role       = aws_iam_role.cp_scheduler_slack_metrics.name
   policy_arn = each.value
 }
+
+/************************************************************
+Amplify slack-metrics-client
+************************************************************/
+resource "aws_iam_role" "cp_slack_metrics_client" {
+  name = "cp-slack-metrics-client-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "amplify.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_slack_metrics_client" {
+  for_each = {
+    cloudwatch = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
+  }
+  role       = aws_iam_role.cp_slack_metrics_client.name
+  policy_arn = each.value
+}
