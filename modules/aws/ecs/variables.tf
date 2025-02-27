@@ -8,20 +8,7 @@ variable "cluster" {
 
 variable "services" {
   type = list(object({
-    name            = string
-    launch_type     = string
-    desired_count   = number
-    task_definition = string
-    load_balancers = optional(list(object({
-      target_group_arn = string
-      container_name   = string
-      container_port   = number
-    })))
-    security_group_ids                 = list(string)
-    subnet_ids                         = list(string)
-    deployment_maximum_percent         = number
-    deployment_minimum_healthy_percent = number
-    enable_execute_command             = bool
+    name = string
     auto_scaling = optional(object({
       min_capacity = number
       max_capacity = number

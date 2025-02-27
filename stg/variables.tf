@@ -16,6 +16,9 @@ locals {
     module.vpc.subnet[local.subnets.private_1a].id,
     module.vpc.subnet[local.subnets.private_1c].id,
   ]
+  ecs_task_definition_arns = {
+    slack_metrics_batch = "arn:aws:ecs:${local.region}:${local.account_id}:task-definition/slack-metrics-batch-${local.env}"
+  }
 }
 
 /************************************************************

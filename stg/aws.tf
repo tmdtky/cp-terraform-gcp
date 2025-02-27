@@ -232,66 +232,19 @@ module "ecs_cloud_pratica_backend" {
   }
   services = [
     {
-      name            = "slack-metrics-api-${local.env}"
-      task_definition = module.ecs_task_definition.arn_slack_metrics_api
-      desired_count   = 1
-      launch_type     = "FARGATE_SPOT"
-      security_group_ids = [
-        module.security_group.id_slack_metrics_backend
-      ]
-      subnet_ids = [
-        module.vpc.subnet[local.subnets.private_1a].id,
-        module.vpc.subnet[local.subnets.private_1c].id,
-      ]
-      deployment_minimum_healthy_percent = 100
-      deployment_maximum_percent         = 200
-      enable_execute_command             = true
-      load_balancers = [
-        {
-          target_group_arn = module.target_group.arn_slack_metrics_api
-          container_name   = "api"
-          container_port   = 8080
+      name = "slack-metrics-api-${local.env}"
+      auto_scaling = {
+        min_capacity = 1
+        max_capacity = 2
+        cpu = {
+          target_value = 70
         }
-      ]
+        memory = {
+          target_value = 70
+        }
+      }
     }
   ]
-}
-
-module "ecs_task_definition" {
-  source = "../modules/aws/ecs_task_definition"
-  env    = local.env
-
-  // ECS Task Specs
-  ecs_task_specs = {
-    slack_metrics_api = {
-      cpu    = 256
-      memory = 512
-    }
-    slack_metrics_batch = {
-      cpu    = 256
-      memory = 512
-    }
-    db_migrator = {
-      cpu    = 256
-      memory = 512
-    }
-  }
-
-  // ECS Task Execution Role
-  ecs_task_execution_role_arn = module.iam_role.role_arn_ecs_task_execution
-
-  // ECR
-  ecr_url_slack_metrics = "${module.ecr.url_slack_metrics}:${module.parameter_store.image_tag_slack_metrics}"
-  ecr_url_db_migrator   = "${module.ecr.url_db_migrator}:${module.parameter_store.image_tag_db_migrator}"
-
-  // ECS Task Role
-  ecs_task_role_arn_slack_metrics = module.iam_role.role_arn_cp_slack_metrics_backend
-  ecs_task_role_arn_db_migrator   = module.iam_role.role_arn_cp_db_migrator
-  // S3
-  arn_cp_config_bucket = module.s3.arn_cp_config_bucket
-
-  // Secrets Manager for DB
-  secrets_manager_arn_db_main_instance = module.secrets_manager.arn_db_main_instance
 }
 
 module "alb_cp" {
@@ -333,7 +286,7 @@ module "event_bridge_scheduler" {
 
   slack_metrics = {
     ecs_cluster_arn                          = module.ecs_cloud_pratica_backend.cluster_arn
-    ecs_task_definition_arn_without_revision = module.ecs_task_definition.arn_without_revision_slack_metrics_batch
+    ecs_task_definition_arn_without_revision = local.ecs_task_definition_arns.slack_metrics_batch
     security_group_id                        = module.security_group.id_slack_metrics_backend
   }
 }
