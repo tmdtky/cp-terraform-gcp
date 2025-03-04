@@ -1,4 +1,3 @@
-
 resource "aws_lb_target_group" "slack_metrics_api" {
   vpc_id                            = var.vpc_id
   name                              = "slack-metrics-api-${var.env}"

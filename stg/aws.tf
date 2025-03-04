@@ -108,7 +108,6 @@ module "parameter_store" {
   env    = local.env
 }
 
-
 module "oidc_github_actions" {
   source = "../modules/aws/oidc_github_actions"
 }
