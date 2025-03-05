@@ -75,7 +75,6 @@ resource "aws_lb_listener_rule" "https_listener_rule" {
 /************************************************************
 http listener
 ************************************************************/
-
 resource "aws_lb_listener" "http_listener" {
   count             = var.http_listener != null ? 1 : 0
   load_balancer_arn = aws_lb.alb.arn
@@ -126,4 +125,3 @@ resource "aws_lb_listener_rule" "http_listener_rule" {
     }
   }
 }
-
