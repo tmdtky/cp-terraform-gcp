@@ -137,7 +137,7 @@ module "iam_role" {
 }
 
 module "ec2_bastion" {
-  source               = "../modules/aws/ec2"
+  source               = "../modules/aws/ec2_unit"
   name                 = "cp-bastion-${local.env}"
   subnet_id            = module.vpc.subnet[local.subnets.public_1a].id
   iam_instance_profile = module.iam_role.instance_profile_cp_bastion
@@ -145,7 +145,7 @@ module "ec2_bastion" {
 }
 
 module "ec2_nat_1a" {
-  source               = "../modules/aws/ec2"
+  source               = "../modules/aws/ec2_unit"
   name                 = "cp-nat-1a-${local.env}"
   subnet_id            = module.vpc.subnet[local.subnets.public_1a].id
   iam_instance_profile = module.iam_role.instance_profile_cp_nat
