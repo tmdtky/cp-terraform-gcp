@@ -34,13 +34,17 @@ module "iam_role" {
 }
 
 module "route53_cloud_pratica_com" {
-  source    = "../modules/aws/route53"
+  source    = "../modules/aws/route53_unit"
   zone_name = local.base_host
   records   = []
+  ses = {
+    enable      = true
+    dkim_tokens = module.ses_cp.dkim_tokens
+  }
 }
 
 module "ses_cp" {
-  source                  = "../modules/aws/ses"
+  source                  = "../modules/aws/ses_unit"
   env                     = local.env
   domain                  = "cloud-pratica.com"
   identifier              = "cp"

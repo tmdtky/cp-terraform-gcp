@@ -224,7 +224,7 @@ module "target_group" {
 }
 
 module "ses_cp" {
-  source                  = "../modules/aws/ses"
+  source                  = "../modules/aws/ses_unit"
   env                     = local.env
   domain                  = "${local.env}.cloud-pratica.com"
   identifier              = "cp"

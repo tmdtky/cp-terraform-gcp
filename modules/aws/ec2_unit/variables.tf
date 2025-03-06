@@ -1,11 +1,19 @@
-variable "name" {}
+variable "name" {
+  type = string
+}
 variable "instance_type" {
   type    = string
   default = "t2.micro"
 }
-variable "subnet_id" {}
-variable "security_group_ids" {}
-variable "iam_instance_profile" {}
+variable "subnet_id" {
+  type = string
+}
+variable "security_group_ids" {
+  type = list(string)
+}
+variable "iam_instance_profile" {
+  type = string
+}
 variable "source_dest_check" {
   type    = bool
   default = true
