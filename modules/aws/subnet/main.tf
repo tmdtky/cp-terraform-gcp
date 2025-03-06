@@ -1,4 +1,3 @@
-
 resource "aws_subnet" "public_1a" {
   vpc_id                  = var.vpc_id
   cidr_block              = "10.0.0.0/18"
