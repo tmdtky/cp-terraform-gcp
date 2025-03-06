@@ -207,7 +207,7 @@ module "acm_cloud_pratica_com_us_east_1" {
 # }
 
 module "rds_cp" {
-  source               = "../modules/aws/rds"
+  source               = "../modules/aws/rds_unit"
   env                  = local.env
   identifier           = "cloud-pratica-${local.env}"
   engine               = "postgres"
@@ -223,7 +223,7 @@ module "rds_cp" {
 }
 
 module "ecs_cloud_pratica_backend" {
-  source = "../modules/aws/ecs"
+  source = "../modules/aws/ecs_unit"
   env    = local.env
   cluster = {
     name                      = "cloud-pratica-backend-${local.env}"
@@ -247,7 +247,7 @@ module "ecs_cloud_pratica_backend" {
 }
 
 module "alb_cp" {
-  source             = "../modules/aws/alb"
+  source             = "../modules/aws/alb_unit"
   name               = "cp-alb-${local.env}"
   env                = local.env
   security_group_ids = [module.security_group.id_alb_cp]
