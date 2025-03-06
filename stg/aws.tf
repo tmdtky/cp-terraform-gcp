@@ -29,7 +29,7 @@ module "route_table" {
   env                      = local.env
   vpc_id                   = module.vpc.id_cloud_pratica
   internet_gateway_id      = module.internet_gateway.id
-  nat_network_interface_id = module.ec2_nat_1a.network_interface_id
+  nat_network_interface_id = module.ec2.network_interface_id_nat_1a
   private_subnet_ids       = local.private_subnet_ids
   public_subnet_ids        = local.public_subnet_ids
 }
@@ -37,7 +37,7 @@ module "route_table" {
 module "elastic_ip" {
   source             = "../modules/aws/elastic_ip"
   env                = local.env
-  nat_1a_instance_id = module.ec2_nat_1a.id
+  nat_1a_instance_id = module.ec2.id_nat_1a
 }
 
 module "security_group" {
@@ -93,21 +93,18 @@ module "iam_role" {
   oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
 }
 
-module "ec2_bastion" {
-  source               = "../modules/aws/ec2_unit"
-  name                 = "cp-bastion-${local.env}"
-  subnet_id            = module.subnet.id_public_1a
-  iam_instance_profile = module.iam_role.instance_profile_cp_bastion
-  security_group_ids   = [module.security_group.id_bastion]
-}
-
-module "ec2_nat_1a" {
-  source               = "../modules/aws/ec2_unit"
-  name                 = "cp-nat-1a-${local.env}"
-  subnet_id            = module.subnet.id_public_1a
-  iam_instance_profile = module.iam_role.instance_profile_cp_nat
-  security_group_ids   = [module.security_group.id_nat]
-  source_dest_check    = false
+module "ec2" {
+  env              = local.env
+  source           = "../modules/aws/ec2"
+  public_subnet_id = module.subnet.id_public_1a
+  bastion = {
+    iam_instance_profile = module.iam_role.instance_profile_cp_bastion
+    security_group_id    = module.security_group.id_bastion
+  }
+  nat_1a = {
+    iam_instance_profile = module.iam_role.instance_profile_cp_nat
+    security_group_id    = module.security_group.id_nat
+  }
 }
 
 module "ecr" {
