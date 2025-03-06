@@ -9,49 +9,28 @@ module "route53_cloud_pratica_com" {
 }
 
 module "vpc" {
-  source         = "../modules/aws/vpc"
-  vpc_name       = "cloud-pratica-${local.env}"
-  vpc_cidr_block = local.vpc_ip_cloud_pratica
-  subnets = [
-    {
-      name       = local.subnets.public_1a
-      cidr_block = "10.0.0.0/18"
-      az         = "ap-northeast-1a"
-      is_public  = true
-    },
-    {
-      name       = local.subnets.public_1c
-      cidr_block = "10.0.64.0/18"
-      az         = "ap-northeast-1c"
-      is_public  = true
-    },
-    {
-      name       = local.subnets.private_1a
-      cidr_block = "10.0.128.0/18"
-      az         = "ap-northeast-1a"
-      is_public  = false
-    },
-    {
-      name       = local.subnets.private_1c
-      cidr_block = "10.0.192.0/18"
-      az         = "ap-northeast-1c"
-      is_public  = false
-    },
-  ]
+  source = "../modules/aws/vpc"
+  env    = local.env
+}
+
+module "subnet" {
+  source = "../modules/aws/subnet"
+  env    = local.env
+  vpc_id = module.vpc.id_cloud_pratica
 }
 
 module "internet_gateway" {
   source = "../modules/aws/internet_gateway"
   name   = "cp-igw-${local.env}"
-  vpc_id = module.vpc.id
+  vpc_id = module.vpc.id_cloud_pratica
 }
 module "route_table_private" {
   source = "../modules/aws/route_table"
   name   = "cp-rtb-private-${local.env}"
-  vpc_id = module.vpc.id
+  vpc_id = module.vpc.id_cloud_pratica
   subnet_ids = [
-    module.vpc.subnet[local.subnets.private_1a].id,
-    module.vpc.subnet[local.subnets.private_1c].id,
+    module.subnet.id_private_1a,
+    module.subnet.id_private_1c,
   ]
   routes = [
     {
@@ -64,10 +43,10 @@ module "route_table_private" {
 module "route_table_public" {
   source = "../modules/aws/route_table"
   name   = "cp-rtb-public-${local.env}"
-  vpc_id = module.vpc.id
+  vpc_id = module.vpc.id_cloud_pratica
   subnet_ids = [
-    module.vpc.subnet[local.subnets.public_1a].id,
-    module.vpc.subnet[local.subnets.public_1c].id,
+    module.subnet.id_public_1a,
+    module.subnet.id_public_1c,
   ]
   routes = [
     {
@@ -86,10 +65,10 @@ module "elastic_ip" {
 module "security_group" {
   source = "../modules/aws/security_group"
   env    = local.env
-  vpc_id = module.vpc.id
-  private_subnets = [
-    module.vpc.subnet[local.subnets.private_1a].cidr_block,
-    module.vpc.subnet[local.subnets.private_1c].cidr_block,
+  vpc_id = module.vpc.id_cloud_pratica
+  private_subnet_cidr_blocks = [
+    module.subnet.cidr_block_private_1a,
+    module.subnet.cidr_block_private_1c,
   ]
 }
 
@@ -139,7 +118,7 @@ module "iam_role" {
 module "ec2_bastion" {
   source               = "../modules/aws/ec2_unit"
   name                 = "cp-bastion-${local.env}"
-  subnet_id            = module.vpc.subnet[local.subnets.public_1a].id
+  subnet_id            = module.subnet.id_public_1a
   iam_instance_profile = module.iam_role.instance_profile_cp_bastion
   security_group_ids   = [module.security_group.id_bastion]
 }
@@ -147,7 +126,7 @@ module "ec2_bastion" {
 module "ec2_nat_1a" {
   source               = "../modules/aws/ec2_unit"
   name                 = "cp-nat-1a-${local.env}"
-  subnet_id            = module.vpc.subnet[local.subnets.public_1a].id
+  subnet_id            = module.subnet.id_public_1a
   iam_instance_profile = module.iam_role.instance_profile_cp_nat
   security_group_ids   = [module.security_group.id_nat]
   source_dest_check    = false
@@ -252,8 +231,8 @@ module "alb_cp" {
   env                = local.env
   security_group_ids = [module.security_group.id_alb_cp]
   subnet_ids = [
-    module.vpc.subnet[local.subnets.public_1a].id,
-    module.vpc.subnet[local.subnets.public_1c].id,
+    module.subnet.id_public_1a,
+    module.subnet.id_public_1c,
   ]
   // HTTPS Listener
   https_listener = {
@@ -266,7 +245,7 @@ module "alb_cp" {
 module "target_group" {
   source = "../modules/aws/target_group"
   env    = local.env
-  vpc_id = module.vpc.id
+  vpc_id = module.vpc.id_cloud_pratica
 }
 
 module "ses_cp" {

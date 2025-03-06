@@ -1,33 +1,12 @@
 module "vpc" {
-  source         = "../modules/aws/vpc"
-  vpc_name       = "cloud-pratica-${local.env}"
-  vpc_cidr_block = local.vpc_ip_cloud_pratica
-  subnets = [
-    {
-      name       = local.subnets.public_1a
-      cidr_block = "10.0.0.0/18"
-      az         = "ap-northeast-1a"
-      is_public  = true
-    },
-    {
-      name       = local.subnets.public_1c
-      cidr_block = "10.0.64.0/18"
-      az         = "ap-northeast-1c"
-      is_public  = true
-    },
-    {
-      name       = local.subnets.private_1a
-      cidr_block = "10.0.128.0/18"
-      az         = "ap-northeast-1a"
-      is_public  = false
-    },
-    {
-      name       = local.subnets.private_1c
-      cidr_block = "10.0.192.0/18"
-      az         = "ap-northeast-1c"
-      is_public  = false
-    },
-  ]
+  source = "../modules/aws/vpc"
+  env    = local.env
+}
+
+module "subnet" {
+  source = "../modules/aws/subnet"
+  env    = local.env
+  vpc_id = module.vpc.id_cloud_pratica
 }
 
 module "s3" {
@@ -58,6 +37,10 @@ module "route53_cloud_pratica_com" {
   source    = "../modules/aws/route53"
   zone_name = local.base_host
   records   = []
+  ses = {
+    enable      = true
+    dkim_tokens = module.ses_cp.dkim_tokens
+  }
 }
 
 module "ses_cp" {
