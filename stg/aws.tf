@@ -1,5 +1,5 @@
 module "route53_cloud_pratica_com" {
-  source    = "../modules/aws/route53"
+  source    = "../modules/aws/route53_unit"
   zone_name = local.base_host
   records   = []
   ses = {
@@ -24,36 +24,14 @@ module "internet_gateway" {
   name   = "cp-igw-${local.env}"
   vpc_id = module.vpc.id_cloud_pratica
 }
-module "route_table_private" {
-  source = "../modules/aws/route_table"
-  name   = "cp-rtb-private-${local.env}"
-  vpc_id = module.vpc.id_cloud_pratica
-  subnet_ids = [
-    module.subnet.id_private_1a,
-    module.subnet.id_private_1c,
-  ]
-  routes = [
-    {
-      cidr_block           = "0.0.0.0/0"
-      network_interface_id = module.ec2_nat_1a.network_interface_id
-    },
-  ]
-}
-
-module "route_table_public" {
-  source = "../modules/aws/route_table"
-  name   = "cp-rtb-public-${local.env}"
-  vpc_id = module.vpc.id_cloud_pratica
-  subnet_ids = [
-    module.subnet.id_public_1a,
-    module.subnet.id_public_1c,
-  ]
-  routes = [
-    {
-      cidr_block          = "0.0.0.0/0"
-      internet_gateway_id = module.internet_gateway.id
-    },
-  ]
+module "route_table" {
+  source                   = "../modules/aws/route_table"
+  env                      = local.env
+  vpc_id                   = module.vpc.id_cloud_pratica
+  internet_gateway_id      = module.internet_gateway.id
+  nat_network_interface_id = module.ec2_nat_1a.network_interface_id
+  private_subnet_ids       = local.private_subnet_ids
+  public_subnet_ids        = local.public_subnet_ids
 }
 
 module "elastic_ip" {

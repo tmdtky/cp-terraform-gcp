@@ -34,7 +34,7 @@ module "iam_role" {
 }
 
 module "route53_cloud_pratica_com" {
-  source    = "../modules/aws/route53"
+  source    = "../modules/aws/route53_unit"
   zone_name = local.base_host
   records   = []
   ses = {
