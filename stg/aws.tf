@@ -243,5 +243,9 @@ module "event_bridge_scheduler" {
   }
   cost_cutter = {
     iam_role_arn = module.iam_role.role_arn_cp_scheduler_cost_cutter
+    ec2_instance_ids = [
+      module.ec2.id_bastion,
+      module.ec2.id_nat_1a,
+    ]
   }
 }

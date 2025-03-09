@@ -89,13 +89,13 @@ resource "aws_scheduler_schedule" "sync_users" {
   }
 }
 
-resource "aws_scheduler_schedule_group" "ops" {
-  name = "ops-${var.env}"
+resource "aws_scheduler_schedule_group" "cost_cutter" {
+  name = "cost-cutter-${var.env}"
 }
 
-resource "aws_scheduler_schedule" "db_start" {
-  name       = "cp-db-start-${var.env}"
-  group_name = aws_scheduler_schedule_group.ops.name
+resource "aws_scheduler_schedule" "start_db_instance_cp" {
+  name       = "start-db-instance-cp-${var.env}"
+  group_name = aws_scheduler_schedule_group.cost_cutter.name
 
   schedule_expression          = "cron(45 1 ? * 2 *)"
   schedule_expression_timezone = "Asia/Tokyo"
@@ -112,9 +112,9 @@ resource "aws_scheduler_schedule" "db_start" {
   }
 }
 
-resource "aws_scheduler_schedule" "db_stop" {
-  name       = "cp-db-stop-${var.env}"
-  group_name = aws_scheduler_schedule_group.ops.name
+resource "aws_scheduler_schedule" "stop_db_instance_cp" {
+  name       = "stop-db-instance-cp-${var.env}"
+  group_name = aws_scheduler_schedule_group.cost_cutter.name
 
   schedule_expression          = "cron(0 2 * * ? *)"
   schedule_expression_timezone = "Asia/Tokyo"
@@ -126,6 +126,25 @@ resource "aws_scheduler_schedule" "db_stop" {
     arn = "arn:aws:scheduler:::aws-sdk:rds:stopDBInstance"
     input = jsonencode({
       DbInstanceIdentifier = local.rds_identifier_cloud_pratica
+    })
+    role_arn = var.cost_cutter.iam_role_arn
+  }
+}
+
+resource "aws_scheduler_schedule" "stop_ec2_instances" {
+  name       = "stop-ec2-instances-${var.env}"
+  group_name = aws_scheduler_schedule_group.cost_cutter.name
+
+  schedule_expression          = "cron(0 2 * * ? *)"
+  schedule_expression_timezone = "Asia/Tokyo"
+  state                        = "ENABLED"
+  flexible_time_window {
+    mode = "OFF"
+  }
+  target {
+    arn = "arn:aws:scheduler:::aws-sdk:ec2:stopInstances"
+    input = jsonencode({
+      InstanceIds = var.cost_cutter.ec2_instance_ids
     })
     role_arn = var.cost_cutter.iam_role_arn
   }

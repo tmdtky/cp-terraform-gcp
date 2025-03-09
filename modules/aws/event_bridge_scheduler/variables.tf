@@ -17,7 +17,8 @@ variable "slack_metrics" {
 
 variable "cost_cutter" {
   type = object({
-    iam_role_arn = string
+    iam_role_arn     = string
+    ec2_instance_ids = list(string)
   })
 }
 
