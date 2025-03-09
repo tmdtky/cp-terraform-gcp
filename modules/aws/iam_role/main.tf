@@ -338,3 +338,32 @@ resource "aws_iam_role_policy_attachment" "cp_slack_metrics_client" {
   role       = aws_iam_role.cp_slack_metrics_client.name
   policy_arn = each.value
 }
+
+/************************************************************
+EventBridge Scheduler aws-cost-cutter
+************************************************************/
+resource "aws_iam_role" "cp_scheduler_cost_cutter" {
+  name = "cp-scheduler-cost-cutter-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "scheduler.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_scheduler_cost_cutter" {
+  for_each = {
+    rds = aws_iam_policy.rds_start_stop.arn
+    ecs = aws_iam_policy.ecs_write.arn
+    ec2 = aws_iam_policy.ec2_start_stop.arn
+  }
+  role       = aws_iam_role.cp_scheduler_cost_cutter.name
+  policy_arn = each.value
+}

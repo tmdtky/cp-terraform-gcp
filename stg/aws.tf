@@ -232,14 +232,16 @@ module "ses_cp" {
 }
 
 module "event_bridge_scheduler" {
-  source                               = "../modules/aws/event_bridge_scheduler"
-  env                                  = local.env
-  private_subnet_ids                   = local.private_subnet_ids
-  iam_role_arn_scheduler_slack_metrics = module.iam_role.role_arn_cp_scheduler_slack_metrics
-
+  source             = "../modules/aws/event_bridge_scheduler"
+  env                = local.env
+  private_subnet_ids = local.private_subnet_ids
   slack_metrics = {
+    iam_role_arn                             = module.iam_role.role_arn_cp_scheduler_slack_metrics
     ecs_cluster_arn                          = module.ecs_cloud_pratica_backend.cluster_arn
     ecs_task_definition_arn_without_revision = local.ecs_task_definition_arns.slack_metrics_batch
     security_group_id                        = module.security_group.id_slack_metrics_backend
+  }
+  cost_cutter = {
+    iam_role_arn = module.iam_role.role_arn_cp_scheduler_cost_cutter
   }
 }

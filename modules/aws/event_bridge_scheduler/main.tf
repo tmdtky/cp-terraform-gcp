@@ -11,7 +11,7 @@ resource "aws_scheduler_schedule" "sync_workspaces" {
   schedule_expression          = "cron(0 1 * * ? *)"
   schedule_expression_timezone = "Asia/Tokyo"
   target {
-    role_arn = var.iam_role_arn_scheduler_slack_metrics
+    role_arn = var.slack_metrics.iam_role_arn
     arn      = var.slack_metrics.ecs_cluster_arn
     ecs_parameters {
       enable_ecs_managed_tags = true
@@ -53,7 +53,7 @@ resource "aws_scheduler_schedule" "sync_users" {
   schedule_expression          = "cron(0 1 * * ? *)"
   schedule_expression_timezone = "Asia/Tokyo"
   target {
-    role_arn = var.iam_role_arn_scheduler_slack_metrics
+    role_arn = var.slack_metrics.iam_role_arn
     arn      = var.slack_metrics.ecs_cluster_arn
     ecs_parameters {
       enable_ecs_managed_tags = true
@@ -86,5 +86,47 @@ resource "aws_scheduler_schedule" "sync_users" {
   }
   lifecycle {
     ignore_changes = [schedule_expression]
+  }
+}
+
+resource "aws_scheduler_schedule_group" "ops" {
+  name = "ops-${var.env}"
+}
+
+resource "aws_scheduler_schedule" "db_start" {
+  name       = "cp-db-start-${var.env}"
+  group_name = aws_scheduler_schedule_group.ops.name
+
+  schedule_expression          = "cron(45 1 ? * 2 *)"
+  schedule_expression_timezone = "Asia/Tokyo"
+  state                        = "ENABLED"
+  flexible_time_window {
+    mode = "OFF"
+  }
+  target {
+    arn = "arn:aws:scheduler:::aws-sdk:rds:startDBInstance"
+    input = jsonencode({
+      DbInstanceIdentifier = local.rds_identifier_cloud_pratica
+    })
+    role_arn = var.cost_cutter.iam_role_arn
+  }
+}
+
+resource "aws_scheduler_schedule" "db_stop" {
+  name       = "cp-db-stop-${var.env}"
+  group_name = aws_scheduler_schedule_group.ops.name
+
+  schedule_expression          = "cron(0 2 * * ? *)"
+  schedule_expression_timezone = "Asia/Tokyo"
+  state                        = "ENABLED"
+  flexible_time_window {
+    mode = "OFF"
+  }
+  target {
+    arn = "arn:aws:scheduler:::aws-sdk:rds:stopDBInstance"
+    input = jsonencode({
+      DbInstanceIdentifier = local.rds_identifier_cloud_pratica
+    })
+    role_arn = var.cost_cutter.iam_role_arn
   }
 }
