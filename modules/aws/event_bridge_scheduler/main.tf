@@ -1,3 +1,6 @@
+/************************************************************
+Slack Metrics
+************************************************************/
 resource "aws_scheduler_schedule_group" "slack_metrics" {
   name = "slack-metrics-${var.env}"
 }
@@ -89,6 +92,9 @@ resource "aws_scheduler_schedule" "sync_users" {
   }
 }
 
+/************************************************************
+Cost Cutter
+************************************************************/
 resource "aws_scheduler_schedule_group" "cost_cutter" {
   name = "cost-cutter-${var.env}"
 }
@@ -145,6 +151,27 @@ resource "aws_scheduler_schedule" "stop_ec2_instances" {
     arn = "arn:aws:scheduler:::aws-sdk:ec2:stopInstances"
     input = jsonencode({
       InstanceIds = var.cost_cutter.ec2_instance_ids
+    })
+    role_arn = var.cost_cutter.iam_role_arn
+  }
+}
+
+resource "aws_scheduler_schedule" "scale_in_ecs_service_slack_metrics_api" {
+  name       = "scale-in-ecs-service-slack-metrics-api-${var.env}"
+  group_name = aws_scheduler_schedule_group.cost_cutter.name
+
+  schedule_expression          = "cron(0 2 * * ? *)"
+  schedule_expression_timezone = "Asia/Tokyo"
+  state                        = "ENABLED"
+  flexible_time_window {
+    mode = "OFF"
+  }
+  target {
+    arn = "arn:aws:scheduler:::aws-sdk:ecs:updateService"
+    input = jsonencode({
+      Cluster      = var.cost_cutter.ecs_cluster_arn_cloud_pratica
+      DesiredCount = 0
+      Service      = "slack-metrics-api-${var.env}"
     })
     role_arn = var.cost_cutter.iam_role_arn
   }

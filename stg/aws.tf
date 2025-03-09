@@ -247,5 +247,6 @@ module "event_bridge_scheduler" {
       module.ec2.id_bastion,
       module.ec2.id_nat_1a,
     ]
+    ecs_cluster_arn_cloud_pratica = module.ecs_cloud_pratica_backend.cluster_arn
   }
 }
