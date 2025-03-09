@@ -100,12 +100,13 @@ resource "aws_scheduler_schedule_group" "cost_cutter" {
 }
 
 resource "aws_scheduler_schedule" "start_db_instance_cp" {
-  name       = "start-db-instance-cp-${var.env}"
-  group_name = aws_scheduler_schedule_group.cost_cutter.name
+  group_name  = aws_scheduler_schedule_group.cost_cutter.name
+  name        = "start-db-instance-cp-${var.env}"
+  description = "Cloud PraticaのDBインスタンスを毎週火曜日の深夜1時45分に起動する。(RDSでは7日以上の停止ができないため)"
 
   schedule_expression          = "cron(45 1 ? * 2 *)"
   schedule_expression_timezone = "Asia/Tokyo"
-  state                        = "ENABLED"
+  state                        = var.cost_cutter.enable ? "ENABLED" : "DISABLED"
   flexible_time_window {
     mode = "OFF"
   }
@@ -119,12 +120,13 @@ resource "aws_scheduler_schedule" "start_db_instance_cp" {
 }
 
 resource "aws_scheduler_schedule" "stop_db_instance_cp" {
-  name       = "stop-db-instance-cp-${var.env}"
-  group_name = aws_scheduler_schedule_group.cost_cutter.name
+  group_name  = aws_scheduler_schedule_group.cost_cutter.name
+  name        = "stop-db-instance-cp-${var.env}"
+  description = "Cloud PraticaのDBインスタンスを毎日深夜2時に停止する。"
 
   schedule_expression          = "cron(0 2 * * ? *)"
   schedule_expression_timezone = "Asia/Tokyo"
-  state                        = "ENABLED"
+  state                        = var.cost_cutter.enable ? "ENABLED" : "DISABLED"
   flexible_time_window {
     mode = "OFF"
   }
@@ -138,12 +140,13 @@ resource "aws_scheduler_schedule" "stop_db_instance_cp" {
 }
 
 resource "aws_scheduler_schedule" "stop_ec2_instances" {
-  name       = "stop-ec2-instances-${var.env}"
-  group_name = aws_scheduler_schedule_group.cost_cutter.name
+  group_name  = aws_scheduler_schedule_group.cost_cutter.name
+  name        = "stop-ec2-instances-${var.env}"
+  description = "AWSアカウント内の全てのEC2インスタンスを毎日深夜2時に停止する。"
 
   schedule_expression          = "cron(0 2 * * ? *)"
   schedule_expression_timezone = "Asia/Tokyo"
-  state                        = "ENABLED"
+  state                        = var.cost_cutter.enable ? "ENABLED" : "DISABLED"
   flexible_time_window {
     mode = "OFF"
   }
@@ -157,12 +160,12 @@ resource "aws_scheduler_schedule" "stop_ec2_instances" {
 }
 
 resource "aws_scheduler_schedule" "scale_in_ecs_service_slack_metrics_api" {
-  name       = "scale-in-ecs-service-slack-metrics-api-${var.env}"
-  group_name = aws_scheduler_schedule_group.cost_cutter.name
-
+  group_name                   = aws_scheduler_schedule_group.cost_cutter.name
+  name                         = "scale-in-ecs-service-slack-metrics-api-${var.env}"
+  description                  = "ECSサービス slack-metrics-api のタスク数を毎日深夜2時に0にする。"
   schedule_expression          = "cron(0 2 * * ? *)"
   schedule_expression_timezone = "Asia/Tokyo"
-  state                        = "ENABLED"
+  state                        = var.cost_cutter.enable ? "ENABLED" : "DISABLED"
   flexible_time_window {
     mode = "OFF"
   }
