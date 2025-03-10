@@ -200,20 +200,18 @@ module "ecs_cloud_pratica_backend" {
   ]
 }
 
-module "alb_cp" {
-  source             = "../modules/aws/alb_unit"
-  name               = "cp-alb-${local.env}"
-  env                = local.env
-  security_group_ids = [module.security_group.id_alb_cp]
-  subnet_ids = [
-    module.subnet.id_public_1a,
-    module.subnet.id_public_1c,
-  ]
-  // HTTPS Listener
-  https_listener = {
-    certificate_arn          = module.acm_cloud_pratica_com_ap_northeast_1.arn
-    default_target_group_arn = module.target_group.arn_slack_metrics_api
-    listener_rules           = []
+module "alb" {
+  source = "../modules/aws/alb"
+  env    = local.env
+  main = {
+    security_group_ids = [module.security_group.id_alb_cp]
+    subnet_ids = [
+      module.subnet.id_public_1a,
+      module.subnet.id_public_1c,
+    ]
+    certificate_arn                    = module.acm_cloud_pratica_com_ap_northeast_1.arn
+    target_group_arn_slack_metrics_api = module.target_group.arn_slack_metrics_api
+    slack_metrics_api_host             = local.slack_metrics_api_host
   }
 }
 
