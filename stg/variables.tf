@@ -2,7 +2,6 @@ locals {
   env                    = "stg"
   account_id             = "043309350350"
   region                 = "ap-northeast-1"
-  vpc_ip_cloud_pratica   = "10.0.0.0/16"
   base_host              = "stg.cloud-pratica.com"
   slack_metrics_api_host = "sm-api.${local.base_host}"
   public_subnet_ids = [
