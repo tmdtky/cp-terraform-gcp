@@ -1,7 +1,7 @@
 /************************************************************
 public route table
 ************************************************************/
-resource "aws_route_table" "route_table_public" {
+resource "aws_route_table" "public" {
   vpc_id = var.vpc_id
 
   route {
@@ -15,18 +15,18 @@ resource "aws_route_table" "route_table_public" {
 }
 
 resource "aws_route_table_association" "public" {
-  for_each       = { for subnet_id in var.public_subnet_ids : "${subnet_id}/${aws_route_table.route_table_public.id}" => subnet_id }
-  route_table_id = aws_route_table.route_table_public.id
+  for_each       = { for subnet_id in var.public_subnet_ids : "cp-rtb-public/subnet-${subnet_id}" => subnet_id }
+  route_table_id = aws_route_table.public.id
   subnet_id      = each.value
   depends_on = [
-    aws_route_table.route_table_public,
+    aws_route_table.public,
   ]
 }
 
 /************************************************************
 private route table
 ************************************************************/
-resource "aws_route_table" "route_table_private" {
+resource "aws_route_table" "private" {
   vpc_id = var.vpc_id
 
   route {
@@ -40,10 +40,10 @@ resource "aws_route_table" "route_table_private" {
 }
 
 resource "aws_route_table_association" "private" {
-  for_each       = { for subnet_id in var.private_subnet_ids : "${subnet_id}/${aws_route_table.route_table_private.id}" => subnet_id }
-  route_table_id = aws_route_table.route_table_private.id
+  for_each       = { for subnet_id in var.private_subnet_ids : "cp-rtb-private/subnet-${subnet_id}" => subnet_id }
+  route_table_id = aws_route_table.private.id
   subnet_id      = each.value
   depends_on = [
-    aws_route_table.route_table_private,
+    aws_route_table.private,
   ]
 }
