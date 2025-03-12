@@ -1,3 +1,3 @@
-output "id" {
-  value = aws_internet_gateway.internet_gateway.id
+output "id_cloud_pratica" {
+  value = aws_internet_gateway.cloud_pratica.id
 }

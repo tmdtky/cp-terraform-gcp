@@ -21,14 +21,15 @@ module "subnet" {
 
 module "internet_gateway" {
   source = "../modules/aws/internet_gateway"
-  name   = "cp-igw-${local.env}"
+  env    = local.env
   vpc_id = module.vpc.id_cloud_pratica
 }
+
 module "route_table" {
   source                   = "../modules/aws/route_table"
   env                      = local.env
   vpc_id                   = module.vpc.id_cloud_pratica
-  internet_gateway_id      = module.internet_gateway.id
+  internet_gateway_id      = module.internet_gateway.id_cloud_pratica
   nat_network_interface_id = module.ec2.network_interface_id_nat_1a
   private_subnet_ids       = local.private_subnet_ids
   public_subnet_ids        = local.public_subnet_ids
