@@ -108,9 +108,12 @@ resource "aws_iam_role" "cp_bastion" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "cp_bastion_policy" {
+resource "aws_iam_role_policy_attachment" "cp_bastion" {
+  for_each = {
+    ssm_core = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+  }
   role       = aws_iam_role.cp_bastion.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+  policy_arn = each.value
 }
 
 resource "aws_iam_instance_profile" "cp_bastion_profile" {
@@ -137,9 +140,12 @@ resource "aws_iam_role" "cp_nat" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "cp_nat_policy" {
+resource "aws_iam_role_policy_attachment" "cp_nat" {
+  for_each = {
+    ssm_core = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+  }
   role       = aws_iam_role.cp_nat.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+  policy_arn = each.value
 }
 
 resource "aws_iam_instance_profile" "cp_nat_profile" {
@@ -166,7 +172,7 @@ resource "aws_iam_role" "ecs_task_execution" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "ecs_task_execution_s3" {
+resource "aws_iam_role_policy_attachment" "ecs_task_execution" {
   for_each = {
     task_execution  = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
     secrets_manager = aws_iam_policy.secrets_manager_readonly.arn
