@@ -4,7 +4,7 @@ module "route53_cloud_pratica_com" {
   records   = []
   ses = {
     enable      = true
-    dkim_tokens = module.ses_cp.dkim_tokens
+    dkim_tokens = module.ses.dkim_tokens_cloud_pratica
   }
 }
 
@@ -222,12 +222,12 @@ module "target_group" {
   vpc_id = module.vpc.id_cloud_pratica
 }
 
-module "ses_cp" {
-  source                  = "../modules/aws/ses_unit"
-  env                     = local.env
-  domain                  = "${local.env}.cloud-pratica.com"
-  identifier              = "cp"
-  mail_from_domain_prefix = "mail"
+module "ses" {
+  source = "../modules/aws/ses"
+  env    = local.env
+  cloud_pratica = {
+    domain = "${local.env}.cloud-pratica.com"
+  }
 }
 
 module "event_bridge_scheduler" {
