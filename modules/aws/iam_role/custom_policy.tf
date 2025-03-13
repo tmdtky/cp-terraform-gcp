@@ -1,8 +1,8 @@
 /************************************************************
-Secrets Manager Readonly
+Secrets Manager Read
 ************************************************************/
-resource "aws_iam_policy" "secrets_manager_readonly" {
-  name = "secrets-manager-readonly-${var.env}"
+resource "aws_iam_policy" "secrets_manager_read" {
+  name = "secrets-manager-read-${var.env}"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -96,30 +96,10 @@ resource "aws_iam_policy" "parameter_store_read_write" {
 }
 
 /************************************************************
-Secrets Manager Read Policy
+IAM Read
 ************************************************************/
-resource "aws_iam_policy" "secrets_manager_read_policy" {
-  name = "secrets-manager-read-policy-${var.env}"
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect = "Allow"
-        Action = [
-          "secretsmanager:GetSecretValue",
-          "secretsmanager:DescribeSecret"
-        ]
-        Resource = "*"
-      }
-    ]
-  })
-}
-
-/************************************************************
-IAM Read Policy
-************************************************************/
-resource "aws_iam_policy" "iam_read_policy" {
-  name = "iam-read-policy-${var.env}"
+resource "aws_iam_policy" "iam_read" {
+  name = "iam-read-${var.env}"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [

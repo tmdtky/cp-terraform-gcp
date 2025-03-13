@@ -53,7 +53,7 @@ resource "aws_iam_role" "power_user" {
 resource "aws_iam_role_policy_attachment" "power_user" {
   for_each = {
     power_user = "arn:aws:iam::aws:policy/PowerUserAccess"
-    read_iam   = aws_iam_policy.iam_read_policy.arn
+    read_iam   = aws_iam_policy.iam_read.arn
   }
   role       = aws_iam_role.power_user.name
   policy_arn = each.value
@@ -175,7 +175,7 @@ resource "aws_iam_role" "ecs_task_execution" {
 resource "aws_iam_role_policy_attachment" "ecs_task_execution" {
   for_each = {
     task_execution  = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
-    secrets_manager = aws_iam_policy.secrets_manager_readonly.arn
+    secrets_manager = aws_iam_policy.secrets_manager_read.arn
     s3              = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
     cloudwatch      = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
   }
@@ -204,10 +204,10 @@ resource "aws_iam_role" "cp_slack_metrics_backend" {
 
 resource "aws_iam_role_policy_attachment" "cp_slack_metrics_backend" {
   for_each = {
-    cloud_watch = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
-    ssm_core    = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
-    sqs         = aws_iam_policy.sqs_read_write.arn
-    ses         = aws_iam_policy.ses_send_email.arn
+    cloudwatch = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
+    ssm_core   = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+    sqs        = aws_iam_policy.sqs_read_write.arn
+    ses        = aws_iam_policy.ses_send_email.arn
   }
   role       = aws_iam_role.cp_slack_metrics_backend.name
   policy_arn = each.value
@@ -284,7 +284,7 @@ resource "aws_iam_role_policy_attachment" "cp_github_actions" {
     ecs             = "arn:aws:iam::aws:policy/AmazonECS_FullAccess"
     lambda          = aws_iam_policy.lambda_update.arn
     parameter_store = aws_iam_policy.parameter_store_read_write.arn
-    secrets_manager = aws_iam_policy.secrets_manager_read_policy.arn
+    secrets_manager = aws_iam_policy.secrets_manager_read.arn
   }
   role       = aws_iam_role.cp_github_actions.name
   policy_arn = each.value
