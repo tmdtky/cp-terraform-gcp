@@ -18,3 +18,7 @@ variable "nat_1a" {
     security_group_id    = string
   })
 }
+
+locals {
+  ami_amazon_linux_2023 = "ami-023ff3d4ab11b2525"
+}
