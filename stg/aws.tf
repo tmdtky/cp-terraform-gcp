@@ -250,3 +250,9 @@ module "event_bridge_scheduler" {
     ecs_cluster_arn_cloud_pratica = module.ecs_cloud_pratica_backend.cluster_arn
   }
 }
+
+module "sqs" {
+  source     = "../modules/aws/sqs"
+  env        = local.env
+  account_id = local.account_id
+}
