@@ -12,13 +12,20 @@ module "cp_config" {
       bucket_key_enabled = true
     }
   }
-  lifecycle_rule = [
-    {
-      id      = "delete-noncurrent-version"
-      enabled = true
-      noncurrent_version_expiration = {
-        days = 30
+}
+
+module "cp_slack_metrics" {
+  source = "terraform-aws-modules/s3-bucket/aws"
+  bucket = "cp-slack-metrics-${var.env}"
+  versioning = {
+    enabled = true
+  }
+  server_side_encryption_configuration = {
+    rule = {
+      apply_server_side_encryption_by_default = {
+        sse_algorithm = "AES256"
       }
+      bucket_key_enabled = true
     }
-  ]
+  }
 }
