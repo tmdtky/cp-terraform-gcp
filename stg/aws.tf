@@ -132,7 +132,7 @@ module "acm_cloud_pratica_com_us_east_1" {
   source      = "../modules/aws/acm_unit"
   domain_name = "*.stg.cloud-pratica.com"
   providers = {
-    aws = aws.us-east-1
+    aws = aws.us_east_1
   }
 }
 
