@@ -111,13 +111,6 @@ variable "private_subnet_ids" {
   type        = list(string)
   description = "RDSインスタンスに紐づけるプライベートサブネットIDs"
 }
-variable "db_parameters" {
-  type = map(object({
-    name  = string
-    value = string
-  }))
-  default = {}
-}
 variable "max_allocated_storage" {
   type        = number
   default     = 1000

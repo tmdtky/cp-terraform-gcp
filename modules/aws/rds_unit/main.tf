@@ -9,13 +9,6 @@ resource "aws_db_subnet_group" "subnet_group" {
 resource "aws_db_parameter_group" "parameter_group" {
   name   = var.parameter_group_name
   family = var.family
-  dynamic "parameter" {
-    for_each = var.db_parameters
-    content {
-      name  = parameter.key
-      value = parameter.value
-    }
-  }
 }
 
 resource "aws_db_instance" "main" {
