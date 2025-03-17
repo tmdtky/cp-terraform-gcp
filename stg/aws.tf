@@ -264,7 +264,7 @@ module "event_bridge_scheduler" {
   slack_metrics = {
     iam_role_arn                             = module.iam_role.role_arn_cp_scheduler_slack_metrics
     ecs_cluster_arn                          = module.ecs_cloud_pratica_backend.cluster_arn
-    ecs_task_definition_arn_without_revision = local.ecs_task_definition_arns.slack_metrics_batch
+    ecs_task_definition_arn_without_revision = module.ecs_task_definition.arn_without_revision_slack_metrics_batch
     security_group_id                        = module.security_group.id_slack_metrics_backend
   }
   cost_cutter = {
@@ -286,4 +286,30 @@ module "sqs" {
 
 module "cloudfront" {
   source = "../modules/aws/cloudfront"
+}
+
+module "ecs_task_definition" {
+  source                               = "../modules/aws/ecs_task_definition"
+  env                                  = local.env
+  ecr_url_slack_metrics                = "${module.ecr.url_slack_metrics}:2fef31f"
+  ecr_url_db_migrator                  = "${module.ecr.url_db_migrator}:2fef31f"
+  ecs_task_execution_role_arn          = module.iam_role.role_arn_ecs_task_execution
+  ecs_task_role_arn_slack_metrics      = module.iam_role.role_arn_cp_slack_metrics_backend
+  ecs_task_role_arn_db_migrator        = module.iam_role.role_arn_cp_db_migrator
+  secrets_manager_arn_db_main_instance = module.secrets_manager.arn_db_main_instance
+  arn_cp_config_bucket                 = module.s3.arn_cp_config_bucket
+  ecs_task_specs = {
+    slack_metrics_api = {
+      cpu    = 256
+      memory = 512
+    }
+    slack_metrics_batch = {
+      cpu    = 256
+      memory = 512
+    }
+    db_migrator = {
+      cpu    = 256
+      memory = 512
+    }
+  }
 }

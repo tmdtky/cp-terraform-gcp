@@ -12,9 +12,6 @@ locals {
     module.subnet.id_private_1a,
     module.subnet.id_private_1c,
   ]
-  ecs_task_definition_arns = {
-    slack_metrics_batch = "arn:aws:ecs:${local.region}:${local.account_id}:task-definition/slack-metrics-batch-${local.env}"
-  }
 }
 
 /************************************************************
