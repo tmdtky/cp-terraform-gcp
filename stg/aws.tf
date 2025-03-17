@@ -2,6 +2,27 @@ module "route53_cloud_pratica_com" {
   source    = "../modules/aws/route53_unit"
   zone_name = local.base_host
   records = [
+    // Slack Metrics Client
+    {
+      name = "sm.${local.base_host}"
+      type = "A"
+      alias = {
+        zone_id                = module.cloudfront.zone_id_us_east_1
+        name                   = "d385exey42ru4.cloudfront.net." // TODO: cloudfrontをimportしたら変数にする
+        evaluate_target_health = false
+      }
+    },
+    // Slack Metrics API
+    {
+      name = "sm-api.${local.base_host}"
+      type = "A"
+      alias = {
+        zone_id                = module.alb.zone_id_ap_northeast_1
+        name                   = "dualstack.${module.alb.dns_name_main}"
+        evaluate_target_health = true
+      }
+    },
+    // ACMの検証用
     {
       name   = module.acm_cloud_pratica_com_ap_northeast_1.validation_record_name
       values = [module.acm_cloud_pratica_com_ap_northeast_1.validation_record_value]
@@ -261,4 +282,8 @@ module "sqs" {
   source     = "../modules/aws/sqs"
   env        = local.env
   account_id = local.account_id
+}
+
+module "cloudfront" {
+  source = "../modules/aws/cloudfront"
 }
