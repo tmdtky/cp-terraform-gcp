@@ -1,6 +1,10 @@
 /************************************************************
 Common
 ************************************************************/
+variable "managed_by_terraform" {
+  type    = bool
+  default = true
+}
 variable "env" {}
 variable "ecs_task_execution_role_arn" {}
 variable "secrets_manager_arn_db_main_instance" {}

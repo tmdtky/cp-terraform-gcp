@@ -1,10 +1,10 @@
 // ECSタスク定義はGithub Actionsからデプロイされるため、dataにより最新のタスク定義を取得し、差分が出ないようにする
 data "aws_ecs_task_definition" "latest_slack_metrics_api" {
-  task_definition = aws_ecs_task_definition.slack_metrics_api.family
+  task_definition = "slack-metrics-api-${var.env}"
 }
 
 data "aws_ecs_task_definition" "latest_slack_metrics_batch" {
-  task_definition = aws_ecs_task_definition.slack_metrics_batch.family
+  task_definition = "slack-metrics-batch-${var.env}"
 }
 
 

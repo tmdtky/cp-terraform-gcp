@@ -290,6 +290,7 @@ module "cloudfront" {
 
 module "ecs_task_definition" {
   source                               = "../modules/aws/ecs_task_definition"
+  managed_by_terraform                 = true
   env                                  = local.env
   ecr_url_slack_metrics                = "${module.ecr.url_slack_metrics}:2fef31f"
   ecr_url_db_migrator                  = "${module.ecr.url_db_migrator}:2fef31f"
