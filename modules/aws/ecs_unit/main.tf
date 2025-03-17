@@ -11,12 +11,6 @@ resource "aws_ecs_cluster" "cluster" {
     name  = "containerInsights"
     value = var.cluster.enable_container_insights ? "enabled" : "disabled"
   }
-
-  lifecycle {
-    ignore_changes = [
-      service_connect_defaults,
-    ]
-  }
 }
 
 // MEMO: ECSサービス本体については、cloud-pratica-backendリポジトリのecspressoで管理している。
