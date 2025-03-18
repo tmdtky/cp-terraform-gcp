@@ -213,7 +213,20 @@ module "ecs_cloud_pratica_backend" {
   }
   services = [
     {
-      name = "slack-metrics-api-${local.env}"
+      name            = "slack-metrics-api-${local.env}"
+      launch_type     = "FARGATE_SPOT"
+      desired_count   = 1
+      task_definition = module.ecs_task_definition.arn_slack_metrics_api
+      load_balancers = [
+        {
+          container_name   = "api"
+          container_port   = 8080
+          target_group_arn = module.target_group.arn_slack_metrics_api
+        }
+      ]
+      security_groups        = [module.security_group.id_slack_metrics_backend]
+      subnets                = local.private_subnet_ids
+      enable_execute_command = true
       auto_scaling = {
         min_capacity = 1
         max_capacity = 2
