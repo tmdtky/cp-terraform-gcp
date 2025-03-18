@@ -2,7 +2,6 @@
 slack metrics api
 ************************************************************/
 resource "aws_ecs_task_definition" "slack_metrics_api" {
-  count                    = var.managed_by_terraform ? 1 : 0
   family                   = "slack-metrics-api-${var.env}"
   cpu                      = var.ecs_task_specs.slack_metrics_api.cpu
   memory                   = var.ecs_task_specs.slack_metrics_api.memory
@@ -119,7 +118,6 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
 slack metrics batch
 ************************************************************/
 resource "aws_ecs_task_definition" "slack_metrics_batch" {
-  count                    = var.managed_by_terraform ? 1 : 0
   family                   = "slack-metrics-batch-${var.env}"
   cpu                      = var.ecs_task_specs.slack_metrics_batch.cpu
   memory                   = var.ecs_task_specs.slack_metrics_batch.memory
@@ -175,7 +173,6 @@ resource "aws_ecs_task_definition" "slack_metrics_batch" {
 DB Migration
 ************************************************************/
 resource "aws_ecs_task_definition" "db_migrator" {
-  count                    = var.managed_by_terraform ? 1 : 0
   family                   = "db-migrator-${var.env}"
   cpu                      = var.ecs_task_specs.db_migrator.cpu
   memory                   = var.ecs_task_specs.db_migrator.memory
