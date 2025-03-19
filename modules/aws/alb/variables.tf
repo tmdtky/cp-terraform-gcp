@@ -2,7 +2,7 @@ variable "env" {
   type = string
 }
 
-variable "main" {
+variable "cloud_pratica" {
   type = object({
     security_group_ids                 = list(string)
     subnet_ids                         = list(string)

@@ -18,7 +18,7 @@ module "route53_cloud_pratica_com" {
       type = "A"
       alias = {
         zone_id                = module.alb.zone_id_ap_northeast_1
-        name                   = "dualstack.${module.alb.dns_name_main}"
+        name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
         evaluate_target_health = true
       }
     },
@@ -188,12 +188,9 @@ module "ecs" {
 module "alb" {
   source = "../modules/aws/alb"
   env    = local.env
-  main = {
-    security_group_ids = [module.security_group.id_alb_cp]
-    subnet_ids = [
-      module.subnet.id_public_1a,
-      module.subnet.id_public_1c,
-    ]
+  cloud_pratica = {
+    security_group_ids                 = [module.security_group.id_alb_cp]
+    subnet_ids                         = local.public_subnet_ids
     certificate_arn                    = module.acm_cloud_pratica_com_ap_northeast_1.arn
     target_group_arn_slack_metrics_api = module.target_group.arn_slack_metrics_api
     slack_metrics_api_host             = local.slack_metrics_api_host

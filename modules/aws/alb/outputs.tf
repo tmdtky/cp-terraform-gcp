@@ -1,5 +1,5 @@
-output "dns_name_main" {
-  value = aws_lb.main.dns_name
+output "dns_name_cloud_pratica" {
+  value = aws_lb.cloud_pratica.dns_name
 }
 
 // 東京リージョンのゾーンID(固定)

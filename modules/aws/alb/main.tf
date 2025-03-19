@@ -1,19 +1,19 @@
 /************************************************************
 Cloud Pratica main ALB
 ************************************************************/
-resource "aws_lb" "main" {
+resource "aws_lb" "cloud_pratica" {
   name               = "cp-alb-${var.env}"
   idle_timeout       = 120
   internal           = false
   ip_address_type    = "ipv4"
   load_balancer_type = "application"
-  security_groups    = var.main.security_group_ids
-  subnets            = var.main.subnet_ids
+  security_groups    = var.cloud_pratica.security_group_ids
+  subnets            = var.cloud_pratica.subnet_ids
 }
 
-resource "aws_lb_listener" "main" {
-  certificate_arn   = var.main.certificate_arn
-  load_balancer_arn = aws_lb.main.arn
+resource "aws_lb_listener" "cp_https" {
+  certificate_arn   = var.cloud_pratica.certificate_arn
+  load_balancer_arn = aws_lb.cloud_pratica.arn
   port              = 443
   protocol          = "HTTPS"
 
@@ -29,17 +29,17 @@ resource "aws_lb_listener" "main" {
 }
 
 resource "aws_lb_listener_rule" "slack_metrics_api" {
-  listener_arn = aws_lb_listener.main.arn
+  listener_arn = aws_lb_listener.cp_https.arn
 
   action {
     type             = "forward"
     order            = 1
-    target_group_arn = var.main.target_group_arn_slack_metrics_api
+    target_group_arn = var.cloud_pratica.target_group_arn_slack_metrics_api
   }
 
   condition {
     host_header {
-      values = [var.main.slack_metrics_api_host]
+      values = [var.cloud_pratica.slack_metrics_api_host]
     }
   }
 
