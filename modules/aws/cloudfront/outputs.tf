@@ -1,3 +1,7 @@
 output "zone_id_us_east_1" {
   value = "Z2FDTNDATAQYW2"
 }
+
+output "arn_slack_metrics" {
+  value = aws_cloudfront_distribution.slack_metrics.arn
+}

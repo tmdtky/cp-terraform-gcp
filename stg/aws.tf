@@ -82,6 +82,10 @@ module "security_group" {
 module "s3" {
   source = "../modules/aws/s3"
   env    = local.env
+  slack_metrics = {
+    // MEMO: 循環参照を防ぐために、cloudfrontを作成後に引数を渡す
+    cloudfront_distribution_arn = module.cloudfront.arn_slack_metrics
+  }
 }
 
 module "secrets_manager" {
@@ -157,38 +161,6 @@ module "acm_cloud_pratica_com_us_east_1" {
     aws = aws.us_east_1
   }
 }
-
-# # ref: https://registry.terraform.io/modules/terraform-aws-modules/cloudfront/aws/latest
-# module "cloudfront_kirara" {
-#   source                       = "terraform-aws-modules/cloudfront/aws"
-#   aliases                      = []
-#   comment                      = "cp-kirara-${local.env}"
-#   is_ipv6_enabled              = false
-#   price_class                  = "PriceClass_200"
-#   retain_on_delete             = false
-#   wait_for_deployment          = true
-#   create_origin_access_control = false
-#   origin = {
-#     s3_kirara = {
-#       origin_id          = module.s3.kirara.s3_bucket_id
-#       domain_name        = module.s3.kirara.s3_bucket_bucket_regional_domain_name
-#       condition_attempts = 3
-#       connection_timeout = 10
-#     }
-#   }
-
-#   default_cache_behavior = {
-#     target_origin_id         = module.s3.kirara.s3_bucket_id
-#     viewer_protocol_policy   = "https-only"
-#     cache_policy_id          = "08627262-05a9-4f76-9ded-b50ca2e3a84f" # Managed-Elemental-MediaPackage
-#     origin_request_policy_id = "59781a5b-3903-41f3-afcb-af62929ccde1" # CORS-CustomOrigin
-#     use_forwarded_values     = false
-
-#     allowed_methods = ["GET", "HEAD"]
-#     cached_methods  = ["GET", "HEAD"]
-#     compress        = true
-#   }
-# }
 
 module "rds_cp" {
   source               = "../modules/aws/rds_unit"
@@ -299,6 +271,13 @@ module "sqs" {
 
 module "cloudfront" {
   source = "../modules/aws/cloudfront"
+  env    = local.env
+  slack_metrics = {
+    aliases             = ["sm.${local.base_host}"]
+    acm_certificate_arn = module.acm_cloud_pratica_com_us_east_1.arn
+    amplify_domain_name = local.amplify_domain_name_slack_metrics
+    s3_domain_name      = module.s3.domain_name_slack_metrics
+  }
 }
 
 module "ecs_task_definition" {
