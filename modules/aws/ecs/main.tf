@@ -61,7 +61,7 @@ resource "aws_appautoscaling_target" "slack_metrics_api" {
 resource "aws_appautoscaling_policy" "slack_metrics_api_cpu" {
   name               = "target-tracking-cpu"
   policy_type        = "TargetTrackingScaling"
-  resource_id        = "service/${aws_ecs_cluster.cloud_pratica_backend.name}/${var.slack_metrics_api.name}"
+  resource_id        = aws_appautoscaling_target.slack_metrics_api.resource_id
   scalable_dimension = "ecs:service:DesiredCount"
   service_namespace  = "ecs"
 
@@ -75,13 +75,12 @@ resource "aws_appautoscaling_policy" "slack_metrics_api_cpu" {
       predefined_metric_type = "ECSServiceAverageCPUUtilization"
     }
   }
-  depends_on = [aws_appautoscaling_target.slack_metrics_api]
 }
 
 resource "aws_appautoscaling_policy" "slack_metrics_api_memory" {
   name               = "target-tracking-memory"
   policy_type        = "TargetTrackingScaling"
-  resource_id        = "service/${aws_ecs_cluster.cloud_pratica_backend.name}/${var.slack_metrics_api.name}"
+  resource_id        = aws_appautoscaling_target.slack_metrics_api.resource_id
   scalable_dimension = "ecs:service:DesiredCount"
   service_namespace  = "ecs"
 
@@ -95,5 +94,4 @@ resource "aws_appautoscaling_policy" "slack_metrics_api_memory" {
       predefined_metric_type = "ECSServiceAverageMemoryUtilization"
     }
   }
-  depends_on = [aws_appautoscaling_target.slack_metrics_api]
 }
