@@ -179,6 +179,7 @@ module "rds_cp" {
 module "ecs" {
   source = "../modules/aws/ecs"
   env    = local.env
+  // cloud-pratica-backendクラスター
   slack_metrics_api = {
     name                   = "slack-metrics-api-${local.env}"
     task_definition        = module.ecs_task_definition.arn_slack_metrics_api
