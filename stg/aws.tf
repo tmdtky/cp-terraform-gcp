@@ -63,12 +63,6 @@ module "route_table" {
   public_subnet_ids        = local.public_subnet_ids
 }
 
-module "elastic_ip" {
-  source             = "../modules/aws/elastic_ip"
-  env                = local.env
-  nat_1a_instance_id = module.ec2.id_nat_1a
-}
-
 module "security_group" {
   source = "../modules/aws/security_group"
   env    = local.env
