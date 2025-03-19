@@ -8,7 +8,7 @@ module "route53_cloud_pratica_com" {
       type = "A"
       alias = {
         zone_id                = module.cloudfront.zone_id_us_east_1
-        name                   = "d385exey42ru4.cloudfront.net." // TODO: cloudfrontをimportしたら変数にする
+        name                   = module.cloudfront.domain_name_slack_metrics
         evaluate_target_health = false
       }
     },
