@@ -176,41 +176,18 @@ module "rds_cp" {
   private_subnet_ids   = local.private_subnet_ids
 }
 
-module "ecs_cloud_pratica_backend" {
-  source = "../modules/aws/ecs_unit"
+module "ecs" {
+  source = "../modules/aws/ecs"
   env    = local.env
-  cluster = {
-    name                      = "cloud-pratica-backend-${local.env}"
-    enable_container_insights = false
+  slack_metrics_api = {
+    name                   = "slack-metrics-api-${local.env}"
+    task_definition        = module.ecs_task_definition.arn_slack_metrics_api
+    enable_execute_command = true
+    capacity_provider      = "FARGATE_SPOT"
+    target_group_arn       = module.target_group.arn_slack_metrics_api
+    security_group_ids     = [module.security_group.id_slack_metrics_backend]
+    subnet_ids             = local.private_subnet_ids
   }
-  services = [
-    {
-      name            = "slack-metrics-api-${local.env}"
-      launch_type     = "FARGATE_SPOT"
-      desired_count   = 1
-      task_definition = module.ecs_task_definition.arn_slack_metrics_api
-      load_balancers = [
-        {
-          container_name   = "api"
-          container_port   = 8080
-          target_group_arn = module.target_group.arn_slack_metrics_api
-        }
-      ]
-      security_groups        = [module.security_group.id_slack_metrics_backend]
-      subnets                = local.private_subnet_ids
-      enable_execute_command = true
-      auto_scaling = {
-        min_capacity = 1
-        max_capacity = 2
-        cpu = {
-          target_value = 70
-        }
-        memory = {
-          target_value = 70
-        }
-      }
-    }
-  ]
 }
 
 module "alb" {
@@ -248,7 +225,7 @@ module "event_bridge_scheduler" {
   private_subnet_ids = local.private_subnet_ids
   slack_metrics = {
     iam_role_arn                             = module.iam_role.role_arn_cp_scheduler_slack_metrics
-    ecs_cluster_arn                          = module.ecs_cloud_pratica_backend.cluster_arn
+    ecs_cluster_arn                          = module.ecs.ecs_cluster_arn_cloud_pratica_backend
     ecs_task_definition_arn_without_revision = module.ecs_task_definition.arn_without_revision_slack_metrics_batch
     security_group_id                        = module.security_group.id_slack_metrics_backend
   }
@@ -259,7 +236,7 @@ module "event_bridge_scheduler" {
       module.ec2.id_bastion,
       module.ec2.id_nat_1a,
     ]
-    ecs_cluster_arn_cloud_pratica = module.ecs_cloud_pratica_backend.cluster_arn
+    ecs_cluster_arn_cloud_pratica_backend = module.ecs.ecs_cluster_arn_cloud_pratica_backend
   }
 }
 

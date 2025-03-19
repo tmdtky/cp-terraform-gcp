@@ -17,10 +17,10 @@ variable "slack_metrics" {
 
 variable "cost_cutter" {
   type = object({
-    enable                        = bool
-    iam_role_arn                  = string
-    ec2_instance_ids              = list(string)
-    ecs_cluster_arn_cloud_pratica = string
+    enable                                = bool
+    iam_role_arn                          = string
+    ec2_instance_ids                      = list(string)
+    ecs_cluster_arn_cloud_pratica_backend = string
   })
 }
 

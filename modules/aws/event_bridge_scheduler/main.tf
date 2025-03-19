@@ -172,7 +172,7 @@ resource "aws_scheduler_schedule" "scale_in_ecs_service_slack_metrics_api" {
   target {
     arn = "arn:aws:scheduler:::aws-sdk:ecs:updateService"
     input = jsonencode({
-      Cluster      = var.cost_cutter.ecs_cluster_arn_cloud_pratica
+      Cluster      = var.cost_cutter.ecs_cluster_arn_cloud_pratica_backend
       DesiredCount = 0
       Service      = "slack-metrics-api-${var.env}"
     })
