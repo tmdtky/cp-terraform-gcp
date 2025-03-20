@@ -222,7 +222,7 @@ module "event_bridge_scheduler" {
     security_group_id                        = module.security_group.id_slack_metrics_backend
   }
   cost_cutter = {
-    enable       = true
+    enable       = false
     iam_role_arn = module.iam_role.role_arn_cp_scheduler_cost_cutter
     ec2_instance_ids = [
       module.ec2.id_bastion,
