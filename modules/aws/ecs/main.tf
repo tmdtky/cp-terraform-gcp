@@ -15,7 +15,7 @@ resource "aws_ecs_cluster" "cloud_pratica_backend" {
 
 resource "aws_ecs_service" "slack_metrics_api" {
   cluster                            = aws_ecs_cluster.cloud_pratica_backend.arn
-  name                               = "slack-metrics-api-${var.env}"
+  name                               = var.slack_metrics_api.name
   task_definition                    = var.slack_metrics_api.task_definition
   desired_count                      = 1
   enable_execute_command             = var.slack_metrics_api.enable_execute_command
