@@ -41,7 +41,7 @@ module "cp_slack_metrics" {
 }
 
 resource "aws_s3_bucket_policy" "slack_metrics" {
-  count  = var.slack_metrics != null ? 1 : 0
+  count  = var.slack_metrics.cloudfront_distribution_arn != null ? 1 : 0
   bucket = module.cp_slack_metrics.s3_bucket_id
   policy = jsonencode({
     Version = "2008-10-17"
