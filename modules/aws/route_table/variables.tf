@@ -8,7 +8,8 @@ variable "internet_gateway_id" {
   type = string
 }
 variable "nat_network_interface_id" {
-  type = string
+  type    = string
+  default = null
 }
 variable "private_subnet_ids" {
   type = list(string)
