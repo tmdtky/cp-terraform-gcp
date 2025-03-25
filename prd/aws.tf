@@ -9,6 +9,12 @@ module "subnet" {
   vpc_id = module.vpc.id_cloud_pratica
 }
 
+module "internet_gateway" {
+  source = "../modules/aws/internet_gateway"
+  env    = local.env
+  vpc_id = module.vpc.id_cloud_pratica
+}
+
 module "s3" {
   source = "../modules/aws/s3"
   env    = local.env
