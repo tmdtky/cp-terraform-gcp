@@ -4,4 +4,12 @@ locals {
   region               = "ap-northeast-1"
   vpc_ip_cloud_pratica = "10.0.0.0/16"
   base_host            = "cloud-pratica.com"
+  private_subnet_ids = [
+    module.subnet.id_private_1a,
+    module.subnet.id_private_1c,
+  ]
+  public_subnet_ids = [
+    module.subnet.id_public_1a,
+    module.subnet.id_public_1c,
+  ]
 }

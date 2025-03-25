@@ -15,10 +15,20 @@ module "internet_gateway" {
   vpc_id = module.vpc.id_cloud_pratica
 }
 
-module "s3" {
-  source = "../modules/aws/s3"
-  env    = local.env
+module "route_table" {
+  source                   = "../modules/aws/route_table"
+  env                      = local.env
+  vpc_id                   = module.vpc.id_cloud_pratica
+  internet_gateway_id      = module.internet_gateway.id_cloud_pratica
+  nat_network_interface_id = null
+  private_subnet_ids       = local.private_subnet_ids
+  public_subnet_ids        = local.public_subnet_ids
 }
+
+# module "s3" {
+#   source = "../modules/aws/s3"
+#   env    = local.env
+# }
 
 module "oidc_github_actions" {
   source = "../modules/aws/oidc_github_actions"
