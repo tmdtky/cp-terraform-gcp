@@ -25,10 +25,17 @@ module "route_table" {
   public_subnet_ids        = local.public_subnet_ids
 }
 
-# module "s3" {
-#   source = "../modules/aws/s3"
-#   env    = local.env
-# }
+module "security_group" {
+  source                     = "../modules/aws/security_group"
+  env                        = local.env
+  vpc_id                     = module.vpc.id_cloud_pratica
+  private_subnet_cidr_blocks = local.private_subnet_cidr_blocks
+}
+
+module "s3" {
+  source = "../modules/aws/s3"
+  env    = local.env
+}
 
 module "oidc_github_actions" {
   source = "../modules/aws/oidc_github_actions"
