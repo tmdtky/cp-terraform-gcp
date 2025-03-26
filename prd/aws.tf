@@ -84,3 +84,8 @@ module "ses" {
     domain = "cloud-pratica.com"
   }
 }
+
+module "secrets_manager" {
+  source = "../modules/aws/secrets_manager"
+  env    = local.env
+}
