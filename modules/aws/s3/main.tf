@@ -52,7 +52,7 @@ resource "aws_s3_bucket_policy" "slack_metrics" {
           Service = "cloudfront.amazonaws.com"
         }
         Action   = "s3:GetObject"
-        Resource = "arn:aws:s3:::cp-slack-metrics-${var.env}/*"
+        Resource = "arn:aws:s3:::${module.cp_slack_metrics.s3_bucket_id}/*"
         Condition = {
           StringEquals = {
             "AWS:SourceArn" : var.slack_metrics.cloudfront_distribution_arn
