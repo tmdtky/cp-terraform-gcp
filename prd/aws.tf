@@ -81,6 +81,6 @@ module "ses" {
   source = "../modules/aws/ses"
   env    = local.env
   cloud_pratica = {
-    domain = "${local.env}.cloud-pratica.com"
+    domain = "cloud-pratica.com"
   }
 }
