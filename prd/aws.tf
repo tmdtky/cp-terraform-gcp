@@ -42,6 +42,12 @@ module "ecr" {
   env    = local.env
 }
 
+module "sqs" {
+  source     = "../modules/aws/sqs"
+  env        = local.env
+  account_id = local.account_id
+}
+
 module "oidc_github_actions" {
   source = "../modules/aws/oidc_github_actions"
 }
