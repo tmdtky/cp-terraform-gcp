@@ -23,7 +23,7 @@ provider "aws" {
 provider "aws" {
   region  = "us-east-1"
   profile = "cp-terraform-prd"
-  alias   = "us-east-1"
+  alias   = "us_east_1"
 
   default_tags {
     tags = {
