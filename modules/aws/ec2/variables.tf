@@ -7,6 +7,7 @@ variable "public_subnet_id" {
 
 variable "bastion" {
   type = object({
+    ami_id               = optional(string)
     iam_instance_profile = string
     security_group_id    = string
   })
@@ -14,6 +15,7 @@ variable "bastion" {
 
 variable "nat_1a" {
   type = object({
+    ami_id               = optional(string)
     iam_instance_profile = string
     security_group_id    = string
   })

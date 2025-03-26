@@ -113,3 +113,18 @@ module "acm_cloud_pratica_com_us_east_1" {
     aws = aws.us_east_1
   }
 }
+
+module "ecs" {
+  source = "../modules/aws/ecs"
+  env    = local.env
+  // cloud-pratica-backendクラスター
+  slack_metrics_api = {
+    name                   = "slack-metrics-api-${local.env}"
+    task_definition        = ""
+    enable_execute_command = true
+    capacity_provider      = "FARGATE_SPOT"
+    target_group_arn       = ""
+    security_group_ids     = [module.security_group.id_slack_metrics_backend]
+    subnet_ids             = local.private_subnet_ids
+  }
+}
