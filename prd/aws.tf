@@ -37,6 +37,11 @@ module "s3" {
   env    = local.env
 }
 
+module "ecr" {
+  source = "../modules/aws/ecr"
+  env    = local.env
+}
+
 module "oidc_github_actions" {
   source = "../modules/aws/oidc_github_actions"
 }
