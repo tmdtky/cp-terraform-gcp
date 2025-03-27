@@ -125,10 +125,12 @@ module "ec2" {
   bastion = {
     iam_instance_profile = module.iam_role.instance_profile_cp_bastion
     security_group_id    = module.security_group.id_bastion
+    volume_size          = 8
   }
   nat_1a = {
     iam_instance_profile = module.iam_role.instance_profile_cp_nat
     security_group_id    = module.security_group.id_nat
+    volume_size          = 8
   }
 }
 

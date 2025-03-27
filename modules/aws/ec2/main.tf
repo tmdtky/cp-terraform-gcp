@@ -21,6 +21,7 @@ resource "aws_instance" "nat_1a" {
   }
   ami                    = var.nat_1a.ami_id != null ? var.nat_1a.ami_id : local.ami_amazon_linux_2023
   instance_type          = "t2.micro"
+  iam_instance_profile   = var.nat_1a.iam_instance_profile
   subnet_id              = var.public_subnet_id
   vpc_security_group_ids = [var.nat_1a.security_group_id]
   source_dest_check      = false

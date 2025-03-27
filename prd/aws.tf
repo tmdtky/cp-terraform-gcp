@@ -128,3 +128,19 @@ module "ecs" {
     subnet_ids             = local.private_subnet_ids
   }
 }
+
+module "ec2" {
+  env              = local.env
+  source           = "../modules/aws/ec2"
+  public_subnet_id = module.subnet.id_public_1a
+  bastion = {
+    ami_id               = "ami-052954b0d577f665a" // stg環境で構築した踏み台サーバのAMI ID
+    iam_instance_profile = module.iam_role.instance_profile_cp_bastion
+    security_group_id    = module.security_group.id_bastion
+  }
+  nat_1a = {
+    ami_id               = "ami-0a50dfac35bfffc3c" // stg環境で構築したNATインスタンスのAMI ID
+    iam_instance_profile = module.iam_role.instance_profile_cp_nat
+    security_group_id    = module.security_group.id_nat
+  }
+}
