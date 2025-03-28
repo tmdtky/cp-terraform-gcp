@@ -114,21 +114,6 @@ module "acm_cloud_pratica_com_us_east_1" {
   }
 }
 
-module "ecs" {
-  source = "../modules/aws/ecs"
-  env    = local.env
-  // cloud-pratica-backendクラスター
-  slack_metrics_api = {
-    name                   = "slack-metrics-api-${local.env}"
-    task_definition        = ""
-    enable_execute_command = true
-    capacity_provider      = "FARGATE_SPOT"
-    target_group_arn       = ""
-    security_group_ids     = [module.security_group.id_slack_metrics_backend]
-    subnet_ids             = local.private_subnet_ids
-  }
-}
-
 module "ec2" {
   env              = local.env
   source           = "../modules/aws/ec2"
@@ -157,4 +142,45 @@ module "rds_cp" {
   parameter_group_name = "cp-db-parameter-group-${local.env}"
   security_group_ids   = [module.security_group.id_rds]
   private_subnet_ids   = local.private_subnet_ids
+}
+
+module "ecs" {
+  source = "../modules/aws/ecs"
+  env    = local.env
+  // cloud-pratica-backendクラスター
+  slack_metrics_api = {
+    name                   = "slack-metrics-api-${local.env}"
+    task_definition        = ""
+    enable_execute_command = true
+    capacity_provider      = "FARGATE_SPOT"
+    target_group_arn       = ""
+    security_group_ids     = [module.security_group.id_slack_metrics_backend]
+    subnet_ids             = local.private_subnet_ids
+  }
+}
+
+module "ecs_task_definition" {
+  source                               = "../modules/aws/ecs_task_definition"
+  env                                  = local.env
+  ecr_url_slack_metrics                = "${module.ecr.url_slack_metrics}:643b165"
+  ecr_url_db_migrator                  = "${module.ecr.url_db_migrator}:643b165"
+  ecs_task_execution_role_arn          = module.iam_role.role_arn_ecs_task_execution
+  ecs_task_role_arn_slack_metrics      = module.iam_role.role_arn_cp_slack_metrics_backend
+  ecs_task_role_arn_db_migrator        = module.iam_role.role_arn_cp_db_migrator
+  secrets_manager_arn_db_main_instance = module.secrets_manager.arn_db_main_instance
+  arn_cp_config_bucket                 = module.s3.arn_cp_config_bucket
+  ecs_task_specs = {
+    slack_metrics_api = {
+      cpu    = 256
+      memory = 512
+    }
+    slack_metrics_batch = {
+      cpu    = 256
+      memory = 512
+    }
+    db_migrator = {
+      cpu    = 256
+      memory = 512
+    }
+  }
 }
