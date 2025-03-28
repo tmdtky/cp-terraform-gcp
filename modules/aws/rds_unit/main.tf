@@ -17,9 +17,11 @@ resource "aws_db_instance" "main" {
   db_name                      = var.db_name
   engine_version               = var.engine_version
   instance_class               = var.instance_class
+  username                     = "postgres" // DB作成時のマスターユーザー名
   password                     = random_password.db.result
   ca_cert_identifier           = "rds-ca-rsa2048-g1"
   max_allocated_storage        = 1000
+  allocated_storage            = 10
   apply_immediately            = true
   copy_tags_to_snapshot        = true
   performance_insights_enabled = true

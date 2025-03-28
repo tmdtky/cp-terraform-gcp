@@ -144,3 +144,17 @@ module "ec2" {
     security_group_id    = module.security_group.id_nat
   }
 }
+
+module "rds_cp" {
+  source               = "../modules/aws/rds_unit"
+  env                  = local.env
+  identifier           = "cloud-pratica-${local.env}"
+  db_name              = "slack_metrics"
+  family               = "postgres16"
+  engine_version       = "16.3"
+  instance_class       = "db.t3.micro"
+  subnet_group_name    = "cp-db-subnet-group-${local.env}"
+  parameter_group_name = "cp-db-parameter-group-${local.env}"
+  security_group_ids   = [module.security_group.id_rds]
+  private_subnet_ids   = local.private_subnet_ids
+}
