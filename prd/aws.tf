@@ -205,3 +205,9 @@ module "event_bridge_scheduler" {
     ecs_cluster_arn_cloud_pratica_backend = module.ecs.ecs_cluster_arn_cloud_pratica_backend
   }
 }
+
+module "target_group" {
+  source = "../modules/aws/target_group"
+  env    = local.env
+  vpc_id = module.vpc.id_cloud_pratica
+}
