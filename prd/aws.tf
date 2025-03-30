@@ -71,6 +71,16 @@ module "route53_cloud_pratica_com" {
   source    = "../modules/aws/route53_unit"
   zone_name = local.base_host
   records = [
+    // Slack Metrics API
+    {
+      name = local.slack_metrics_api_host
+      type = "A"
+      alias = {
+        zone_id                = module.alb.zone_id_ap_northeast_1
+        name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
+        evaluate_target_health = true
+      }
+    },
     // ACMの検証用
     {
       name   = module.acm_cloud_pratica_com_ap_northeast_1.validation_record_name
@@ -162,7 +172,7 @@ module "ecs" {
 module "ecs_task_definition" {
   source                               = "../modules/aws/ecs_task_definition"
   env                                  = local.env
-  ecr_url_slack_metrics                = "${module.ecr.url_slack_metrics}:643b165"
+  ecr_url_slack_metrics                = "${module.ecr.url_slack_metrics}:b43345b"
   ecr_url_db_migrator                  = "${module.ecr.url_db_migrator}:643b165"
   ecs_task_execution_role_arn          = module.iam_role.role_arn_ecs_task_execution
   ecs_task_role_arn_slack_metrics      = module.iam_role.role_arn_cp_slack_metrics_backend
