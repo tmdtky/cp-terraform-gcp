@@ -146,6 +146,12 @@ resource "aws_ecs_task_definition" "slack_metrics_batch" {
           valueFrom = "${var.secrets_manager_arn_db_main_instance}:slack_metrics_password::"
         },
       ]
+      environment = [
+        {
+          name  = "MODE"
+          value = "batch"
+        }
+      ]
       environmentFiles = [
         {
           type  = "s3"

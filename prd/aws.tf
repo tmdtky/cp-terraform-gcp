@@ -172,7 +172,7 @@ module "ecs" {
 module "ecs_task_definition" {
   source                               = "../modules/aws/ecs_task_definition"
   env                                  = local.env
-  ecr_url_slack_metrics                = "${module.ecr.url_slack_metrics}:bf4f394"
+  ecr_url_slack_metrics                = "${module.ecr.url_slack_metrics}:727a1cf"
   ecr_url_db_migrator                  = "${module.ecr.url_db_migrator}:643b165"
   ecs_task_execution_role_arn          = module.iam_role.role_arn_ecs_task_execution
   ecs_task_role_arn_slack_metrics      = module.iam_role.role_arn_cp_slack_metrics_backend
