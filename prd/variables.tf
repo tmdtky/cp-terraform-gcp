@@ -4,6 +4,7 @@ locals {
   region                 = "ap-northeast-1"
   vpc_ip_cloud_pratica   = "10.0.0.0/16"
   base_host              = "cloud-pratica.com"
+  slack_metrics_host     = "sm.${local.base_host}"
   slack_metrics_api_host = "sm-api.${local.base_host}"
   private_subnet_ids = [
     module.subnet.id_private_1a,

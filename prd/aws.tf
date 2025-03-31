@@ -85,7 +85,7 @@ module "route53_cloud_pratica_com" {
       }
     },
     {
-      name = "sm.${local.base_host}"
+      name = local.slack_metrics_host
       type = "A"
       alias = {
         zone_id                = module.cloudfront.zone_id_us_east_1

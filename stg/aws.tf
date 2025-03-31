@@ -4,7 +4,7 @@ module "route53_cloud_pratica_com" {
   records = [
     // Slack Metrics Client
     {
-      name = "sm.${local.base_host}"
+      name = local.slack_metrics_host
       type = "A"
       alias = {
         zone_id                = module.cloudfront.zone_id_us_east_1
@@ -14,7 +14,7 @@ module "route53_cloud_pratica_com" {
     },
     // Slack Metrics API
     {
-      name = "sm-api.${local.base_host}"
+      name = local.slack_metrics_api_host
       type = "A"
       alias = {
         zone_id                = module.alb.zone_id_ap_northeast_1
