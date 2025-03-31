@@ -35,6 +35,9 @@ module "security_group" {
 module "s3" {
   source = "../modules/aws/s3"
   env    = local.env
+  slack_metrics = {
+    cloudfront_distribution_arn = module.cloudfront.arn_slack_metrics
+  }
 }
 
 module "ecr" {
@@ -78,6 +81,15 @@ module "route53_cloud_pratica_com" {
       alias = {
         zone_id                = module.alb.zone_id_ap_northeast_1
         name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
+        evaluate_target_health = true
+      }
+    },
+    {
+      name = "sm.${local.base_host}"
+      type = "A"
+      alias = {
+        zone_id                = module.cloudfront.zone_id_us_east_1
+        name                   = module.cloudfront.domain_name_slack_metrics
         evaluate_target_health = true
       }
     },
@@ -231,5 +243,16 @@ module "alb" {
     certificate_arn                    = module.acm_cloud_pratica_com_ap_northeast_1.arn
     target_group_arn_slack_metrics_api = module.target_group.arn_slack_metrics_api
     slack_metrics_api_host             = local.slack_metrics_api_host
+  }
+}
+
+module "cloudfront" {
+  source = "../modules/aws/cloudfront"
+  env    = local.env
+  slack_metrics = {
+    aliases             = ["sm.${local.base_host}"]
+    acm_certificate_arn = module.acm_cloud_pratica_com_us_east_1.arn
+    amplify_domain_name = local.amplify_domain_name_slack_metrics
+    s3_domain_name      = module.s3.domain_name_slack_metrics
   }
 }

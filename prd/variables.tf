@@ -17,4 +17,6 @@ locals {
     module.subnet.cidr_block_private_1a,
     module.subnet.cidr_block_private_1c,
   ]
+  // MEMO: Amplifyはコンソール管理の方が生産性が高いため、ローカル変数で参照する
+  amplify_domain_name_slack_metrics = "main.d19mnwrul7pwwf.amplifyapp.com"
 }
