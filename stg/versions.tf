@@ -1,10 +1,10 @@
 terraform {
-  required_version = ">= 1.9.0"
+  required_version = "~> 1.11.0" // 1.11.0 以上 1.12.0 未満 を許容
 
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 5.83.0"
+      version = "~> 5.93.0" // 5.93.0 以上 5.94.0 未満 を許容
     }
   }
 }
