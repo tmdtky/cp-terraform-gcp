@@ -111,9 +111,9 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
       readonlyRootFilesystem = true
     }
   ])
-  # lifecycle {
-  #   ignore_changes = [container_definitions]
-  # }
+  lifecycle {
+    ignore_changes = [container_definitions]
+  }
 }
 
 /************************************************************
