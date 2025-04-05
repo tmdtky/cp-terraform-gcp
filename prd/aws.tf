@@ -16,13 +16,13 @@ module "internet_gateway" {
 }
 
 module "route_table" {
-  source              = "../modules/aws/route_table"
-  env                 = local.env
-  vpc_id              = module.vpc.id_cloud_pratica
-  internet_gateway_id = module.internet_gateway.id_cloud_pratica
-  # nat_network_interface_id = module.ec2.network_interface_id_nat_1a
-  private_subnet_ids = local.private_subnet_ids
-  public_subnet_ids  = local.public_subnet_ids
+  source                   = "../modules/aws/route_table"
+  env                      = local.env
+  vpc_id                   = module.vpc.id_cloud_pratica
+  internet_gateway_id      = module.internet_gateway.id_cloud_pratica
+  nat_network_interface_id = module.ec2.network_interface_id_nat_1a
+  private_subnet_ids       = local.private_subnet_ids
+  public_subnet_ids        = local.public_subnet_ids
 }
 
 module "security_group" {
@@ -75,15 +75,15 @@ module "route53_cloud_pratica_com" {
   zone_name = local.base_host
   records = [
     // Slack Metrics API
-    # {
-    #   name = local.slack_metrics_api_host
-    #   type = "A"
-    #   alias = {
-    #     zone_id                = module.alb.zone_id_ap_northeast_1
-    #     name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
-    #     evaluate_target_health = true
-    #   }
-    # },
+    {
+      name = local.slack_metrics_api_host
+      type = "A"
+      alias = {
+        zone_id                = module.alb.zone_id_ap_northeast_1
+        name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
+        evaluate_target_health = true
+      }
+    },
     {
       name = local.slack_metrics_host
       type = "A"
@@ -136,21 +136,21 @@ module "acm_cloud_pratica_com_us_east_1" {
   }
 }
 
-# module "ec2" {
-#   env              = local.env
-#   source           = "../modules/aws/ec2"
-#   public_subnet_id = module.subnet.id_public_1a
-#   bastion = {
-#     ami_id               = "ami-052954b0d577f665a" // stg環境で構築した踏み台サーバのAMI ID
-#     iam_instance_profile = module.iam_role.instance_profile_cp_bastion
-#     security_group_id    = module.security_group.id_bastion
-#   }
-#   nat_1a = {
-#     ami_id               = "ami-0a50dfac35bfffc3c" // stg環境で構築したNATインスタンスのAMI ID
-#     iam_instance_profile = module.iam_role.instance_profile_cp_nat
-#     security_group_id    = module.security_group.id_nat
-#   }
-# }
+module "ec2" {
+  env              = local.env
+  source           = "../modules/aws/ec2"
+  public_subnet_id = module.subnet.id_public_1a
+  bastion = {
+    ami_id               = "ami-052954b0d577f665a" // stg環境で構築した踏み台サーバのAMI ID
+    iam_instance_profile = module.iam_role.instance_profile_cp_bastion
+    security_group_id    = module.security_group.id_bastion
+  }
+  nat_1a = {
+    ami_id               = "ami-0a50dfac35bfffc3c" // stg環境で構築したNATインスタンスのAMI ID
+    iam_instance_profile = module.iam_role.instance_profile_cp_nat
+    security_group_id    = module.security_group.id_nat
+  }
+}
 
 module "rds_cp" {
   source               = "../modules/aws/rds_unit"
@@ -234,17 +234,17 @@ module "target_group" {
   vpc_id = module.vpc.id_cloud_pratica
 }
 
-# module "alb" {
-#   source = "../modules/aws/alb"
-#   env    = local.env
-#   cloud_pratica = {
-#     security_group_ids                 = [module.security_group.id_alb_cp]
-#     subnet_ids                         = local.public_subnet_ids
-#     certificate_arn                    = module.acm_cloud_pratica_com_ap_northeast_1.arn
-#     target_group_arn_slack_metrics_api = module.target_group.arn_slack_metrics_api
-#     slack_metrics_api_host             = local.slack_metrics_api_host
-#   }
-# }
+module "alb" {
+  source = "../modules/aws/alb"
+  env    = local.env
+  cloud_pratica = {
+    security_group_ids                 = [module.security_group.id_alb_cp]
+    subnet_ids                         = local.public_subnet_ids
+    certificate_arn                    = module.acm_cloud_pratica_com_ap_northeast_1.arn
+    target_group_arn_slack_metrics_api = module.target_group.arn_slack_metrics_api
+    slack_metrics_api_host             = local.slack_metrics_api_host
+  }
+}
 
 module "cloudfront" {
   source = "../modules/aws/cloudfront"

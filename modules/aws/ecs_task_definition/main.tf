@@ -97,6 +97,8 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
         startPeriod = 0
         retries     = 3
       }
+      // MEMO: FARGATE_SPOT では、終了の2分前に予告されるので、その猶予を最大限使えるようにする
+      stopTimeout = 120
       logConfiguration = {
         logDriver = "awslogs"
         options = {
@@ -109,9 +111,9 @@ resource "aws_ecs_task_definition" "slack_metrics_api" {
       readonlyRootFilesystem = true
     }
   ])
-  lifecycle {
-    ignore_changes = [container_definitions]
-  }
+  # lifecycle {
+  #   ignore_changes = [container_definitions]
+  # }
 }
 
 /************************************************************
