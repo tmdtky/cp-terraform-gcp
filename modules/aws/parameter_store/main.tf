@@ -19,53 +19,35 @@ resource "aws_ssm_parameter" "image_tag_db_migrator" {
 resource "aws_ssm_parameter" "ecspresso_private_subnet_id_1a" {
   name  = "/ecspresso-${var.env}/private-subnet-id-1a"
   type  = "String"
-  value = "value"
-  lifecycle {
-    ignore_changes = [value]
-  }
+  value = var.private_subnet_id_1a
 }
 
 resource "aws_ssm_parameter" "ecspresso_private_subnet_id_1c" {
   name  = "/ecspresso-${var.env}/private-subnet-id-1c"
   type  = "String"
-  value = "value"
-  lifecycle {
-    ignore_changes = [value]
-  }
+  value = var.private_subnet_id_1c
 }
 
 resource "aws_ssm_parameter" "ecspresso_s3_arn_config" {
   name  = "/ecspresso-${var.env}/s3-arn-cp-config"
   type  = "String"
-  value = "value"
-  lifecycle {
-    ignore_changes = [value]
-  }
+  value = var.s3_arn_cp_config
 }
 
 resource "aws_ssm_parameter" "ecspresso_aws_account_id" {
   name  = "/ecspresso-${var.env}/aws-account-id"
   type  = "String"
-  value = "value"
-  lifecycle {
-    ignore_changes = [value]
-  }
+  value = var.aws_account_id
 }
 
 resource "aws_ssm_parameter" "ecspresso_sg_id_slack_metrics_backend" {
   name  = "/ecspresso-${var.env}/sg-id-slack-metrics-backend"
   type  = "String"
-  value = "value"
-  lifecycle {
-    ignore_changes = [value]
-  }
+  value = var.security_group_id_slack_metrics_backend
 }
 
 resource "aws_ssm_parameter" "ecspresso_tg_arn_slack_metrics_api" {
   name  = "/ecspresso-${var.env}/tg-arn-slack-metrics-api"
   type  = "String"
-  value = "value"
-  lifecycle {
-    ignore_changes = [value]
-  }
+  value = var.target_group_arn_slack_metrics_api
 }
