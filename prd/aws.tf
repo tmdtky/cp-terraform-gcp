@@ -120,6 +120,17 @@ module "secrets_manager" {
   env    = local.env
 }
 
+module "parameter_store" {
+  source                                  = "../modules/aws/parameter_store"
+  env                                     = local.env
+  private_subnet_id_1a                    = module.subnet.id_private_1a
+  private_subnet_id_1c                    = module.subnet.id_private_1c
+  s3_arn_cp_config                        = module.s3.arn_cp_config_bucket
+  aws_account_id                          = local.account_id
+  target_group_arn_slack_metrics_api      = module.target_group.arn_slack_metrics_api
+  security_group_id_slack_metrics_backend = module.security_group.id_slack_metrics_backend
+}
+
 module "acm_cloud_pratica_com_ap_northeast_1" {
   source      = "../modules/aws/acm_unit"
   domain_name = "*.cloud-pratica.com"
