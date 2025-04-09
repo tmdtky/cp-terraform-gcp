@@ -19,3 +19,6 @@ variable "target_group_arn_slack_metrics_api" {
 variable "security_group_id_slack_metrics_backend" {
   type = string
 }
+variable "security_group_id_db_migrator" {
+  type = string
+}

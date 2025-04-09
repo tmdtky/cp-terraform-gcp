@@ -17,3 +17,7 @@ output "id_alb_cp" {
 output "id_nat" {
   value = aws_security_group.nat.id
 }
+
+output "id_db_migrator" {
+  value = aws_security_group.db_migrator.id
+}

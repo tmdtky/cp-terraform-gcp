@@ -46,6 +46,12 @@ resource "aws_ssm_parameter" "ecspresso_sg_id_slack_metrics_backend" {
   value = var.security_group_id_slack_metrics_backend
 }
 
+resource "aws_ssm_parameter" "ecspresso_sg_id_db_migrator" {
+  name  = "/ecspresso-${var.env}/sg-id-db-migrator"
+  type  = "String"
+  value = var.security_group_id_db_migrator
+}
+
 resource "aws_ssm_parameter" "ecspresso_tg_arn_slack_metrics_api" {
   name  = "/ecspresso-${var.env}/tg-arn-slack-metrics-api"
   type  = "String"

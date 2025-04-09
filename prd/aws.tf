@@ -129,6 +129,7 @@ module "parameter_store" {
   aws_account_id                          = local.account_id
   target_group_arn_slack_metrics_api      = module.target_group.arn_slack_metrics_api
   security_group_id_slack_metrics_backend = module.security_group.id_slack_metrics_backend
+  security_group_id_db_migrator           = module.security_group.id_db_migrator
 }
 
 module "acm_cloud_pratica_com_ap_northeast_1" {
