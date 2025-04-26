@@ -56,6 +56,7 @@ resource "aws_appautoscaling_target" "slack_metrics_api" {
   scalable_dimension = "ecs:service:DesiredCount"
   min_capacity       = 1
   max_capacity       = 2
+  depends_on         = [aws_ecs_service.slack_metrics_api]
 }
 
 resource "aws_appautoscaling_policy" "slack_metrics_api_cpu" {
