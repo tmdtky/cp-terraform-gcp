@@ -13,6 +13,11 @@ resource "aws_ecs_cluster" "cloud_pratica_backend" {
   }
 }
 
+resource "aws_ecs_cluster_capacity_providers" "cloud_pratica_backend" {
+  capacity_providers = ["FARGATE", "FARGATE_SPOT"]
+  cluster_name       = aws_ecs_cluster.cloud_pratica_backend.name
+}
+
 resource "aws_ecs_service" "slack_metrics_api" {
   cluster                            = aws_ecs_cluster.cloud_pratica_backend.arn
   name                               = var.slack_metrics_api.name
