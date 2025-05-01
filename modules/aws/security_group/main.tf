@@ -112,3 +112,25 @@ resource "aws_security_group" "nat" {
   egress = local.default_egress
   vpc_id = var.vpc_id
 }
+
+resource "aws_security_group" "cp_k8s_cluster" {
+  name = "cp-k8s-cluster-${var.env}"
+  tags = {
+    "Name" = "cp-k8s-cluster-${var.env}"
+  }
+  ingress = [
+    {
+      description      = ""
+      cidr_blocks      = []
+      from_port        = 0
+      to_port          = 0
+      protocol         = -1
+      ipv6_cidr_blocks = []
+      prefix_list_ids  = []
+      security_groups  = []
+      self             = false
+    },
+  ]
+  egress = local.default_egress
+  vpc_id = var.vpc_id
+}
