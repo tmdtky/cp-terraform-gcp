@@ -373,3 +373,30 @@ resource "aws_iam_role_policy_attachment" "cp_scheduler_cost_cutter" {
   role       = aws_iam_role.cp_scheduler_cost_cutter.name
   policy_arn = each.value
 }
+
+/************************************************************
+Kubernetes cloud-pratica クラスターロール
+************************************************************/
+resource "aws_iam_role" "cp_k8s_cluster" {
+  name = "cp-k8s-cluster-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "eks.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_k8s_cluster" {
+  for_each = {
+    eks_cluster_policy = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
+  }
+  role       = aws_iam_role.cp_k8s_cluster.name
+  policy_arn = each.value
+}
