@@ -12,9 +12,16 @@ resource "aws_iam_openid_connect_provider" "cp_oidc" {
   thumbprint_list = [data.tls_certificate.cp_oidc.certificates[0].sha1_fingerprint]
 }
 
-resource "aws_eks_pod_identity_association" "cp_k8s_eso" {
+resource "aws_eks_pod_identity_association" "cp_eso" {
   cluster_name    = data.aws_eks_cluster.cloud_pratica.name
   namespace       = "external-secrets"
   service_account = "external-secrets-operator-sa"
   role_arn        = var.cloud_pratica.eso_role_arn
+}
+
+resource "aws_eks_pod_identity_association" "cp_db_migrator" {
+  cluster_name    = data.aws_eks_cluster.cloud_pratica.name
+  namespace       = "app"
+  service_account = "db-migrator-sa"
+  role_arn        = var.cloud_pratica.db_migrator_role_arn
 }

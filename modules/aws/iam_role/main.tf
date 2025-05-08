@@ -227,6 +227,17 @@ resource "aws_iam_role" "cp_db_migrator" {
         Principal = {
           Service = "ecs-tasks.amazonaws.com"
         }
+      },
+      // Kubernetes応用コースで使用
+      {
+        Action = [
+          "sts:AssumeRole",
+          "sts:TagSession"
+        ]
+        Effect = "Allow"
+        Principal = {
+          Service = "pods.eks.amazonaws.com"
+        }
       }
     ]
   })
