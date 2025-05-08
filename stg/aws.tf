@@ -234,7 +234,6 @@ module "event_bridge_scheduler" {
     ec2_instance_ids = [
       module.ec2.id_bastion,
       module.ec2.id_nat_1a,
-      local.ec2_instance_id_k8s_node_app,
     ]
     ecs_cluster_arn_cloud_pratica_backend = module.ecs.ecs_cluster_arn_cloud_pratica_backend
   }

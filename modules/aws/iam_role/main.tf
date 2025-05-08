@@ -450,14 +450,11 @@ resource "aws_iam_role" "cp_k8s_eso" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action = [
-          "sts:AssumeRole",
-          "sts:TagSession"
-        ]
         Effect = "Allow"
         Principal = {
-          Service = "pods.eks.amazonaws.com"
+          Federated = "arn:aws:iam::043309350350:oidc-provider/oidc.eks.ap-northeast-1.amazonaws.com/id/7A931FA1F764E554FFE8A44454EE4DBA"
         }
+        Action = "sts:AssumeRoleWithWebIdentity"
       }
     ]
   })
