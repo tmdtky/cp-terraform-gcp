@@ -429,3 +429,22 @@ resource "aws_iam_role_policy_attachment" "cp_k8s_node" {
   role       = aws_iam_role.cp_k8s_node.name
   policy_arn = each.value
 }
+
+/************************************************************
+Kubernetes External Secrets Operator
+************************************************************/
+resource "aws_iam_role" "cp_k8s_eso" {
+  name = "cp-k8s-eso-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "eks.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
