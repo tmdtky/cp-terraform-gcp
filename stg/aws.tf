@@ -116,6 +116,7 @@ module "iam_role" {
     "746669215874", // ミツ
     "820242933554", // Ryosuke
     "678817682303", // たいち
+    "645437362078", // Tom
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
