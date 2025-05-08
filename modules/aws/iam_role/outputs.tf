@@ -31,3 +31,6 @@ output "role_arn_cp_k8s_cluster" {
 output "role_arn_cp_k8s_node" {
   value = aws_iam_role.cp_k8s_node.arn
 }
+output "role_arn_cp_k8s_eso" {
+  value = aws_iam_role.cp_k8s_eso.arn
+}

@@ -9,6 +9,7 @@ variable "cloud_pratica" {
     cluster_role_arn   = string
     node_role_arn      = string
     node_instance_type = string
+    eso_role_arn       = string
   })
 }
 

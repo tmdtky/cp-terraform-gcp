@@ -439,10 +439,13 @@ resource "aws_iam_role" "cp_k8s_eso" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action = "sts:AssumeRole"
+        Action = [
+          "sts:AssumeRole",
+          "sts:TagSession"
+        ]
         Effect = "Allow"
         Principal = {
-          Service = "eks.amazonaws.com"
+          Service = "pods.eks.amazonaws.com"
         }
       }
     ]
