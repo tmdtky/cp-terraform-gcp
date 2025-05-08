@@ -406,7 +406,7 @@ resource "aws_iam_role" "cp_k8s_cluster" {
 
 resource "aws_iam_role_policy_attachment" "cp_k8s_cluster" {
   for_each = {
-    eks_cluster_policy = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
+    eks_cluster = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
   }
   role       = aws_iam_role.cp_k8s_cluster.name
   policy_arn = each.value
@@ -433,9 +433,9 @@ resource "aws_iam_role" "cp_k8s_node" {
 
 resource "aws_iam_role_policy_attachment" "cp_k8s_node" {
   for_each = {
-    eks_node_policy = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
-    eks_cni_policy  = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
-    eks_ecr_policy  = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+    eks_node = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
+    eks_cni  = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
+    ecr      = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
   }
   role       = aws_iam_role.cp_k8s_node.name
   policy_arn = each.value
