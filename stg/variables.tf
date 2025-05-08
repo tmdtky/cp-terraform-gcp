@@ -19,7 +19,7 @@ locals {
   ]
   // MEMO: Amplifyはコンソール管理の方が生産性が高いため、ローカル変数で参照する
   amplify_domain_name_slack_metrics = "develop.dwgwmqyenb7d6.amplifyapp.com"
-  ec2_instance_id_k8s_node_app      = "i-080067233631655ad"
+  ec2_instance_id_k8s_node_app      = "i-0058bc6b25f4e0a17"
 }
 
 /************************************************************
