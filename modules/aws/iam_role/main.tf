@@ -448,3 +448,11 @@ resource "aws_iam_role" "cp_k8s_eso" {
     ]
   })
 }
+
+resource "aws_iam_role_policy_attachment" "cp_k8s_eso" {
+  for_each = {
+    secrets_manager = aws_iam_policy.secrets_manager_read.arn
+  }
+  role       = aws_iam_role.cp_k8s_eso.name
+  policy_arn = each.value
+}
