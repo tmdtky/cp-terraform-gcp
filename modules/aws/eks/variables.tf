@@ -13,17 +13,3 @@ variable "cloud_pratica" {
     db_migrator_role_arn = string
   })
 }
-
-locals {
-  addons = {
-    "vpc-cni" = {
-      version = "v1.19.2-eksbuild.1"
-    }
-    "kube-proxy" = {
-      version = "v1.32.0-eksbuild.2"
-    }
-    "coredns" = {
-      version = "v1.11.4-eksbuild.2"
-    }
-  }
-}

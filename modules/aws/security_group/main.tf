@@ -74,7 +74,7 @@ resource "aws_security_group" "db" {
         aws_security_group.bastion.id,
         aws_security_group.slack_metrics_backend.id,
         aws_security_group.db_migrator.id,
-        aws_security_group.cp_k8s_cluster.id, // Kubernetes応用コースで使用
+        var.security_group_id_cp_k8s_cluster, // Kubernetes応用コースで使用
       ]
       self = false
     },
@@ -101,28 +101,6 @@ resource "aws_security_group" "nat" {
     {
       description      = "Allow traffic from private subnets"
       cidr_blocks      = var.private_subnet_cidr_blocks
-      from_port        = 0
-      to_port          = 0
-      protocol         = -1
-      ipv6_cidr_blocks = []
-      prefix_list_ids  = []
-      security_groups  = []
-      self             = false
-    },
-  ]
-  egress = local.default_egress
-  vpc_id = var.vpc_id
-}
-
-resource "aws_security_group" "cp_k8s_cluster" {
-  name = "cp-k8s-cluster-${var.env}"
-  tags = {
-    "Name" = "cp-k8s-cluster-${var.env}"
-  }
-  ingress = [
-    {
-      description      = ""
-      cidr_blocks      = []
       from_port        = 0
       to_port          = 0
       protocol         = -1

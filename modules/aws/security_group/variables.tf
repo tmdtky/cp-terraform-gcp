@@ -1,6 +1,7 @@
 variable "env" {}
 variable "vpc_id" {}
 variable "private_subnet_cidr_blocks" {}
+variable "security_group_id_cp_k8s_cluster" {}
 
 locals {
   default_egress = [

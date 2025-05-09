@@ -64,10 +64,11 @@ module "route_table" {
 }
 
 module "security_group" {
-  source                     = "../modules/aws/security_group"
-  env                        = local.env
-  vpc_id                     = module.vpc.id_cloud_pratica
-  private_subnet_cidr_blocks = local.private_subnet_cidr_blocks
+  source                           = "../modules/aws/security_group"
+  env                              = local.env
+  vpc_id                           = module.vpc.id_cloud_pratica
+  private_subnet_cidr_blocks       = local.private_subnet_cidr_blocks
+  security_group_id_cp_k8s_cluster = module.eks.cp_cluster_security_group_id
 }
 
 module "s3" {
