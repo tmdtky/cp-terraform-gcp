@@ -1,4 +1,3 @@
-
 resource "aws_eks_pod_identity_association" "cp_eso" {
   cluster_name    = local.cluster_name_cp
   namespace       = "external-secrets"
