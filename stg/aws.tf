@@ -64,10 +64,11 @@ module "route_table" {
 }
 
 module "security_group" {
-  source                     = "../modules/aws/security_group"
-  env                        = local.env
-  vpc_id                     = module.vpc.id_cloud_pratica
-  private_subnet_cidr_blocks = local.private_subnet_cidr_blocks
+  source                           = "../modules/aws/security_group"
+  env                              = local.env
+  vpc_id                           = module.vpc.id_cloud_pratica
+  private_subnet_cidr_blocks       = local.private_subnet_cidr_blocks
+  security_group_id_cp_k8s_cluster = module.eks.cp_cluster_security_group_id
 }
 
 module "s3" {
@@ -280,4 +281,22 @@ module "ecs_task_definition" {
       memory = 512
     }
   }
+}
+
+module "eks" {
+  source             = "../modules/aws/eks"
+  env                = local.env
+  private_subnet_ids = local.private_subnet_ids
+  cloud_pratica = {
+    cluster_role_arn   = module.iam_role.role_arn_cp_k8s_cluster
+    node_role_arn      = module.iam_role.role_arn_cp_k8s_node
+    node_instance_type = "t3.small"
+  }
+}
+
+module "eks_pod_identity" {
+  source               = "../modules/aws/eks_pod_identity"
+  env                  = local.env
+  eso_role_arn         = module.iam_role.role_arn_cp_k8s_eso
+  db_migrator_role_arn = module.iam_role.role_arn_cp_db_migrator
 }

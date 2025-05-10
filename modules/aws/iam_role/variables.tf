@@ -34,3 +34,17 @@ locals {
   allowed_power_user_account_ids    = length(var.allowed_power_user_account_ids) > 0 ? var.allowed_power_user_account_ids : [var.account_id]
   allowed_administrator_account_ids = length(var.allowed_administrator_account_ids) > 0 ? var.allowed_administrator_account_ids : [var.account_id]
 }
+
+locals {
+  // EKSのPod Identityを使うためのStatement
+  pod_identity_statement = {
+    Effect = "Allow"
+    Principal = {
+      Service = "pods.eks.amazonaws.com"
+    }
+    Action = [
+      "sts:AssumeRole",
+      "sts:TagSession"
+    ]
+  }
+}

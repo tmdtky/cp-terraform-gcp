@@ -25,3 +25,12 @@ output "role_arn_cp_scheduler_slack_metrics" {
 output "role_arn_cp_scheduler_cost_cutter" {
   value = aws_iam_role.cp_scheduler_cost_cutter.arn
 }
+output "role_arn_cp_k8s_cluster" {
+  value = aws_iam_role.cp_k8s_cluster.arn
+}
+output "role_arn_cp_k8s_node" {
+  value = aws_iam_role.cp_k8s_node.arn
+}
+output "role_arn_cp_k8s_eso" {
+  value = aws_iam_role.cp_k8s_eso.arn
+}

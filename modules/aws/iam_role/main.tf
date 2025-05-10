@@ -227,7 +227,9 @@ resource "aws_iam_role" "cp_db_migrator" {
         Principal = {
           Service = "ecs-tasks.amazonaws.com"
         }
-      }
+      },
+      // Kubernetes応用コースで使用
+      local.pod_identity_statement
     ]
   })
 }
@@ -371,5 +373,82 @@ resource "aws_iam_role_policy_attachment" "cp_scheduler_cost_cutter" {
     ec2 = aws_iam_policy.ec2_start_stop.arn
   }
   role       = aws_iam_role.cp_scheduler_cost_cutter.name
+  policy_arn = each.value
+}
+
+/************************************************************
+Kubernetesクラスターロール
+************************************************************/
+resource "aws_iam_role" "cp_k8s_cluster" {
+  name = "cp-k8s-cluster-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "eks.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_k8s_cluster" {
+  for_each = {
+    eks_cluster = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
+  }
+  role       = aws_iam_role.cp_k8s_cluster.name
+  policy_arn = each.value
+}
+
+/************************************************************
+Kubernetesノードロール
+************************************************************/
+resource "aws_iam_role" "cp_k8s_node" {
+  name = "cp-k8s-node-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "ec2.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_k8s_node" {
+  for_each = {
+    eks_node = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
+    eks_cni  = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
+    ecr      = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+  }
+  role       = aws_iam_role.cp_k8s_node.name
+  policy_arn = each.value
+}
+
+/************************************************************
+Kubernetes External Secrets Operator
+************************************************************/
+resource "aws_iam_role" "cp_k8s_eso" {
+  name = "cp-k8s-eso-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      local.pod_identity_statement
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_k8s_eso" {
+  for_each = {
+    secrets_manager = aws_iam_policy.secrets_manager_read.arn
+  }
+  role       = aws_iam_role.cp_k8s_eso.name
   policy_arn = each.value
 }
