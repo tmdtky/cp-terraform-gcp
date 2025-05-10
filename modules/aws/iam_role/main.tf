@@ -229,16 +229,7 @@ resource "aws_iam_role" "cp_db_migrator" {
         }
       },
       // Kubernetes応用コースで使用
-      {
-        Action = [
-          "sts:AssumeRole",
-          "sts:TagSession"
-        ]
-        Effect = "Allow"
-        Principal = {
-          Service = "pods.eks.amazonaws.com"
-        }
-      }
+      local.pod_identity_statement
     ]
   })
 }
@@ -449,20 +440,7 @@ resource "aws_iam_role" "cp_k8s_eso" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
-      {
-        Effect = "Allow"
-        # Principal = {
-        #   Federated = "arn:aws:iam::043309350350:oidc-provider/oidc.eks.ap-northeast-1.amazonaws.com/id/7A931FA1F764E554FFE8A44454EE4DBA"
-        # }
-        Principal = {
-          Service = "pods.eks.amazonaws.com"
-        }
-        # Action = "sts:AssumeRoleWithWebIdentity"
-        Action = [
-          "sts:AssumeRole",
-          "sts:TagSession"
-        ]
-      }
+      local.pod_identity_statement
     ]
   })
 }

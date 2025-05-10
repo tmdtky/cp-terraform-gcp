@@ -19,9 +19,6 @@ variable "allowed_administrator_account_ids" {
 variable "oidc_github_actions_arn" {
   type = string
 }
-# variable "oidc_cp_eks_arn" {
-#   type = string
-# }
 locals {
   github_organization_name = "cloud-pratica"
   allowed_repositories = [
@@ -36,4 +33,18 @@ locals {
   allowed_read_only_account_ids     = length(var.allowed_read_only_account_ids) > 0 ? var.allowed_read_only_account_ids : [var.account_id]
   allowed_power_user_account_ids    = length(var.allowed_power_user_account_ids) > 0 ? var.allowed_power_user_account_ids : [var.account_id]
   allowed_administrator_account_ids = length(var.allowed_administrator_account_ids) > 0 ? var.allowed_administrator_account_ids : [var.account_id]
+}
+
+locals {
+  // EKSのPod Identityを使うためのStatement
+  pod_identity_statement = {
+    Effect = "Allow"
+    Principal = {
+      Service = "pods.eks.amazonaws.com"
+    }
+    Action = [
+      "sts:AssumeRole",
+      "sts:TagSession"
+    ]
+  }
 }
