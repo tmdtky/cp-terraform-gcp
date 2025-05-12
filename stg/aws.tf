@@ -295,8 +295,9 @@ module "eks" {
 }
 
 module "eks_pod_identity" {
-  source               = "../modules/aws/eks_pod_identity"
-  env                  = local.env
-  eso_role_arn         = module.iam_role.role_arn_cp_k8s_eso
-  db_migrator_role_arn = module.iam_role.role_arn_cp_db_migrator
+  source                         = "../modules/aws/eks_pod_identity"
+  env                            = local.env
+  eso_role_arn                   = module.iam_role.role_arn_cp_k8s_eso
+  db_migrator_role_arn           = module.iam_role.role_arn_cp_db_migrator
+  slack_metrics_backend_role_arn = module.iam_role.role_arn_cp_slack_metrics_backend
 }

@@ -197,7 +197,9 @@ resource "aws_iam_role" "cp_slack_metrics_backend" {
         Principal = {
           Service = "ecs-tasks.amazonaws.com"
         }
-      }
+      },
+      // Kubernetes応用コースで使用
+      local.pod_identity_statement
     ]
   })
 }
