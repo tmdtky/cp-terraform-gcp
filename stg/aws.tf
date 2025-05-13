@@ -295,9 +295,28 @@ module "eks" {
 }
 
 module "eks_pod_identity" {
-  source                         = "../modules/aws/eks_pod_identity"
-  env                            = local.env
-  eso_role_arn                   = module.iam_role.role_arn_cp_k8s_eso
-  db_migrator_role_arn           = module.iam_role.role_arn_cp_db_migrator
-  slack_metrics_backend_role_arn = module.iam_role.role_arn_cp_slack_metrics_backend
+  source       = "../modules/aws/eks_pod_identity_unit"
+  cluster_name = "cloud-pratica-${local.env}"
+  associations = [
+    {
+      namespace       = "app"
+      service_account = "db-migrator-sa"
+      role_arn        = module.iam_role.role_arn_cp_db_migrator
+    },
+    {
+      namespace       = "app"
+      service_account = "slack-metrics-sa"
+      role_arn        = module.iam_role.role_arn_cp_slack_metrics_backend
+    },
+    {
+      namespace       = "external-secrets"
+      service_account = "external-secrets-operator-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_eso
+    },
+    {
+      namespace       = "kube-system"
+      service_account = "alb-controller-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_alb_controller
+    }
+  ]
 }
