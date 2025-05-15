@@ -242,6 +242,13 @@
                 "elasticloadbalancing:ModifyRule"
             ],
             "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeRouteTables"
+            ],
+            "Resource": "*"
         }
     ]
 }
