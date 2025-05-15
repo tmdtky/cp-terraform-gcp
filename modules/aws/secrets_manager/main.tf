@@ -4,7 +4,7 @@ resource "aws_secretsmanager_secret" "db_main_instance" {
   description = "RDS cloud-pratica main instance"
 }
 
-resource "aws_secretsmanager_secret" "argocd_github_auth" {
-  name        = "argocd-github-auth-${var.env}"
-  description = "GitHub auth for ArgoCD"
+resource "aws_secretsmanager_secret" "argocd_github_private_key" {
+  name        = "argocd-github-private-key-${var.env}"
+  description = "GitHub private key for ArgoCD"
 }
