@@ -246,7 +246,8 @@
         {
             "Effect": "Allow",
             "Action": [
-                "ec2:DescribeRouteTables"
+                "ec2:DescribeRouteTables",
+                "elasticloadbalancing:SetRulePriorities"
             ],
             "Resource": "*"
         }
