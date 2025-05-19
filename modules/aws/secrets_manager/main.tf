@@ -8,3 +8,8 @@ resource "aws_secretsmanager_secret" "argocd_github_private_key" {
   name        = "argocd-github-private-key-${var.env}"
   description = "GitHub private key for ArgoCD"
 }
+
+resource "aws_secretsmanager_secret" "argocd_github_oidc" {
+  name        = "argocd-github-oidc-${var.env}"
+  description = "GitHub OIDC for ArgoCD"
+}
