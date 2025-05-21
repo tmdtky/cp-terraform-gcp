@@ -493,3 +493,24 @@ resource "aws_iam_role_policy_attachment" "cp_argocd_image_updater" {
   role       = aws_iam_role.cp_argocd_image_updater.name
   policy_arn = each.value
 }
+
+/************************************************************
+EKS Log Transfer
+************************************************************/
+resource "aws_iam_role" "cp_k8s_log_transfer" {
+  name = "cp-k8s-log-transfer-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      local.pod_identity_statement
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_k8s_log_transfer" {
+  for_each = {
+    cloudwatch = aws_iam_policy.cloud_watch_logs_write.arn
+  }
+  role       = aws_iam_role.cp_k8s_log_transfer.name
+  policy_arn = each.value
+}
