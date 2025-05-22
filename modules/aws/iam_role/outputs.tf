@@ -43,3 +43,6 @@ output "role_arn_cp_argocd_image_updater" {
 output "role_arn_cp_k8s_log_transfer" {
   value = aws_iam_role.cp_k8s_log_transfer.arn
 }
+output "role_arn_cp_k8s_ebs_csi_driver" {
+  value = aws_iam_role.cp_k8s_ebs_csi_driver.arn
+}

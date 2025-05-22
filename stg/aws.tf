@@ -329,6 +329,11 @@ module "eks_pod_identity" {
       namespace       = "monitoring"
       service_account = "log-transfer-sa"
       role_arn        = module.iam_role.role_arn_cp_k8s_log_transfer
-    }
+    },
+    {
+      namespace       = "kube-system"
+      service_account = "ebs-csi-driver-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
+    },
   ]
 }
