@@ -1,12 +1,8 @@
 ## バージョン管理について
 
-バージョン管理は tfenv を使用しています。
-
-```
-brew install tfenv
-tfenv install [version]
-tfenv use [version]
-```
+バージョン管理は tenv を使用しています。
+構築手順については以下を参照
+- [Terraformのバージョン管理 tenv](https://kirara-code.net/cloud-pratica/tasks/371)
 
 ## ディレクトリ構造について
 
