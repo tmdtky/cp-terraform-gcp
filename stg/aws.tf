@@ -120,6 +120,7 @@ module "iam_role" {
     "645437362078", // Tom
     "654768914803", // くの
     "700526300827", // KENGOL
+    "833660968954", // しょう
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
