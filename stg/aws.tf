@@ -123,6 +123,7 @@ module "iam_role" {
     "833660968954", // しょう
     "960491734858", // Genki Hirano
     "640107381085", // ゆうき
+    "350681797818", // かわそん
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
