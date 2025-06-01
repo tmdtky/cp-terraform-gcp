@@ -120,6 +120,11 @@ module "iam_role" {
     "645437362078", // Tom
     "654768914803", // くの
     "700526300827", // KENGOL
+    "833660968954", // しょう
+    "960491734858", // Genki Hirano
+    "640107381085", // ゆうき
+    "350681797818", // かわそん
+    "013565030095", // fumi
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
@@ -290,15 +295,52 @@ module "eks" {
   env                = local.env
   private_subnet_ids = local.private_subnet_ids
   cloud_pratica = {
-    cluster_role_arn   = module.iam_role.role_arn_cp_k8s_cluster
-    node_role_arn      = module.iam_role.role_arn_cp_k8s_node
-    node_instance_type = "t3.small"
+    cluster_role_arn        = module.iam_role.role_arn_cp_k8s_cluster
+    node_role_arn           = module.iam_role.role_arn_cp_k8s_node
+    node_instance_type      = "t3.large"
+    node_capacity_type      = "ON_DEMAND"
+    ebs_csi_driver_role_arn = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
   }
 }
 
 module "eks_pod_identity" {
-  source               = "../modules/aws/eks_pod_identity"
-  env                  = local.env
-  eso_role_arn         = module.iam_role.role_arn_cp_k8s_eso
-  db_migrator_role_arn = module.iam_role.role_arn_cp_db_migrator
+  source       = "../modules/aws/eks_pod_identity_unit"
+  cluster_name = "cloud-pratica-${local.env}"
+  associations = [
+    {
+      namespace       = "app"
+      service_account = "db-migrator-sa"
+      role_arn        = module.iam_role.role_arn_cp_db_migrator
+    },
+    {
+      namespace       = "app"
+      service_account = "slack-metrics-sa"
+      role_arn        = module.iam_role.role_arn_cp_slack_metrics_backend
+    },
+    {
+      namespace       = "external-secrets"
+      service_account = "external-secrets-operator-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_eso
+    },
+    {
+      namespace       = "kube-system"
+      service_account = "alb-controller-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_alb_controller
+    },
+    {
+      namespace       = "argocd"
+      service_account = "argocd-image-updater-sa"
+      role_arn        = module.iam_role.role_arn_cp_argocd_image_updater
+    },
+    {
+      namespace       = "monitoring"
+      service_account = "log-transfer-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_log_transfer
+    },
+    {
+      namespace       = "kube-system"
+      service_account = "ebs-csi-driver-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
+    },
+  ]
 }

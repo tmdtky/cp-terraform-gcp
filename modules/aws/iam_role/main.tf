@@ -197,7 +197,9 @@ resource "aws_iam_role" "cp_slack_metrics_backend" {
         Principal = {
           Service = "ecs-tasks.amazonaws.com"
         }
-      }
+      },
+      // Kubernetes応用コースで使用
+      local.pod_identity_statement
     ]
   })
 }
@@ -450,5 +452,86 @@ resource "aws_iam_role_policy_attachment" "cp_k8s_eso" {
     secrets_manager = aws_iam_policy.secrets_manager_read.arn
   }
   role       = aws_iam_role.cp_k8s_eso.name
+  policy_arn = each.value
+}
+
+/************************************************************
+EKS ALB Controller
+************************************************************/
+resource "aws_iam_role" "cp_k8s_alb_controller" {
+  name = "cp-k8s-alb-controller-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      local.pod_identity_statement
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_k8s_alb_controller" {
+  role       = aws_iam_role.cp_k8s_alb_controller.name
+  policy_arn = aws_iam_policy.cp_k8s_alb_controller.arn
+}
+
+/************************************************************
+ArgoCD Image Updater
+************************************************************/
+resource "aws_iam_role" "cp_argocd_image_updater" {
+  name = "cp-argocd-image-updater-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      local.pod_identity_statement
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_argocd_image_updater" {
+  for_each = {
+    ecr = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+  }
+  role       = aws_iam_role.cp_argocd_image_updater.name
+  policy_arn = each.value
+}
+
+/************************************************************
+EKS Log Transfer
+************************************************************/
+resource "aws_iam_role" "cp_k8s_log_transfer" {
+  name = "cp-k8s-log-transfer-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      local.pod_identity_statement
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_k8s_log_transfer" {
+  for_each = {
+    cloudwatch = aws_iam_policy.cloud_watch_logs_write.arn
+  }
+  role       = aws_iam_role.cp_k8s_log_transfer.name
+  policy_arn = each.value
+}
+
+/************************************************************
+EKS EBS CSI Driver
+************************************************************/
+resource "aws_iam_role" "cp_k8s_ebs_csi_driver" {
+  name = "cp-k8s-ebs-csi-driver-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      local.pod_identity_statement
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_k8s_ebs_csi_driver" {
+  for_each = {
+    ebs_csi_driver = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
+  }
+  role       = aws_iam_role.cp_k8s_ebs_csi_driver.name
   policy_arn = each.value
 }

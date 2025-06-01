@@ -34,3 +34,15 @@ output "role_arn_cp_k8s_node" {
 output "role_arn_cp_k8s_eso" {
   value = aws_iam_role.cp_k8s_eso.arn
 }
+output "role_arn_cp_k8s_alb_controller" {
+  value = aws_iam_role.cp_k8s_alb_controller.arn
+}
+output "role_arn_cp_argocd_image_updater" {
+  value = aws_iam_role.cp_argocd_image_updater.arn
+}
+output "role_arn_cp_k8s_log_transfer" {
+  value = aws_iam_role.cp_k8s_log_transfer.arn
+}
+output "role_arn_cp_k8s_ebs_csi_driver" {
+  value = aws_iam_role.cp_k8s_ebs_csi_driver.arn
+}

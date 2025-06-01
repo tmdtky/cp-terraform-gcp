@@ -6,9 +6,11 @@ variable "private_subnet_ids" {
 }
 variable "cloud_pratica" {
   type = object({
-    cluster_role_arn   = string
-    node_role_arn      = string
-    node_instance_type = string
+    cluster_role_arn        = string
+    node_role_arn           = string
+    node_capacity_type      = string
+    node_instance_type      = string
+    ebs_csi_driver_role_arn = string
   })
 }
-  
+
