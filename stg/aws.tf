@@ -295,9 +295,11 @@ module "eks" {
   env                = local.env
   private_subnet_ids = local.private_subnet_ids
   cloud_pratica = {
-    cluster_role_arn   = module.iam_role.role_arn_cp_k8s_cluster
-    node_role_arn      = module.iam_role.role_arn_cp_k8s_node
-    node_instance_type = "t3.small"
+    cluster_role_arn        = module.iam_role.role_arn_cp_k8s_cluster
+    node_role_arn           = module.iam_role.role_arn_cp_k8s_node
+    node_instance_type      = "t3.large"
+    node_capacity_type      = "ON_DEMAND"
+    ebs_csi_driver_role_arn = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
   }
 }
 
