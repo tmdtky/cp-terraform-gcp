@@ -177,7 +177,7 @@ module "rds_cp" {
   identifier           = "cloud-pratica-${local.env}"
   db_name              = "slack_metrics"
   family               = "postgres16"
-  engine_version       = "16.3"
+  engine_version       = "16.8"
   instance_class       = "db.t3.micro"
   subnet_group_name    = "cp-db-subnet-group-${local.env}"
   parameter_group_name = "cp-db-parameter-group-${local.env}"
