@@ -36,6 +36,9 @@ module "cp_slack_metrics" {
       noncurrent_version_expiration = {
         days = 90
       }
+      filter = {
+        prefix = ""
+      }
     }
   ]
 }
