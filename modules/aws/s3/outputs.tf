@@ -5,3 +5,7 @@ output "arn_cp_config_bucket" {
 output "domain_name_slack_metrics" {
   value = module.cp_slack_metrics.s3_bucket_bucket_regional_domain_name
 }
+
+output "domain_name_kirara" {
+  value = module.cp_kirara.s3_bucket_bucket_regional_domain_name
+}

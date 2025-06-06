@@ -11,6 +11,14 @@ variable "slack_metrics" {
   })
 }
 
+variable "kirara" {
+  type = object({
+    aliases             = list(string)
+    acm_certificate_arn = string
+    s3_domain_name      = string
+  })
+}
+
 locals {
   // MEMO: AWSで設定されるグローバルな固定値
   cache_policy_id = {
@@ -24,5 +32,8 @@ locals {
   slack_metrics = {
     origin_id_amplify = "amplify-slack-metrics-${var.env}"
     origin_id_s3      = "s3-slack-metrics-${var.env}"
+  }
+  kirara = {
+    origin_id_s3 = "s3-kirara-${var.env}"
   }
 }
