@@ -97,6 +97,15 @@ module "route53_cloud_pratica_com" {
         evaluate_target_health = true
       }
     },
+    {
+      name = local.kirara_host
+      type = "A"
+      alias = {
+        zone_id                = module.cloudfront.zone_id_us_east_1
+        name                   = module.cloudfront.domain_name_kirara
+        evaluate_target_health = true
+      }
+    },
     // ACMの検証用
     {
       name   = module.acm_cloud_pratica_com_ap_northeast_1.validation_record_name
