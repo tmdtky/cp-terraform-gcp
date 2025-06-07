@@ -1,0 +1,3 @@
+output "datadog_integration_role_external_id" {
+  value = datadog_integration_aws_account.datadog_integration.auth_config.aws_auth_config_role.external_id
+}

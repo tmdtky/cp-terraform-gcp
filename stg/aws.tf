@@ -101,6 +101,11 @@ module "oidc_github_actions" {
   source = "../modules/aws/oidc_github_actions"
 }
 
+module "datadog_integration" {
+  source     = "../modules/aws/datadog_integration"
+  account_id = local.account_id
+}
+
 module "iam_role" {
   source     = "../modules/aws/iam_role"
   env        = local.env
@@ -132,6 +137,8 @@ module "iam_role" {
   ]
   // Github Actions OIDC Provider
   oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
+  // Datadog Integration
+  datadog_integration_role_external_id = module.datadog_integration.datadog_integration_role_external_id
 }
 
 module "ec2" {
