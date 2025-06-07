@@ -125,6 +125,7 @@ module "iam_role" {
     "640107381085", // ゆうき
     "350681797818", // かわそん
     "013565030095", // fumi
+    "174800266987", // Mr.K
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
@@ -261,6 +262,11 @@ module "cloudfront" {
     acm_certificate_arn = module.acm_cloud_pratica_com_us_east_1.arn
     amplify_domain_name = local.amplify_domain_name_slack_metrics
     s3_domain_name      = module.s3.domain_name_slack_metrics
+  }
+  kirara = {
+    aliases             = ["static-kirara.${local.base_host}"]
+    acm_certificate_arn = module.acm_cloud_pratica_com_us_east_1.arn
+    s3_domain_name      = module.s3.domain_name_kirara
   }
 }
 

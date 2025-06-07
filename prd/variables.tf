@@ -6,7 +6,7 @@ locals {
   base_host              = "cloud-pratica.com"
   slack_metrics_host     = "sm.${local.base_host}"
   slack_metrics_api_host = "sm-api.${local.base_host}"
-  kirara_host            = "kirara.${local.base_host}"
+  static_kirara_host     = "static-kirara.${local.base_host}"
   private_subnet_ids = [
     module.subnet.id_private_1a,
     module.subnet.id_private_1c,
