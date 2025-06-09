@@ -62,3 +62,44 @@ resource "aws_cloudfront_origin_access_control" "s3_slack_metrics" {
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
 }
+
+resource "aws_cloudfront_distribution" "kirara" {
+  aliases         = var.kirara.aliases
+  comment         = "kirara-${var.env}"
+  enabled         = true
+  is_ipv6_enabled = true
+  price_class     = "PriceClass_All"
+  default_cache_behavior {
+    allowed_methods        = ["GET", "HEAD"]
+    cache_policy_id        = local.cache_policy_id.caching_optimized
+    cached_methods         = ["GET", "HEAD"]
+    compress               = true
+    target_origin_id       = local.kirara.origin_id_s3
+    viewer_protocol_policy = "https-only"
+  }
+  origin {
+    connection_attempts      = 3
+    connection_timeout       = 10
+    domain_name              = var.kirara.s3_domain_name
+    origin_access_control_id = aws_cloudfront_origin_access_control.s3_kirara.id
+    origin_id                = local.kirara.origin_id_s3
+  }
+  restrictions {
+    geo_restriction {
+      locations        = []
+      restriction_type = "none"
+    }
+  }
+  viewer_certificate {
+    acm_certificate_arn      = var.kirara.acm_certificate_arn
+    minimum_protocol_version = "TLSv1.2_2021"
+    ssl_support_method       = "sni-only"
+  }
+}
+
+resource "aws_cloudfront_origin_access_control" "s3_kirara" {
+  name                              = "s3-kirara-${var.env}"
+  origin_access_control_origin_type = "s3"
+  signing_behavior                  = "always"
+  signing_protocol                  = "sigv4"
+}

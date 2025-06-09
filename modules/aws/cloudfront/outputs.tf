@@ -10,3 +10,11 @@ output "arn_slack_metrics" {
 output "domain_name_slack_metrics" {
   value = aws_cloudfront_distribution.slack_metrics.domain_name
 }
+
+output "arn_kirara" {
+  value = aws_cloudfront_distribution.kirara.arn
+}
+
+output "domain_name_kirara" {
+  value = aws_cloudfront_distribution.kirara.domain_name
+}

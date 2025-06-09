@@ -22,6 +22,15 @@ module "route53_cloud_pratica_com" {
         evaluate_target_health = true
       }
     },
+    {
+      name = local.static_kirara_host
+      type = "A"
+      alias = {
+        zone_id                = module.cloudfront.zone_id_us_east_1
+        name                   = module.cloudfront.domain_name_kirara
+        evaluate_target_health = true
+      }
+    },
     // ACMの検証用
     {
       name   = module.acm_cloud_pratica_com_ap_northeast_1.validation_record_name
@@ -78,6 +87,10 @@ module "s3" {
     // MEMO: 循環参照を防ぐために、cloudfrontを作成後に引数を渡す
     cloudfront_distribution_arn = module.cloudfront.arn_slack_metrics
   }
+  kirara = {
+    // MEMO: 循環参照を防ぐために、cloudfrontを作成後に引数を渡す
+    cloudfront_distribution_arn = module.cloudfront.arn_kirara
+  }
 }
 
 module "secrets_manager" {
@@ -130,6 +143,7 @@ module "iam_role" {
     "640107381085", // ゆうき
     "350681797818", // かわそん
     "013565030095", // fumi
+    "174800266987", // Mr.K
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
@@ -268,6 +282,11 @@ module "cloudfront" {
     acm_certificate_arn = module.acm_cloud_pratica_com_us_east_1.arn
     amplify_domain_name = local.amplify_domain_name_slack_metrics
     s3_domain_name      = module.s3.domain_name_slack_metrics
+  }
+  kirara = {
+    aliases             = ["static-kirara.${local.base_host}"]
+    acm_certificate_arn = module.acm_cloud_pratica_com_us_east_1.arn
+    s3_domain_name      = module.s3.domain_name_kirara
   }
 }
 
