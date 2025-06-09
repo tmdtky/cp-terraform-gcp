@@ -144,6 +144,7 @@ module "iam_role" {
     "350681797818", // かわそん
     "013565030095", // fumi
     "174800266987", // Mr.K
+    "219967435129", // k-watanabe
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
