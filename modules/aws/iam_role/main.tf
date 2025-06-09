@@ -350,6 +350,33 @@ resource "aws_iam_role_policy_attachment" "cp_slack_metrics_client" {
 }
 
 /************************************************************
+Amplify kirara-client
+************************************************************/
+resource "aws_iam_role" "cp_kirara_client" {
+  name = "cp-kirara-client-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "amplify.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_kirara_client" {
+  for_each = {
+    cloudwatch = aws_iam_policy.cloud_watch_logs_write.arn
+  }
+  role       = aws_iam_role.cp_kirara_client.name
+  policy_arn = each.value
+}
+
+/************************************************************
 EventBridge Scheduler aws-cost-cutter
 ************************************************************/
 resource "aws_iam_role" "cp_scheduler_cost_cutter" {
