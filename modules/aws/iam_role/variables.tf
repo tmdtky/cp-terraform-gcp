@@ -19,6 +19,9 @@ variable "allowed_administrator_account_ids" {
 variable "oidc_github_actions_arn" {
   type = string
 }
+variable "datadog_integration_role_external_id" {
+  type = string
+}
 locals {
   github_organization_name = "cloud-pratica"
   allowed_repositories = [

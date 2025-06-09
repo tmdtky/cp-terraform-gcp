@@ -20,6 +20,14 @@ locals {
   ]
   // MEMO: Amplifyはコンソール管理の方が生産性が高いため、ローカル変数で参照する
   amplify_domain_name_slack_metrics = "develop.dwgwmqyenb7d6.amplifyapp.com"
+  // retrieve from secret manager
+  datadog_key = jsondecode(
+    data.aws_secretsmanager_secret_version.datadog_key.secret_string
+  )
+}
+
+data "aws_secretsmanager_secret_version" "datadog_key" {
+  secret_id = "datadog-stg"
 }
 
 /************************************************************
