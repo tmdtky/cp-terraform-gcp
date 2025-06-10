@@ -799,7 +799,7 @@ data "aws_iam_policy_document" "datadog_aws_integration_assume_role" {
     actions = ["sts:AssumeRole"]
     principals {
       type        = "AWS"
-      identifiers = ["arn:aws:iam::464622532012:root"]
+      identifiers = ["arn:aws:iam::417141415827:root"]
     }
     condition {
       test     = "StringEquals"
