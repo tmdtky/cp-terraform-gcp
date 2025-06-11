@@ -567,6 +567,7 @@ resource "aws_iam_role_policy_attachment" "cp_k8s_ebs_csi_driver" {
 Datadog Integration
 ************************************************************/
 module "datadog_integration" {
+  count      = var.enable_datadog_integration ? 1 : 0
   source     = "../datadog_integration"
   account_id = var.account_id
 }
@@ -583,7 +584,7 @@ data "aws_iam_policy_document" "datadog_aws_integration_assume_role" {
       test     = "StringEquals"
       variable = "sts:ExternalId"
       values = [
-        module.datadog_integration.datadog_integration_role_external_id
+        module.datadog_integration[0].datadog_integration_role_external_id
       ]
     }
   }
