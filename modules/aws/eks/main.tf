@@ -42,48 +42,6 @@ resource "aws_eks_cluster" "cloud_pratica" {
   enabled_cluster_log_types = []
 }
 
-locals {
-  eks_addons = {
-    vpc-cni = {
-      addon_version            = "v1.19.4-eksbuild.1"
-      pod_identity_association = null
-    }
-    coredns = {
-      addon_version            = "v1.11.4-eksbuild.10"
-      pod_identity_association = null
-    }
-    kube-proxy = {
-      addon_version            = "v1.32.3-eksbuild.7"
-      pod_identity_association = null
-    }
-    aws-ebs-csi-driver = {
-      addon_version = "v1.43.0-eksbuild.1"
-      pod_identity_association = {
-        service_account = "ebs-csi-controller-sa"
-        role_arn        = var.cloud_pratica.ebs_csi_driver_role_arn
-      }
-    }
-    eks-pod-identity-agent = {
-      addon_version            = "v1.3.5-eksbuild.2"
-      pod_identity_association = null
-    }
-  }
-}
-
-resource "aws_eks_addon" "cloud_pratica" {
-  for_each      = local.eks_addons
-  cluster_name  = aws_eks_cluster.cloud_pratica.name
-  addon_name    = each.key
-  addon_version = each.value.addon_version
-  dynamic "pod_identity_association" {
-    for_each = each.value.pod_identity_association != null ? [1] : []
-    content {
-      service_account = each.value.pod_identity_association.service_account
-      role_arn        = each.value.pod_identity_association.role_arn
-    }
-  }
-}
-
 resource "aws_eks_node_group" "cloud_pratica" {
   cluster_name    = aws_eks_cluster.cloud_pratica.name
   node_group_name = "cp-app-${var.env}"

@@ -16,13 +16,13 @@ module "internet_gateway" {
 }
 
 module "route_table" {
-  source              = "../modules/aws/route_table"
-  env                 = local.env
-  vpc_id              = module.vpc.id_cloud_pratica
-  internet_gateway_id = module.internet_gateway.id_cloud_pratica
-  # nat_network_interface_id = module.ec2.network_interface_id_nat_1a
-  private_subnet_ids = local.private_subnet_ids
-  public_subnet_ids  = local.public_subnet_ids
+  source                   = "../modules/aws/route_table"
+  env                      = local.env
+  vpc_id                   = module.vpc.id_cloud_pratica
+  internet_gateway_id      = module.internet_gateway.id_cloud_pratica
+  nat_network_interface_id = module.ec2.network_interface_id_nat_1a
+  private_subnet_ids       = local.private_subnet_ids
+  public_subnet_ids        = local.public_subnet_ids
 }
 
 module "security_group" {
@@ -71,7 +71,8 @@ module "iam_role" {
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = []
   // Github Actions OIDC Provider
-  oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
+  oidc_github_actions_arn              = module.oidc_github_actions.github_actions_arn
+  datadog_integration_role_external_id = ""
 }
 
 module "route53_cloud_pratica_com" {
@@ -161,21 +162,21 @@ module "acm_cloud_pratica_com_us_east_1" {
   }
 }
 
-# module "ec2" {
-#   env              = local.env
-#   source           = "../modules/aws/ec2"
-#   public_subnet_id = module.subnet.id_public_1a
-#   bastion = {
-#     ami_id               = "ami-052954b0d577f665a" // stg環境で構築した踏み台サーバのAMI ID
-#     iam_instance_profile = module.iam_role.instance_profile_cp_bastion
-#     security_group_id    = module.security_group.id_bastion
-#   }
-#   nat_1a = {
-#     ami_id               = "ami-0a50dfac35bfffc3c" // stg環境で構築したNATインスタンスのAMI ID
-#     iam_instance_profile = module.iam_role.instance_profile_cp_nat
-#     security_group_id    = module.security_group.id_nat
-#   }
-# }
+module "ec2" {
+  env              = local.env
+  source           = "../modules/aws/ec2"
+  public_subnet_id = module.subnet.id_public_1a
+  bastion = {
+    ami_id               = "ami-052954b0d577f665a" // stg環境で構築した踏み台サーバのAMI ID
+    iam_instance_profile = module.iam_role.instance_profile_cp_bastion
+    security_group_id    = module.security_group.id_bastion
+  }
+  nat_1a = {
+    ami_id               = "ami-0a50dfac35bfffc3c" // stg環境で構築したNATインスタンスのAMI ID
+    iam_instance_profile = module.iam_role.instance_profile_cp_nat
+    security_group_id    = module.security_group.id_nat
+  }
+}
 
 module "rds_cp" {
   source               = "../modules/aws/rds_unit"
@@ -284,5 +285,18 @@ module "cloudfront" {
     aliases             = ["static-kirara.${local.base_host}"]
     acm_certificate_arn = module.acm_cloud_pratica_com_us_east_1.arn
     s3_domain_name      = module.s3.domain_name_kirara
+  }
+}
+
+module "eks" {
+  source             = "../modules/aws/eks"
+  env                = local.env
+  private_subnet_ids = local.private_subnet_ids
+  cloud_pratica = {
+    cluster_role_arn        = module.iam_role.role_arn_cp_k8s_cluster
+    node_role_arn           = module.iam_role.role_arn_cp_k8s_node
+    node_instance_type      = "t3.large"
+    node_capacity_type      = "SPOT"
+    ebs_csi_driver_role_arn = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
   }
 }
