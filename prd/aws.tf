@@ -30,7 +30,7 @@ module "security_group" {
   env                              = local.env
   vpc_id                           = module.vpc.id_cloud_pratica
   private_subnet_cidr_blocks       = local.private_subnet_cidr_blocks
-  security_group_id_cp_k8s_cluster = "sg-tmp"
+  security_group_id_cp_k8s_cluster = module.eks.cp_cluster_security_group_id
 }
 
 module "s3" {
@@ -299,4 +299,46 @@ module "eks" {
     node_capacity_type      = "SPOT"
     ebs_csi_driver_role_arn = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
   }
+}
+
+module "eks_pod_identity" {
+  source       = "../modules/aws/eks_pod_identity_unit"
+  cluster_name = "cloud-pratica-${local.env}"
+  associations = [
+    {
+      namespace       = "app"
+      service_account = "db-migrator-sa"
+      role_arn        = module.iam_role.role_arn_cp_db_migrator
+    },
+    {
+      namespace       = "app"
+      service_account = "slack-metrics-sa"
+      role_arn        = module.iam_role.role_arn_cp_slack_metrics_backend
+    },
+    {
+      namespace       = "external-secrets"
+      service_account = "external-secrets-operator-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_eso
+    },
+    {
+      namespace       = "kube-system"
+      service_account = "alb-controller-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_alb_controller
+    },
+    {
+      namespace       = "argocd"
+      service_account = "argocd-image-updater-sa"
+      role_arn        = module.iam_role.role_arn_cp_argocd_image_updater
+    },
+    {
+      namespace       = "monitoring"
+      service_account = "log-transfer-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_log_transfer
+    },
+    {
+      namespace       = "kube-system"
+      service_account = "ebs-csi-driver-sa"
+      role_arn        = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
+    },
+  ]
 }
