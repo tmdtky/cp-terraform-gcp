@@ -19,9 +19,11 @@ variable "allowed_administrator_account_ids" {
 variable "oidc_github_actions_arn" {
   type = string
 }
-variable "datadog_integration_role_external_id" {
-  type = string
+variable "enable_datadog_integration" {
+  type    = bool
+  default = false
 }
+
 locals {
   github_organization_name = "cloud-pratica"
   allowed_repositories = [
@@ -50,4 +52,9 @@ locals {
       "sts:TagSession"
     ]
   }
+}
+
+locals {
+  // datadog社のAWS account id(JP)
+  datadog_aws_account_id = "417141415827"
 }

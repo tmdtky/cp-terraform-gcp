@@ -24,6 +24,7 @@ locals {
   datadog_key = jsondecode(
     data.aws_secretsmanager_secret_version.datadog_key.secret_string
   )
+  enable_datadog_integration = true
 }
 
 data "aws_secretsmanager_secret_version" "datadog_key" {
