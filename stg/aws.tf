@@ -327,6 +327,7 @@ module "eks" {
     node_role_arn           = module.iam_role.role_arn_cp_k8s_node
     node_instance_type      = "t3.large"
     node_capacity_type      = "ON_DEMAND"
+    node_desired_count      = 1
     ebs_csi_driver_role_arn = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
   }
 }

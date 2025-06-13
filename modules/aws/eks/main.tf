@@ -49,9 +49,9 @@ resource "aws_eks_node_group" "cloud_pratica" {
 
   subnet_ids = var.private_subnet_ids
   scaling_config {
-    desired_size = 1
+    desired_size = var.cloud_pratica.node_desired_count
     min_size     = 0
-    max_size     = 1
+    max_size     = var.cloud_pratica.node_desired_count
   }
 
   ami_type       = "AL2023_x86_64_STANDARD"

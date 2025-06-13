@@ -70,12 +70,14 @@ resource "aws_security_group" "db" {
       ipv6_cidr_blocks = []
       prefix_list_ids  = []
       protocol         = "tcp"
-      security_groups = [
-        aws_security_group.bastion.id,
-        aws_security_group.slack_metrics_backend.id,
-        aws_security_group.db_migrator.id,
-        var.security_group_id_cp_k8s_cluster, // Kubernetes応用コースで使用
-      ]
+      security_groups = concat(
+        [
+          aws_security_group.bastion.id,
+          aws_security_group.slack_metrics_backend.id,
+          aws_security_group.db_migrator.id,
+        ],
+        var.security_group_id_cp_k8s_cluster != null ? [var.security_group_id_cp_k8s_cluster] : []
+      )
       self = false
     },
   ]
