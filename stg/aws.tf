@@ -94,8 +94,11 @@ module "s3" {
 }
 
 module "secrets_manager" {
-  source = "../modules/aws/secrets_manager"
-  env    = local.env
+  source                           = "../modules/aws/secrets_manager"
+  env                              = local.env
+  enable_argocd_github_private_key = true
+  enable_argocd_github_oidc        = true
+  enable_grafana_github_oidc       = true
 }
 
 module "parameter_store" {
