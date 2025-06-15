@@ -53,6 +53,12 @@ resource "aws_ecs_service" "slack_metrics_api" {
     security_groups  = var.slack_metrics_api.security_group_ids
     subnets          = var.slack_metrics_api.subnet_ids
   }
+  lifecycle {
+    ignore_changes = [
+      # MEMO: コスト削減で落とすタイミングがあるため
+      desired_count,
+    ]
+  }
 }
 
 resource "aws_appautoscaling_target" "slack_metrics_api" {

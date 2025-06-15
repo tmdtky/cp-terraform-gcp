@@ -94,8 +94,11 @@ module "s3" {
 }
 
 module "secrets_manager" {
-  source = "../modules/aws/secrets_manager"
-  env    = local.env
+  source                           = "../modules/aws/secrets_manager"
+  env                              = local.env
+  enable_argocd_github_private_key = true
+  enable_argocd_github_oidc        = true
+  enable_grafana_github_oidc       = true
 }
 
 module "parameter_store" {
@@ -140,6 +143,8 @@ module "iam_role" {
     "013565030095", // fumi
     "174800266987", // Mr.K
     "219967435129", // k-watanabe
+    "245040175696", // ryokino
+    "135511470184", // kohei abe
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
@@ -320,7 +325,8 @@ module "eks" {
     cluster_role_arn        = module.iam_role.role_arn_cp_k8s_cluster
     node_role_arn           = module.iam_role.role_arn_cp_k8s_node
     node_instance_type      = "t3.large"
-    node_capacity_type      = "ON_DEMAND"
+    node_capacity_type      = "SPOT"
+    node_desired_count      = 1
     ebs_csi_driver_role_arn = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
   }
 }

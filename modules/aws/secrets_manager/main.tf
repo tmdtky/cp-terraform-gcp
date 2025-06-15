@@ -5,11 +5,19 @@ resource "aws_secretsmanager_secret" "db_main_instance" {
 }
 
 resource "aws_secretsmanager_secret" "argocd_github_private_key" {
+  count       = var.enable_argocd_github_private_key ? 1 : 0
   name        = "argocd-github-private-key-${var.env}"
-  description = "GitHub private key for ArgoCD"
+  description = "GitHub private key for Argo CD"
 }
 
 resource "aws_secretsmanager_secret" "argocd_github_oidc" {
+  count       = var.enable_argocd_github_oidc ? 1 : 0
   name        = "argocd-github-oidc-${var.env}"
-  description = "GitHub OIDC for ArgoCD"
+  description = "GitHub OIDC for Argo CD"
+}
+
+resource "aws_secretsmanager_secret" "grafana_github_oidc" {
+  count       = var.enable_grafana_github_oidc ? 1 : 0
+  name        = "grafana-github-oidc-${var.env}"
+  description = "GitHub OIDC for Grafana"
 }

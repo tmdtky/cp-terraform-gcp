@@ -11,6 +11,7 @@ variable "cloud_pratica" {
     node_capacity_type      = string
     node_instance_type      = string
     ebs_csi_driver_role_arn = string
+    node_desired_count      = number
   })
 }
 
