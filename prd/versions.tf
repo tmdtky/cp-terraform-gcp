@@ -6,6 +6,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 5.93.0" // 5.93.0 以上 5.94.0 未満 を許容
     }
+    datadog = {
+      source  = "datadog/datadog"
+      version = "~> 3.0"
+    }
   }
 }
 
@@ -30,4 +34,8 @@ provider "aws" {
       Env = "prd"
     }
   }
+}
+
+provider "datadog" {
+  validate = false
 }

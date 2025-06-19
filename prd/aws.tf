@@ -72,8 +72,7 @@ module "iam_role" {
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = []
   // Github Actions OIDC Provider
-  oidc_github_actions_arn              = module.oidc_github_actions.github_actions_arn
-  datadog_integration_role_external_id = ""
+  oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
 }
 
 module "route53_cloud_pratica_com" {

@@ -145,6 +145,7 @@ module "iam_role" {
     "219967435129", // k-watanabe
     "245040175696", // ryokino
     "135511470184", // kohei abe
+    "114656394288", // かずや
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
@@ -153,7 +154,7 @@ module "iam_role" {
   // Github Actions OIDC Provider
   oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
   // Datadog Integration
-  enable_datadog_integration = local.enable_datadog_integration
+  enable_datadog_integration = true
 }
 
 module "ec2" {
