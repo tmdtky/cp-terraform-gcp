@@ -36,6 +36,8 @@ provider "aws" {
   }
 }
 
+// prd環境ではdatadog providerのresource作成はないが、moduleでdatadog provider読み込みがある
+// datadog provider初期化時に正当性を検証しないための設定をして回避する
 provider "datadog" {
   validate = false
 }

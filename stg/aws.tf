@@ -154,7 +154,7 @@ module "iam_role" {
   // Github Actions OIDC Provider
   oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
   // Datadog Integration
-  enable_datadog_integration = true
+  enable_datadog_integration = local.enable_datadog_integration
 }
 
 module "ec2" {
