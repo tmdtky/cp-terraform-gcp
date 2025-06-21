@@ -21,12 +21,17 @@ module "ecs_fargate_task" {
   }
 
   # Task Configuration
+  family                   = "nginx-with-datadog-${var.env}"
   network_mode             = "awsvpc"
+  requires_compatibilities = ["FARGATE"]
   cpu                      = "256"
   memory                   = "512"
-  family                   = "datadog-test-db-migrator-stg"
-  //execution_role_arn       = var.ecs_task_execution_role_arn
-  //task_role_arn            = var.ecs_task_role_arn_db_migrator
+  execution_role = {
+    arn = aws_iam_role.ecs_task_execution_role.arn
+  }
+  task_role = {
+    arn = aws_iam_role.nginx_task_role.arn
+  }
   container_definitions = jsonencode([
     {
       name      = "datadog-dogstatsd-app",
@@ -68,6 +73,157 @@ module "ecs_fargate_task" {
 }
 
 resource "aws_cloudwatch_log_group" "nginx" {
-  name = "/ecs/nginx"
+  name              = "/ecs/nginx"
   retention_in_days = 7
 }
+
+resource "aws_iam_role" "ecs_task_execution_role" {
+  name = "ecs-task-execution-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [{
+      Effect = "Allow",
+      Principal = {
+        Service = "ecs-tasks.amazonaws.com"
+      },
+      Action = "sts:AssumeRole"
+    }]
+  })
+}
+
+resource "aws_iam_policy" "secrets_manager_read" {
+  name = "secrets-manager-read-datadog-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = [
+          "secretsmanager:GetSecretValue",
+          "secretsmanager:DescribeSecret"
+        ]
+        Effect   = "Allow"
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+
+resource "aws_iam_role_policy_attachment" "ecs_execution_policy" {
+  for_each = {
+    secrets_manager = aws_iam_policy.secrets_manager_read.arn
+    task_execution  = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+  }
+  role       = aws_iam_role.ecs_task_execution_role.name
+  policy_arn = each.value
+}
+
+resource "aws_iam_role" "nginx_task_role" {
+  name = "nginx-task-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [{
+      Effect = "Allow",
+      Principal = {
+        Service = "ecs-tasks.amazonaws.com"
+      },
+      Action = "sts:AssumeRole"
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "task_policy" {
+  for_each = {
+    secrets_manager = aws_iam_policy.secrets_manager_read.arn
+    task_execution  = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+  }
+  role       = aws_iam_role.nginx_task_role.name
+  policy_arn = each.value
+}
+
+# ECS Service
+resource "aws_ecs_service" "nginx" {
+  name            = "nginx-service"
+  cluster         = "arn:aws:ecs:ap-northeast-1:043309350350:cluster/cloud-pratica-backend-stg"
+  task_definition = module.ecs_fargate_task.arn
+  desired_count   = 1
+  launch_type     = "FARGATE"
+
+  network_configuration {
+    subnets = [
+      "subnet-05aef5ef8dcb5f699",
+      "subnet-0d8c2e552d6152744",
+    ]
+    security_groups  = [aws_security_group.ecs.id]
+    assign_public_ip = true
+  }
+
+  #load_balancer {
+  #  target_group_arn = aws_lb_target_group.nginx.arn
+  #  container_name   = "nginx"
+  #  container_port   = 80
+  #}
+
+  #depends_on = [aws_lb_listener.nginx]
+}
+
+## セキュリティグループ
+resource "aws_security_group" "ecs" {
+  name   = "ecs-nginx-sg"
+  vpc_id = "vpc-0f4ce87dcdd55e341"
+
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+#
+## ALB
+#resource "aws_lb" "nginx" {
+#  name               = "nginx-alb"
+#  internal           = false
+#  load_balancer_type = "application"
+#  security_groups    = [aws_security_group.ecs.id]
+#  subnets            = var.subnet_ids
+#}
+#
+#resource "aws_lb_target_group" "nginx" {
+#  name     = "nginx-tg"
+#  port     = 80
+#  protocol = "HTTP"
+#  vpc_id   = var.vpc_id
+#
+#  health_check {
+#    path                = "/"
+#    protocol            = "HTTP"
+#    matcher             = "200"
+#    interval            = 30
+#    timeout             = 5
+#    healthy_threshold   = 2
+#    unhealthy_threshold = 2
+#  }
+#}
+#
+#resource "aws_lb_listener" "nginx" {
+#  load_balancer_arn = aws_lb.nginx.arn
+#  port              = 80
+#  protocol          = "HTTP"
+#
+#  default_action {
+#    type             = "forward"
+#    target_group_arn = aws_lb_target_group.nginx.arn
+#  }
+#}
+
+
