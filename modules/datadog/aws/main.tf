@@ -152,12 +152,12 @@ resource "aws_ecs_service" "nginx" {
   launch_type     = "FARGATE"
 
   network_configuration {
+    assign_public_ip = false
+    security_groups  = [aws_security_group.ecs.id]
     subnets = [
       "subnet-05aef5ef8dcb5f699",
       "subnet-0d8c2e552d6152744",
     ]
-    security_groups  = [aws_security_group.ecs.id]
-    assign_public_ip = true
   }
 
   #load_balancer {
