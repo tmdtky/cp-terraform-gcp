@@ -46,6 +46,6 @@ output "role_arn_cp_k8s_log_transfer" {
 output "role_arn_cp_k8s_ebs_csi_driver" {
   value = aws_iam_role.cp_k8s_ebs_csi_driver.arn
 }
-output "role_arn_sf_order_calculator" {
-  value = aws_iam_role.sf_order_calculator.arn
+output "role_arn_practice_lambda_calculate" {
+  value = aws_iam_role.practice_lambda_calculate.arn
 }

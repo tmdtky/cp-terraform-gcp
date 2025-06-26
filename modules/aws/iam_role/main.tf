@@ -614,10 +614,10 @@ resource "aws_iam_role_policy_attachment" "datadog_aws_integration" {
 }
 
 /************************************************************
-Step Functions Lambda Order Calculator
+Step Functions Lambda Calculate
 ************************************************************/
-resource "aws_iam_role" "sf_order_calculator" {
-  name = "sf-order-calculator-${var.env}"
+resource "aws_iam_role" "practice_lambda_calculate" {
+  name = "practice-lambda-calculate-${var.env}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -632,10 +632,10 @@ resource "aws_iam_role" "sf_order_calculator" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "sf_order_calculator" {
+resource "aws_iam_role_policy_attachment" "practice_lambda_calculate" {
   for_each = {
     cloudwatch = aws_iam_policy.cloud_watch_logs_write.arn
   }
-  role       = aws_iam_role.sf_order_calculator.name
+  role       = aws_iam_role.practice_lambda_calculate.name
   policy_arn = each.value
 }

@@ -14,7 +14,7 @@ module "ecr_slack_metrics" {
 }
 
 // MEMO: AWS 応用コースのStep Functionsチャプターで使用
-module "ecr_sf_order_calculator" {
+module "ecr_practice_lambda_calculate" {
   source = "../ecr_unit"
-  name   = "sf-order-calculator-${var.env}"
+  name   = "practice-lambda-calculate-${var.env}"
 }
