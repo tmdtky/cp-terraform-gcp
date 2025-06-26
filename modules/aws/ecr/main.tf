@@ -12,3 +12,9 @@ module "ecr_slack_metrics" {
   source = "../ecr_unit"
   name   = "slack-metrics-${var.env}"
 }
+
+// MEMO: AWS 応用コースのStep Functionsチャプターで使用
+module "sf_order_calculator" {
+  source = "../ecr_unit"
+  name   = "sf-order-calculator-${var.env}"
+}
