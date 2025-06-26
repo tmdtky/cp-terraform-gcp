@@ -380,6 +380,6 @@ module "lambda" {
   env    = local.env
   sf_order_calculator = {
     role_arn  = module.iam_role.role_arn_sf_order_calculator
-    image_uri = "${module.ecr.url_sf_order_calculator}:0b19735"
+    image_uri = "${module.ecr.url_sf_order_calculator}:57bdf57"
   }
 }
