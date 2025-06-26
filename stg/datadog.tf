@@ -1,5 +1,7 @@
 module "datadog_aws" {
-  source = "../modules/datadog/aws"
+  source = "../modules/aggregation/datadog/aws"
 
-  env                                  = local.env
+  env        = local.env
+  dd_api_key = local.datadog_key.api_key
+  dd_site    = local.datadog_site
 }

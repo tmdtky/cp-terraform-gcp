@@ -3,10 +3,9 @@ module "ecs_fargate_task" {
   version = "1.0.0"
 
   # Datadog Configuration
-  dd_api_key_secret = {
-    arn = "arn:aws:secretsmanager:ap-northeast-1:043309350350:secret:datadog-stg-uLsDKY"
-  }
-  dd_tags = "team:cont-p, owner:container-monitoring"
+  dd_api_key = var.dd_api_key
+  dd_site    = var.dd_site
+  dd_tags    = "team:cont-p, owner:container-monitoring"
 
   dd_dogstatsd = {
     enabled = true
@@ -169,11 +168,15 @@ resource "aws_ecs_service" "nginx" {
   #depends_on = [aws_lb_listener.nginx]
 }
 
-## セキュリティグループ
+# Security Group の定義（ルールなし）
 resource "aws_security_group" "ecs" {
-  name   = "ecs-nginx-sg"
+  name = "ecs-nginx-sg"
+  tags = {
+    "Name" = "ecs-nginx-sg"
+  }
   vpc_id = "vpc-0f4ce87dcdd55e341"
 
+  # 外部からのHTTPアクセス
   ingress {
     from_port   = 80
     to_port     = 80
@@ -181,6 +184,7 @@ resource "aws_security_group" "ecs" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # outbound
   egress {
     from_port   = 0
     to_port     = 0
@@ -188,13 +192,44 @@ resource "aws_security_group" "ecs" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+# 自身からの DogStatsD (UDP 8125)
+resource "aws_security_group_rule" "allow_dogstatsd" {
+  type                     = "ingress"
+  from_port                = 8125
+  to_port                  = 8125
+  protocol                 = "udp"
+  source_security_group_id = aws_security_group.ecs.id
+  security_group_id        = aws_security_group.ecs.id
+}
+
+# 自身からの APM (TCP 8126)
+resource "aws_security_group_rule" "allow_apm" {
+  type                     = "ingress"
+  from_port                = 8126
+  to_port                  = 8126
+  protocol                 = "tcp"
+  source_security_group_id = aws_security_group.ecs.id
+  security_group_id        = aws_security_group.ecs.id
+}
+
+# 自身からの gRPC ヘルスチェック (TCP 17123)
+resource "aws_security_group_rule" "allow_grpc_health" {
+  type                     = "ingress"
+  from_port                = 17123
+  to_port                  = 17123
+  protocol                 = "tcp"
+  source_security_group_id = aws_security_group.ecs.id
+  security_group_id        = aws_security_group.ecs.id
+}
+
 #
 ## ALB
 #resource "aws_lb" "nginx" {
 #  name               = "nginx-alb"
 #  internal           = false
 #  load_balancer_type = "application"
-#  security_groups    = [aws_security_group.ecs.id]
+#  security_groups    = [aws_security_group.ecs_nginx_sg.id]
 #  subnets            = var.subnet_ids
 #}
 #
