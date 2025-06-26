@@ -1,18 +1,11 @@
 /************************************************************
-slack-command-executor
+sf-order-calculator
 ************************************************************/
-# resource "aws_lambda_function" "slack_command_executor" {
-#   function_name = "slack-command-executor-${var.env}"
-#   role          = var.slack_command_executor.role_arn
-#   image_uri     = var.slack_command_executor.image_uri
-#   package_type  = "Image"
-#   description   = "Cloud Pratica内でSlackコマンドを実行する Lambda 関数"
-#   timeout       = 60 # 1 minute
-
-#   environment {
-#     variables = {
-#       ENV             = var.env
-#       SLACK_BOT_TOKEN = var.slack_command_executor.slack_bot_token
-#     }
-#   }
-# }
+resource "aws_lambda_function" "sf_order_calculator" {
+  function_name = "sf-order-calculator-${var.env}"
+  role          = var.sf_order_calculator.role_arn
+  image_uri     = var.sf_order_calculator.image_uri
+  package_type  = "Image"
+  description   = "Step Functions の Calculate を実行する Lambda 関数"
+  timeout       = 60 # 1 minute
+}
