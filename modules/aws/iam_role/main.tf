@@ -612,3 +612,30 @@ resource "aws_iam_role_policy_attachment" "datadog_aws_integration" {
   role       = aws_iam_role.datadog_aws_integration[0].name
   policy_arn = each.value
 }
+
+/************************************************************
+Step Functions Lambda Calculate
+************************************************************/
+resource "aws_iam_role" "practice_lambda_calculate" {
+  name = "practice-lambda-calculate-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "practice_lambda_calculate" {
+  for_each = {
+    cloudwatch = aws_iam_policy.cloud_watch_logs_write.arn
+  }
+  role       = aws_iam_role.practice_lambda_calculate.name
+  policy_arn = each.value
+}

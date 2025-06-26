@@ -5,3 +5,7 @@ output "url_slack_metrics" {
 output "url_db_migrator" {
   value = module.ecr_db_migrator.repository_url
 }
+
+output "url_practice_lambda_calculate" {
+  value = module.ecr_practice_lambda_calculate.repository_url
+}

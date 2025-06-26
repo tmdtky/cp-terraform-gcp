@@ -146,6 +146,7 @@ module "iam_role" {
     "245040175696", // ryokino
     "135511470184", // kohei abe
     "114656394288", // かずや
+    "569025214545", // KG
   ]
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
@@ -372,4 +373,13 @@ module "eks_pod_identity" {
       role_arn        = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
     },
   ]
+}
+
+module "lambda" {
+  source = "../modules/aws/lambda"
+  env    = local.env
+  practice_lambda_calculate = {
+    role_arn  = module.iam_role.role_arn_practice_lambda_calculate
+    image_uri = "${module.ecr.url_practice_lambda_calculate}:b7771ec"
+  }
 }

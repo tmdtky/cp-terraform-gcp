@@ -1,8 +1,7 @@
 variable "env" {}
-variable "slack_command_executor" {
+variable "practice_lambda_calculate" {
   type = object({
-    role_arn        = string
-    image_uri       = string
-    slack_bot_token = string
+    role_arn  = string
+    image_uri = string
   })
 }
