@@ -258,3 +258,24 @@ resource "aws_iam_policy" "cp_k8s_alb_controller" {
   description = "Policy for ALB Controller"
   policy      = file("${path.module}/files/alb_controller_policy.json")
 }
+
+
+/************************************************************
+Step Functions CallBack
+************************************************************/
+resource "aws_iam_policy" "step_functions_callback" {
+  name = "step-functions-callback-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "states:SendTaskSuccess",
+          "states:SendTaskFailure"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
