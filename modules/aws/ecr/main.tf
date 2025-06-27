@@ -18,3 +18,9 @@ module "ecr_practice_lambda_calculate" {
   source = "../ecr_unit"
   name   = "practice-lambda-calculate-${var.env}"
 }
+
+// MEMO: AWS 応用コースのStep Functionsチャプターで使用
+module "ecr_practice_ecs" {
+  source = "../ecr_unit"
+  name   = "practice-ecs-calculate-${var.env}"
+}
