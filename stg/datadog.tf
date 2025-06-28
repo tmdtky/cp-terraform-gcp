@@ -1,7 +1,8 @@
-module "datadog_aws" {
-  source = "../modules/aggregation/datadog/aws"
-
-  env        = local.env
-  dd_api_key = local.datadog_key.api_key
-  dd_site    = local.datadog_site
-}
+#module "datadog_aws" {
+#  source = "../modules/aggregation/datadog/aws"
+#
+#  env        = local.env
+#  dd_api_key = local.datadog_key.api_key
+#  dd_site    = local.datadog_site
+#  subnet_ids = local.private_subnet_ids
+#}
