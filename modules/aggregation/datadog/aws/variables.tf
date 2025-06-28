@@ -7,3 +7,6 @@ variable "dd_api_key" {
 variable "dd_site" {
   type = string
 }
+variable "subnet_ids" {
+  type = list(string)
+}
