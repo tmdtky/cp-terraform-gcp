@@ -643,8 +643,8 @@ resource "aws_iam_role_policy_attachment" "practice_lambda_calculate" {
 /************************************************************
 Step Functions ECS Calculate
 ************************************************************/
-resource "aws_iam_role" "practice_ecs" {
-  name = "practice-ecs-${var.env}"
+resource "aws_iam_role" "practice_ecs_calculate" {
+  name = "practice-ecs-calculate-${var.env}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -659,11 +659,11 @@ resource "aws_iam_role" "practice_ecs" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "practice_ecs" {
+resource "aws_iam_role_policy_attachment" "practice_ecs_calculate" {
   for_each = {
     // Step FunctionsのCallBackを呼ぶためのポリシー
     step_functions = aws_iam_policy.step_functions_callback.arn
   }
-  role       = aws_iam_role.practice_ecs.name
+  role       = aws_iam_role.practice_ecs_calculate.name
   policy_arn = each.value
 }
