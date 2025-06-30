@@ -634,7 +634,7 @@ resource "aws_iam_role" "step_functions_practice" {
 
 resource "aws_iam_role_policy_attachment" "step_functions_practice" {
   for_each = {
-    lambda                = "arn:aws:iam::aws:policy/AWSLambdaRole"
+    lambda                = "arn:aws:iam::aws:policy/service-role/AWSLambdaRole"
     ecs                   = aws_iam_policy.ecs_write.arn
     pass_role_to_ecs_task = aws_iam_policy.pass_role_to_ecs_task.arn
   }
