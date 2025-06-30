@@ -230,3 +230,36 @@ resource "aws_ecs_task_definition" "db_migrator" {
     ignore_changes = [container_definitions]
   }
 }
+
+/************************************************************
+Practice ECS Calculate
+************************************************************/
+resource "aws_ecs_task_definition" "practice_ecs_calculate" {
+  family                   = "practice-ecs-calculate-${var.env}"
+  cpu                      = var.ecs_task_specs.practice_ecs_calculate.cpu
+  memory                   = var.ecs_task_specs.practice_ecs_calculate.memory
+  execution_role_arn       = var.ecs_task_execution_role_arn
+  task_role_arn            = var.ecs_task_role_arn_practice_ecs_calculate
+  network_mode             = "awsvpc"
+  requires_compatibilities = ["FARGATE"]
+
+  container_definitions = jsonencode(
+    [
+      {
+        name                   = "app"
+        image                  = "${var.ecr_url_practice_ecs_calculate}"
+        essential              = true
+        readonlyRootFilesystem = true
+        logConfiguration = {
+          logDriver = "awslogs"
+          options = {
+            awslogs-create-group  = "true"
+            awslogs-group         = "/ecs/practice-ecs-calculate-${var.env}"
+            awslogs-region        = "ap-northeast-1"
+            awslogs-stream-prefix = "ecs"
+          }
+        }
+      },
+    ]
+  )
+}

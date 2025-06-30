@@ -49,3 +49,6 @@ output "role_arn_cp_k8s_ebs_csi_driver" {
 output "role_arn_practice_lambda_calculate" {
   value = aws_iam_role.practice_lambda_calculate.arn
 }
+output "role_arn_practice_ecs_calculate" {
+  value = aws_iam_role.practice_ecs_calculate.arn
+}

@@ -92,7 +92,7 @@ resource "aws_iam_role" "ecs_task_execution_role" {
 
 resource "aws_iam_role_policy_attachment" "ecs_execution_policy" {
   for_each = {
-    task_execution  = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+    task_execution = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
   }
   role       = aws_iam_role.ecs_task_execution_role.name
   policy_arn = each.value
@@ -115,7 +115,7 @@ resource "aws_iam_role" "nginx_task_role" {
 
 resource "aws_iam_role_policy_attachment" "task_policy" {
   for_each = {
-    task_execution  = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+    task_execution = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
   }
   role       = aws_iam_role.nginx_task_role.name
   policy_arn = each.value
@@ -143,7 +143,7 @@ resource "aws_ecs_service" "nginx" {
   network_configuration {
     assign_public_ip = false
     security_groups  = [aws_security_group.ecs.id]
-    subnets = var.subnet_ids
+    subnets          = var.subnet_ids
   }
 
   #load_balancer 
