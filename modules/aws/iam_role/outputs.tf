@@ -55,4 +55,6 @@ output "role_arn_practice_ecs_calculate" {
 output "role_arn_step_functions_media_compressor" {
   value = aws_iam_role.step_functions_media_compressor.arn
 }
-
+output "role_arn_media_compressor_compress_image" {
+  value = aws_iam_role.media_compressor_compress_image.arn
+}

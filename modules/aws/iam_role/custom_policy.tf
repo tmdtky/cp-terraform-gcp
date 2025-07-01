@@ -279,3 +279,28 @@ resource "aws_iam_policy" "step_functions_callback" {
     ]
   })
 }
+
+/************************************************************
+S3 Read and Write
+************************************************************/
+resource "aws_iam_policy" "s3_read_write" {
+  name = "s3-read-write-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:ListBucket",
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject",
+          "s3:GetObjectVersion",
+          "s3:PutObjectVersion",
+          "s3:DeleteObjectVersion"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}

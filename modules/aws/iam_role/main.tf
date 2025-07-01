@@ -725,3 +725,31 @@ resource "aws_iam_role_policy_attachment" "step_functions_media_compressor" {
   role       = aws_iam_role.step_functions_media_compressor.name
   policy_arn = each.value
 }
+
+/************************************************************
+Lambda media-compressor-compress-image
+************************************************************/
+resource "aws_iam_role" "media_compressor_compress_image" {
+  name = "media-compressor-compress-image-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "media_compressor_compress_image" {
+  for_each = {
+    cloudwatch = aws_iam_policy.cloud_watch_logs_write.arn
+    s3         = aws_iam_policy.s3_read_write.arn
+  }
+  role       = aws_iam_role.media_compressor_compress_image.name
+  policy_arn = each.value
+}
