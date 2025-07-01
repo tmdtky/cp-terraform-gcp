@@ -19,5 +19,6 @@ resource "aws_lambda_function" "media_compressor_compress_image" {
   image_uri     = var.media_compressor_compress_image.image_uri
   package_type  = "Image"
   description   = "Media Compressor の Compress Image を実行する Lambda 関数"
+  memory_size   = 512
   timeout       = 300 # 5 minutes
 }
