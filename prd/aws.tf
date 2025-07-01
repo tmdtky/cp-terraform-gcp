@@ -209,17 +209,19 @@ module "ecs" {
 }
 
 module "ecs_task_definition" {
-  source                                   = "../modules/aws/ecs_task_definition"
-  env                                      = local.env
-  ecr_url_slack_metrics                    = "${module.ecr.url_slack_metrics}:727a1cf"
-  ecr_url_db_migrator                      = "${module.ecr.url_db_migrator}:643b165"
-  ecr_url_practice_ecs_calculate           = "${module.ecr.url_practice_ecs_calculate}:865c2d2"
-  ecs_task_execution_role_arn              = module.iam_role.role_arn_ecs_task_execution
-  ecs_task_role_arn_slack_metrics          = module.iam_role.role_arn_cp_slack_metrics_backend
-  ecs_task_role_arn_db_migrator            = module.iam_role.role_arn_cp_db_migrator
-  ecs_task_role_arn_practice_ecs_calculate = module.iam_role.role_arn_practice_ecs_calculate
-  secrets_manager_arn_db_main_instance     = module.secrets_manager.arn_db_main_instance
-  arn_cp_config_bucket                     = module.s3.arn_cp_config_bucket
+  source                                            = "../modules/aws/ecs_task_definition"
+  env                                               = local.env
+  ecr_url_slack_metrics                             = "${module.ecr.url_slack_metrics}:727a1cf"
+  ecr_url_db_migrator                               = "${module.ecr.url_db_migrator}:643b165"
+  ecr_url_practice_ecs_calculate                    = "${module.ecr.url_practice_ecs_calculate}:865c2d2"
+  ecr_url_media_compressor_compress_video           = "${module.ecr.url_media_compressor_compress_video}:611c5f4"
+  ecs_task_execution_role_arn                       = module.iam_role.role_arn_ecs_task_execution
+  ecs_task_role_arn_slack_metrics                   = module.iam_role.role_arn_cp_slack_metrics_backend
+  ecs_task_role_arn_db_migrator                     = module.iam_role.role_arn_cp_db_migrator
+  ecs_task_role_arn_practice_ecs_calculate          = module.iam_role.role_arn_practice_ecs_calculate
+  ecs_task_role_arn_media_compressor_compress_video = module.iam_role.role_arn_media_compressor_compress_video
+  secrets_manager_arn_db_main_instance              = module.secrets_manager.arn_db_main_instance
+  arn_cp_config_bucket                              = module.s3.arn_cp_config_bucket
   ecs_task_specs = {
     slack_metrics_api = {
       cpu    = 256
@@ -236,6 +238,10 @@ module "ecs_task_definition" {
     practice_ecs_calculate = {
       cpu    = 256
       memory = 512
+    }
+    media_compressor_compress_video = {
+      cpu    = 2048
+      memory = 4096
     }
   }
 }
