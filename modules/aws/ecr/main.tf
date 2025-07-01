@@ -24,3 +24,28 @@ module "ecr_practice_ecs_calculate" {
   source = "../ecr_unit"
   name   = "practice-ecs-calculate-${var.env}"
 }
+
+module "media_compressor_invoker" {
+  source = "../ecr_unit"
+  name   = "media-compressor-invoker-${var.env}"
+}
+
+module "media_compressor_notify" {
+  source = "../ecr_unit"
+  name   = "media-compressor-notify-${var.env}"
+}
+
+module "media_compressor_compress_image" {
+  source = "../ecr_unit"
+  name   = "media-compressor-compress-image-${var.env}"
+}
+
+module "media_compressor_compress_video" {
+  source = "../ecr_unit"
+  name   = "media-compressor-compress-video-${var.env}"
+}
+
+module "media_compressor_report" {
+  source = "../ecr_unit"
+  name   = "media-compressor-report-${var.env}"
+}
