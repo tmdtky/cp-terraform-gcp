@@ -696,3 +696,32 @@ resource "aws_iam_role_policy_attachment" "practice_ecs_calculate" {
   role       = aws_iam_role.practice_ecs_calculate.name
   policy_arn = each.value
 }
+
+/************************************************************
+Step Functions media-compressor
+************************************************************/
+resource "aws_iam_role" "step_functions_media_compressor" {
+  name = "step-functions-media-compressor-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "states.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "step_functions_media_compressor" {
+  for_each = {
+    lambda                = "arn:aws:iam::aws:policy/service-role/AWSLambdaRole"
+    ecs                   = aws_iam_policy.ecs_write.arn
+    pass_role_to_ecs_task = aws_iam_policy.pass_role_to_ecs_task.arn
+  }
+  role       = aws_iam_role.step_functions_media_compressor.name
+  policy_arn = each.value
+}

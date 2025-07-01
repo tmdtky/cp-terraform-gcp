@@ -52,3 +52,7 @@ output "role_arn_practice_lambda_calculate" {
 output "role_arn_practice_ecs_calculate" {
   value = aws_iam_role.practice_ecs_calculate.arn
 }
+output "role_arn_step_functions_media_compressor" {
+  value = aws_iam_role.step_functions_media_compressor.arn
+}
+
