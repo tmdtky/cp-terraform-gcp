@@ -84,7 +84,7 @@ module "cp_kirara" {
 
 module "media_compressor" {
   source = "terraform-aws-modules/s3-bucket/aws"
-  bucket = "media-compressor-${var.env}"
+  bucket = "cp-media-compressor-${var.env}"
   server_side_encryption_configuration = {
     rule = {
       apply_server_side_encryption_by_default = {
