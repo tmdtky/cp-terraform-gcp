@@ -775,8 +775,9 @@ resource "aws_iam_role" "media_compressor_compress_video" {
 
 resource "aws_iam_role_policy_attachment" "media_compressor_compress_video" {
   for_each = {
-    cloudwatch = aws_iam_policy.cloud_watch_logs_write.arn
-    s3         = aws_iam_policy.s3_read_write.arn
+    cloudwatch     = aws_iam_policy.cloud_watch_logs_write.arn
+    s3             = aws_iam_policy.s3_read_write.arn
+    step_functions = aws_iam_policy.step_functions_callback.arn
   }
   role       = aws_iam_role.media_compressor_compress_video.name
   policy_arn = each.value
