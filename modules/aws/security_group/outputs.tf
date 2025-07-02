@@ -21,3 +21,7 @@ output "id_nat" {
 output "id_db_migrator" {
   value = aws_security_group.db_migrator.id
 }
+
+output "id_media_compressor_compress_video" {
+  value = aws_security_group.media_compressor_compress_video.id
+}

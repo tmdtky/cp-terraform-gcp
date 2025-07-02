@@ -94,6 +94,7 @@ resource "aws_security_group" "bastion" {
   egress  = local.default_egress
   vpc_id  = var.vpc_id
 }
+
 resource "aws_security_group" "nat" {
   name = "cp-nat-${var.env}"
   tags = {
@@ -114,4 +115,14 @@ resource "aws_security_group" "nat" {
   ]
   egress = local.default_egress
   vpc_id = var.vpc_id
+}
+
+resource "aws_security_group" "media_compressor_compress_video" {
+  name = "cp-media-compressor-compress-video-${var.env}"
+  tags = {
+    "Name" = "cp-media-compressor-compress-video-${var.env}"
+  }
+  ingress = []
+  egress  = local.default_egress
+  vpc_id  = var.vpc_id
 }
