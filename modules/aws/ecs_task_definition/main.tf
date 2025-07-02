@@ -282,7 +282,7 @@ resource "aws_ecs_task_definition" "media_compressor_compress_video" {
         name                   = "app"
         image                  = "${var.ecr_url_media_compressor_compress_video}"
         essential              = true
-        readonlyRootFilesystem = true
+        readonlyRootFilesystem = false
         logConfiguration = {
           logDriver = "awslogs"
           options = {
