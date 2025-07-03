@@ -300,7 +300,7 @@ module "ecs_task_definition" {
   ecr_url_slack_metrics                             = "${module.ecr.url_slack_metrics}:2fef31f"
   ecr_url_db_migrator                               = "${module.ecr.url_db_migrator}:2fef31f"
   ecr_url_practice_ecs_calculate                    = "${module.ecr.url_practice_ecs_calculate}:865c2d2"
-  ecr_url_media_compressor_compress_video           = "${module.ecr.url_media_compressor_compress_video}:594e9e1"
+  ecr_url_media_compressor_compress_video           = "${module.ecr.url_media_compressor_compress_video}:1d2f787"
   ecs_task_execution_role_arn                       = module.iam_role.role_arn_ecs_task_execution
   ecs_task_role_arn_slack_metrics                   = module.iam_role.role_arn_cp_slack_metrics_backend
   ecs_task_role_arn_db_migrator                     = module.iam_role.role_arn_cp_db_migrator
