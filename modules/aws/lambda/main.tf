@@ -18,7 +18,20 @@ resource "aws_lambda_function" "media_compressor_compress_image" {
   role          = var.media_compressor_compress_image.role_arn
   image_uri     = var.media_compressor_compress_image.image_uri
   package_type  = "Image"
-  description   = "Media Compressor の Compress Image を実行する Lambda 関数"
+  description   = "media-compressor の CompressImage を実行する Lambda 関数"
   memory_size   = 512
   timeout       = 300 # 5 minutes
+}
+
+/************************************************************
+media-compressor-notify-result
+************************************************************/
+resource "aws_lambda_function" "media_compressor_notify_result" {
+  function_name = "media-compressor-notify-result-${var.env}"
+  role          = var.media_compressor_notify_result.role_arn
+  image_uri     = var.media_compressor_notify_result.image_uri
+  package_type  = "Image"
+  description   = "media-compressor の NotifyResult を実行する Lambda 関数"
+  memory_size   = 256
+  timeout       = 60 # 1 minute
 }

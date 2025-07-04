@@ -13,15 +13,12 @@ output "url_practice_ecs_calculate" {
 output "url_media_compressor_invoker" {
   value = module.media_compressor_invoker.repository_url
 }
-output "url_media_compressor_notify" {
-  value = module.media_compressor_notify.repository_url
-}
 output "url_media_compressor_compress_image" {
   value = module.media_compressor_compress_image.repository_url
 }
 output "url_media_compressor_compress_video" {
   value = module.media_compressor_compress_video.repository_url
 }
-output "url_media_compressor_report" {
-  value = module.media_compressor_report.repository_url
+output "url_media_compressor_notify_result" {
+  value = module.media_compressor_notify_result.repository_url
 }

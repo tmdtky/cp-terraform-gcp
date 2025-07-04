@@ -61,3 +61,6 @@ output "role_arn_media_compressor_compress_image" {
 output "role_arn_media_compressor_compress_video" {
   value = aws_iam_role.media_compressor_compress_video.arn
 }
+output "role_arn_media_compressor_notify_result" {
+  value = aws_iam_role.media_compressor_notify_result.arn
+}

@@ -399,4 +399,8 @@ module "lambda" {
     role_arn  = module.iam_role.role_arn_media_compressor_compress_image
     image_uri = "${module.ecr.url_media_compressor_compress_image}:611c5f4"
   }
+  media_compressor_notify_result = {
+    role_arn  = module.iam_role.role_arn_media_compressor_notify_result
+    image_uri = "${module.ecr.url_media_compressor_notify_result}:1ce0a81"
+  }
 }

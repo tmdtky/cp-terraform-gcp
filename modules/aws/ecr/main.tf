@@ -30,11 +30,6 @@ module "media_compressor_invoker" {
   name   = "media-compressor-invoker-${var.env}"
 }
 
-module "media_compressor_notify" {
-  source = "../ecr_unit"
-  name   = "media-compressor-notify-${var.env}"
-}
-
 module "media_compressor_compress_image" {
   source = "../ecr_unit"
   name   = "media-compressor-compress-image-${var.env}"
@@ -45,7 +40,7 @@ module "media_compressor_compress_video" {
   name   = "media-compressor-compress-video-${var.env}"
 }
 
-module "media_compressor_report" {
+module "media_compressor_notify_result" {
   source = "../ecr_unit"
-  name   = "media-compressor-report-${var.env}"
+  name   = "media-compressor-notify-result-${var.env}"
 }
