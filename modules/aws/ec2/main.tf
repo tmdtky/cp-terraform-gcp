@@ -2,7 +2,7 @@ resource "aws_instance" "bastion" {
   tags = {
     "Name" = "cp-bastion-${var.env}"
   }
-  ami                    = var.bastion.ami_id != null ? var.bastion.ami_id : local.ami_amazon_linux_2023
+  ami                    = var.bastion.ami_id
   iam_instance_profile   = var.bastion.iam_instance_profile
   instance_type          = "t2.micro"
   subnet_id              = var.public_subnet_id
@@ -19,7 +19,7 @@ resource "aws_instance" "nat_1a" {
   tags = {
     "Name" = "cp-nat-1a-${var.env}"
   }
-  ami                    = var.nat_1a.ami_id != null ? var.nat_1a.ami_id : local.ami_amazon_linux_2023
+  ami                    = var.nat_1a.ami_id
   instance_type          = "t2.micro"
   iam_instance_profile   = var.nat_1a.iam_instance_profile
   subnet_id              = var.public_subnet_id
