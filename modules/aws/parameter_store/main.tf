@@ -57,3 +57,12 @@ resource "aws_ssm_parameter" "ecspresso_tg_arn_slack_metrics_api" {
   type  = "String"
   value = var.target_group_arn_slack_metrics_api
 }
+
+resource "aws_ssm_parameter" "slack_bot_token" {
+  name  = "slack-bot-token-${var.env}"
+  type  = "SecureString"
+  value = "default value"
+  lifecycle {
+    ignore_changes = [value]
+  }
+}

@@ -389,8 +389,9 @@ module "eks_pod_identity" {
 }
 
 module "lambda" {
-  source = "../modules/aws/lambda"
-  env    = local.env
+  source          = "../modules/aws/lambda"
+  env             = local.env
+  slack_bot_token = module.parameter_store.slack_bot_token
   practice_lambda_calculate = {
     role_arn  = module.iam_role.role_arn_practice_lambda_calculate
     image_uri = "${module.ecr.url_practice_lambda_calculate}:b7771ec"

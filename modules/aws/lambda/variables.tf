@@ -1,4 +1,5 @@
 variable "env" {}
+variable "slack_bot_token" {}
 variable "practice_lambda_calculate" {
   type = object({
     role_arn  = string

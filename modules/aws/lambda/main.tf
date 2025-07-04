@@ -34,4 +34,10 @@ resource "aws_lambda_function" "media_compressor_notify_result" {
   description   = "media-compressor の NotifyResult を実行する Lambda 関数"
   memory_size   = 256
   timeout       = 60 # 1 minute
+
+  environment {
+    variables = {
+      SLACK_BOT_TOKEN = var.slack_bot_token
+    }
+  }
 }
