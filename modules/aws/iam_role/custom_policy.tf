@@ -304,3 +304,43 @@ resource "aws_iam_policy" "s3_read_write" {
     ]
   })
 }
+
+/************************************************************
+S3 Read
+************************************************************/
+resource "aws_iam_policy" "s3_read" {
+  name = "s3-read-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:ListBucket",
+          "s3:GetObject",
+          "s3:GetObjectVersion"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
+Lambda Step Functions Start Execution
+************************************************************/
+resource "aws_iam_policy" "start_step_functions" {
+  name = "start-step-functions-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "states:StartExecution"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}

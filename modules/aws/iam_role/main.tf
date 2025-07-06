@@ -809,3 +809,32 @@ resource "aws_iam_role_policy_attachment" "media_compressor_notify_result" {
   role       = aws_iam_role.media_compressor_notify_result.name
   policy_arn = each.value
 }
+
+/************************************************************
+Lambda media-compressor-invoker
+************************************************************/
+resource "aws_iam_role" "media_compressor_invoker" {
+  name = "media-compressor-invoker-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "media_compressor_invoker" {
+  for_each = {
+    s3             = aws_iam_policy.s3_read.arn
+    step_functions = aws_iam_policy.start_step_functions.arn
+    cloudwatch     = aws_iam_policy.cloud_watch_logs_write.arn
+  }
+  role       = aws_iam_role.media_compressor_invoker.name
+  policy_arn = each.value
+}

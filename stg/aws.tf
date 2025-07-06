@@ -389,9 +389,10 @@ module "eks_pod_identity" {
 }
 
 module "lambda" {
-  source          = "../modules/aws/lambda"
-  env             = local.env
-  slack_bot_token = module.parameter_store.slack_bot_token
+  source                             = "../modules/aws/lambda"
+  env                                = local.env
+  slack_bot_token                    = module.parameter_store.slack_bot_token
+  media_compressor_state_machine_arn = "arn:aws:states:ap-northeast-1:${local.account_id}:stateMachine:media-compressor-${local.env}"
   practice_lambda_calculate = {
     role_arn  = module.iam_role.role_arn_practice_lambda_calculate
     image_uri = "${module.ecr.url_practice_lambda_calculate}:b7771ec"
@@ -403,5 +404,9 @@ module "lambda" {
   media_compressor_notify_result = {
     role_arn  = module.iam_role.role_arn_media_compressor_notify_result
     image_uri = "${module.ecr.url_media_compressor_notify_result}:1ce0a81"
+  }
+  media_compressor_invoker = {
+    role_arn  = module.iam_role.role_arn_media_compressor_invoker
+    image_uri = "${module.ecr.url_media_compressor_invoker}:67210a6"
   }
 }

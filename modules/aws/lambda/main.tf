@@ -41,3 +41,22 @@ resource "aws_lambda_function" "media_compressor_notify_result" {
     }
   }
 }
+
+/************************************************************
+media-compressor-invoker
+************************************************************/
+resource "aws_lambda_function" "media_compressor_invoker" {
+  function_name = "media-compressor-invoker-${var.env}"
+  role          = var.media_compressor_invoker.role_arn
+  image_uri     = var.media_compressor_invoker.image_uri
+  package_type  = "Image"
+  description   = "S3アップロードをトリガーにmedia-compressorを起動する Lambda 関数"
+  memory_size   = 256
+  timeout       = 60 # 1 minute
+
+  environment {
+    variables = {
+      STATE_MACHINE_ARN = var.media_compressor_state_machine_arn
+    }
+  }
+}
