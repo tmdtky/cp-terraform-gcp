@@ -23,7 +23,8 @@ variable "media_compressor_notify_result" {
 
 variable "media_compressor_invoker" {
   type = object({
-    role_arn  = string
-    image_uri = string
+    role_arn            = string
+    image_uri           = string
+    trigger_bucket_name = string
   })
 }
