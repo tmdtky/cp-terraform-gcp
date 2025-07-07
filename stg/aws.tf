@@ -411,3 +411,14 @@ module "lambda" {
     trigger_bucket_name = "cp-media-compressor-${local.env}"
   }
 }
+
+module "step_functions" {
+  source             = "../modules/aws/step_functions"
+  env                = local.env
+  aws_account_id     = local.account_id
+  private_subnet_ids = local.private_subnet_ids
+  media_compressor = {
+    role_arn                         = module.iam_role.role_arn_step_functions_media_compressor
+    compress_video_security_group_id = module.security_group.id_media_compressor_compress_video
+  }
+}
