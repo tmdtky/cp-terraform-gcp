@@ -318,6 +318,8 @@ resource "aws_iam_role_policy_attachment" "cp_scheduler_slack_metrics" {
   for_each = {
     ecs_run_task          = aws_iam_policy.ecs_run_task.arn
     pass_role_to_ecs_task = aws_iam_policy.pass_role_to_ecs_task.arn
+    // MEMO: AWS 応用コースで使用
+    batch = aws_iam_policy.batch_submit_job.arn
   }
   role       = aws_iam_role.cp_scheduler_slack_metrics.name
   policy_arn = each.value

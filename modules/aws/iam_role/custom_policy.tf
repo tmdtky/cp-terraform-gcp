@@ -344,3 +344,22 @@ resource "aws_iam_policy" "start_step_functions" {
     ]
   })
 }
+
+/************************************************************
+AWS Batch Submit
+************************************************************/
+resource "aws_iam_policy" "batch_submit_job" {
+  name = "batch-submit-job-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "batch:SubmitJob"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
