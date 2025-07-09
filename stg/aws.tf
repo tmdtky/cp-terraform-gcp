@@ -125,34 +125,7 @@ module "iam_role" {
   // ReadOnlyAccessロールにアクセスできるアカウントID
   allowed_read_only_account_ids = []
   // PowerUserAccessロールにアクセスできるアカウントID
-  allowed_power_user_account_ids = [
-    "481665114601", // ゆうすけ
-    "061039761612", // suzuki shinnosuke
-    "050752654807", // Masahiro Nakamura
-    "209479291256", // Yota K
-    "746669215874", // ミツ
-    "820242933554", // Ryosuke
-    "678817682303", // たいち
-    "645437362078", // Tom
-    "654768914803", // くの
-    "700526300827", // KENGOL
-    "833660968954", // しょう
-    "960491734858", // Genki Hirano
-    "640107381085", // ゆうき
-    "350681797818", // かわそん
-    "013565030095", // fumi
-    "174800266987", // Mr.K
-    "219967435129", // k-watanabe
-    "245040175696", // ryokino
-    "135511470184", // kohei abe
-    "114656394288", // かずや
-    "569025214545", // KG
-    "454592823311", // ひろし
-    "104573823749", // ichio
-    "518382206163", // takahiro
-    "578034689836", // りゅうたろう
-    "254159010349", //mk
-  ]
+  allowed_power_user_account_ids = local.allowed_power_user_account_ids
   // AdministratorAccessロールにアクセスできるアカウントID
   allowed_administrator_account_ids = [
     "711387113550", // fukami shogo
