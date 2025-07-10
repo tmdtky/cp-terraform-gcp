@@ -247,6 +247,10 @@ module "event_bridge_scheduler" {
     ]
     ecs_cluster_arn_cloud_pratica_backend = module.ecs.ecs_cluster_arn_cloud_pratica_backend
   }
+  slack_metrics_batch = {
+    job_queue_arn      = module.batch.job_queue_arn_slack_metrics
+    job_definition_arn = module.batch.job_definition_arn_slack_metrics
+  }
 }
 
 module "sqs" {

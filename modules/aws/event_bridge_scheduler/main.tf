@@ -134,3 +134,33 @@ resource "aws_scheduler_schedule" "scale_in_ecs_service_slack_metrics_api" {
     role_arn = var.cost_cutter.iam_role_arn
   }
 }
+
+resource "aws_scheduler_schedule" "sync_workspaces_v2" {
+  count                        = var.slack_metrics_batch != null ? 1 : 0
+  group_name                   = aws_scheduler_schedule_group.slack_metrics.name
+  name                         = "sync-workspaces-v2-${var.env}"
+  description                  = "AWS Batchにてワークスペース同期処理を実行する"
+  schedule_expression          = "cron(0 2 * * ? *)"
+  schedule_expression_timezone = "Asia/Tokyo"
+  state                        = "DISABLED"
+  flexible_time_window {
+    mode = "OFF"
+  }
+  target {
+    arn = "arn:aws:scheduler:::aws-sdk:batch:submitJob"
+    input = jsonencode({
+      JobName       = "sync-workspaces-v2"
+      JobQueue      = var.slack_metrics_batch.job_queue_arn
+      JobDefinition = var.slack_metrics_batch.job_definition_arn
+      ContainerOverrides = {
+        Environment = [
+          {
+            Name  = "TYPE"
+            Value = "sync-workspaces"
+          }
+        ]
+      }
+    })
+    role_arn = var.slack_metrics.iam_role_arn
+  }
+}

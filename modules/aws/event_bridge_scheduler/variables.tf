@@ -24,6 +24,15 @@ variable "cost_cutter" {
   })
 }
 
+variable "slack_metrics_batch" {
+  type = object({
+    job_queue_arn      = string
+    job_definition_arn = string
+  })
+
+  default = null
+}
+
 locals {
   rds_identifier_cloud_pratica = "cloud-pratica-${var.env}"
 }
