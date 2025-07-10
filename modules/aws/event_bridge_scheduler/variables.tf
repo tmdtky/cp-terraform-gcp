@@ -24,7 +24,7 @@ variable "cost_cutter" {
   })
 }
 
-variable "slack_metrics_batch" {
+variable "slack_metrics_v2" {
   type = object({
     job_queue_arn      = string
     job_definition_arn = string
