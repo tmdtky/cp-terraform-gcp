@@ -134,19 +134,7 @@ resource "aws_security_group" "batch" {
   tags = {
     "Name" = "cp-batch-${var.env}"
   }
-  ingress = [
-    {
-      description      = ""
-      cidr_blocks      = []
-      from_port        = 0
-      to_port          = 0
-      protocol         = -1
-      ipv6_cidr_blocks = []
-      prefix_list_ids  = []
-      security_groups  = []
-      self             = false
-    },
-  ]
-  egress = local.default_egress
-  vpc_id = var.vpc_id
+  ingress = []
+  egress  = local.default_egress
+  vpc_id  = var.vpc_id
 }

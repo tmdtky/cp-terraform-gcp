@@ -399,3 +399,10 @@ module "step_functions" {
     compress_video_security_group_id = module.security_group.id_media_compressor_compress_video
   }
 }
+
+module "batch" {
+  source                    = "../modules/aws/batch"
+  env                       = local.env
+  private_subnet_ids        = local.private_subnet_ids
+  default_security_group_id = module.security_group.id_batch
+}
