@@ -382,3 +382,24 @@ resource "aws_iam_policy" "batch_submit_job" {
     ]
   })
 }
+
+/************************************************************
+Write ENI
+************************************************************/
+resource "aws_iam_policy" "write_eni" {
+  name = "write-eni-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "ec2:CreateNetworkInterface",
+          "ec2:DeleteNetworkInterface",
+          "ec2:DescribeNetworkInterfaces"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}

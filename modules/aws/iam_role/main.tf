@@ -866,6 +866,7 @@ resource "aws_iam_role_policy_attachment" "slack_metrics_lambda" {
     cloudwatch      = aws_iam_policy.cloud_watch_logs_write.arn
     parameter_store = aws_iam_policy.parameter_store_read.arn
     sqs             = aws_iam_policy.sqs_read_write.arn
+    eni             = aws_iam_policy.write_eni.arn
   }
   role       = aws_iam_role.slack_metrics_lambda.name
   policy_arn = each.value
