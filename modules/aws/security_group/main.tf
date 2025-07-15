@@ -75,7 +75,9 @@ resource "aws_security_group" "db" {
           aws_security_group.bastion.id,
           aws_security_group.slack_metrics_backend.id,
           aws_security_group.db_migrator.id,
+          // 以下は、AWS 応用コースで使用
           aws_security_group.batch.id,
+          aws_security_group.slack_metrics_lambda.id,
         ],
         var.security_group_id_cp_k8s_cluster != null ? [var.security_group_id_cp_k8s_cluster] : []
       )
@@ -133,6 +135,16 @@ resource "aws_security_group" "batch" {
   name = "cp-batch-${var.env}"
   tags = {
     "Name" = "cp-batch-${var.env}"
+  }
+  ingress = []
+  egress  = local.default_egress
+  vpc_id  = var.vpc_id
+}
+
+resource "aws_security_group" "slack_metrics_lambda" {
+  name = "cp-slack-metrics-lambda-${var.env}"
+  tags = {
+    "Name" = "cp-slack-metrics-lambda-${var.env}"
   }
   ingress = []
   egress  = local.default_egress
