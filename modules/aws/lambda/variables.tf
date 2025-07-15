@@ -28,3 +28,10 @@ variable "media_compressor_invoker" {
     trigger_bucket_name = string
   })
 }
+
+variable "slack_metrics" {
+  type = object({
+    role_arn  = string
+    image_uri = string
+  })
+}

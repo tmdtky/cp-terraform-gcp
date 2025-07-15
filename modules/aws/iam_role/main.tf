@@ -841,3 +841,32 @@ resource "aws_iam_role_policy_attachment" "media_compressor_invoker" {
   role       = aws_iam_role.media_compressor_invoker.name
   policy_arn = each.value
 }
+
+/************************************************************
+slack-metrics-lambda
+************************************************************/
+resource "aws_iam_role" "slack_metrics_lambda" {
+  name = "slack-metrics-lambda-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "slack_metrics_lambda" {
+  for_each = {
+    cloudwatch      = aws_iam_policy.cloud_watch_logs_write.arn
+    parameter_store = aws_iam_policy.parameter_store_read.arn
+    sqs             = aws_iam_policy.sqs_read_write.arn
+  }
+  role       = aws_iam_role.slack_metrics_lambda.name
+  policy_arn = each.value
+}

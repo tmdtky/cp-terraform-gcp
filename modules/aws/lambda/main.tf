@@ -77,3 +77,24 @@ resource "aws_s3_bucket_notification" "s3_media_compressor" {
   }
   depends_on = [aws_lambda_permission.s3_media_compressor]
 }
+
+/************************************************************
+slack-metrics-api
+************************************************************/
+// MEMO: プライベートサブネットで動かしたい
+resource "aws_lambda_function" "slack_metrics_api" {
+  function_name = "slack-metrics-api-${var.env}"
+  role          = var.slack_metrics.role_arn
+  image_uri     = var.slack_metrics.image_uri
+  package_type  = "Image"
+  description   = "Slack MetricsのAPIとなるLambda関数"
+  memory_size   = 256
+  timeout       = 60 # 1 minute
+
+  environment {
+    variables = {
+      ENV  = var.env
+      MODE = "api"
+    }
+  }
+}

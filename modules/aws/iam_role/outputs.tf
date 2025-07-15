@@ -67,3 +67,6 @@ output "role_arn_media_compressor_notify_result" {
 output "role_arn_media_compressor_invoker" {
   value = aws_iam_role.media_compressor_invoker.arn
 }
+output "role_arn_slack_metrics_lambda" {
+  value = aws_iam_role.slack_metrics_lambda.arn
+}

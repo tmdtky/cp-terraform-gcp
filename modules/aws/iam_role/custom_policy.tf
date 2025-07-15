@@ -96,6 +96,25 @@ resource "aws_iam_policy" "parameter_store_read_write" {
 }
 
 /************************************************************
+Parameter Store Read
+************************************************************/
+resource "aws_iam_policy" "parameter_store_read" {
+  name = "parameter-store-read-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "ssm:GetParameter",
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
 IAM Read
 ************************************************************/
 resource "aws_iam_policy" "iam_read" {

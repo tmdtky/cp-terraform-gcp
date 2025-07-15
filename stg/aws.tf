@@ -391,6 +391,10 @@ module "lambda" {
     image_uri           = "${module.ecr.url_media_compressor_invoker}:67210a6"
     trigger_bucket_name = "cp-media-compressor-${local.env}"
   }
+  slack_metrics = {
+    role_arn  = module.iam_role.role_arn_slack_metrics_lambda
+    image_uri = "${module.ecr.url_slack_metrics_lambda}:da00c2b"
+  }
 }
 
 module "step_functions" {
