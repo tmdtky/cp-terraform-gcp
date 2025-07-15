@@ -41,7 +41,7 @@ resource "aws_scheduler_schedule" "sync_workspaces" {
       ]
     })
     retry_policy {
-      maximum_event_age_in_seconds = 10800 # 3 hours
+      maximum_event_age_in_seconds = 3600 # 1 hour
       maximum_retry_attempts       = 3
     }
   }
@@ -71,6 +71,10 @@ resource "aws_scheduler_schedule" "start_db_instance_cp" {
       DbInstanceIdentifier = local.rds_identifier_cloud_pratica
     })
     role_arn = var.cost_cutter.iam_role_arn
+    retry_policy {
+      maximum_event_age_in_seconds = 3600 # 1 hour
+      maximum_retry_attempts       = 3
+    }
   }
 }
 
@@ -91,6 +95,10 @@ resource "aws_scheduler_schedule" "stop_db_instance_cp" {
       DbInstanceIdentifier = local.rds_identifier_cloud_pratica
     })
     role_arn = var.cost_cutter.iam_role_arn
+    retry_policy {
+      maximum_event_age_in_seconds = 3600 # 1 hour
+      maximum_retry_attempts       = 3
+    }
   }
 }
 
@@ -111,6 +119,10 @@ resource "aws_scheduler_schedule" "stop_ec2_instances" {
       InstanceIds = var.cost_cutter.ec2_instance_ids
     })
     role_arn = var.cost_cutter.iam_role_arn
+    retry_policy {
+      maximum_event_age_in_seconds = 3600 # 1 hour
+      maximum_retry_attempts       = 3
+    }
   }
 }
 
@@ -132,6 +144,10 @@ resource "aws_scheduler_schedule" "scale_in_ecs_service_slack_metrics_api" {
       Service      = "slack-metrics-api-${var.env}"
     })
     role_arn = var.cost_cutter.iam_role_arn
+    retry_policy {
+      maximum_event_age_in_seconds = 3600 # 1 hour
+      maximum_retry_attempts       = 3
+    }
   }
 }
 
@@ -162,5 +178,9 @@ resource "aws_scheduler_schedule" "sync_workspaces_v2" {
       }
     })
     role_arn = var.slack_metrics.iam_role_arn
+    retry_policy {
+      maximum_event_age_in_seconds = 3600 # 1 hour
+      maximum_retry_attempts       = 3
+    }
   }
 }
