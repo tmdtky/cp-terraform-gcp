@@ -44,3 +44,8 @@ module "media_compressor_notify_result" {
   source = "../ecr_unit"
   name   = "media-compressor-notify-result-${var.env}"
 }
+
+module "slack_metrics_lambda" {
+  source = "../ecr_unit"
+  name   = "slack-metrics-lambda-${var.env}"
+}

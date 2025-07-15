@@ -22,3 +22,6 @@ output "url_media_compressor_compress_video" {
 output "url_media_compressor_notify_result" {
   value = module.media_compressor_notify_result.repository_url
 }
+output "url_slack_metrics_lambda" {
+  value = module.slack_metrics_lambda.repository_url
+}
