@@ -395,7 +395,7 @@ module "lambda" {
   }
   slack_metrics = {
     role_arn          = module.iam_role.role_arn_slack_metrics_lambda
-    image_uri         = "${module.ecr.url_slack_metrics_lambda}:da00c2b"
+    image_uri         = "${module.ecr.url_slack_metrics_lambda}:c6c8f05"
     security_group_id = module.security_group.id_slack_metrics_lambda
     apigateway_id     = module.apigateway.id_slack_metrics
   }
@@ -420,9 +420,11 @@ module "batch" {
 }
 
 module "apigateway" {
-  source = "../modules/aws/apigateway"
-  env    = local.env
+  source               = "../modules/aws/apigateway"
+  env                  = local.env
+  main_certificate_arn = module.acm_cloud_pratica_com_ap_northeast_1.arn
   slack_metrics = {
     lambda_function_arn = module.lambda.arn_slack_metrics_api
+    domain_name         = "sm-api-v4.${local.base_host}"
   }
 }
