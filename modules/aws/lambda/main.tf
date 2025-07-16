@@ -106,6 +106,7 @@ resource "aws_lambda_function" "slack_metrics_api" {
   }
 }
 
+// MEMO: API Gateway module作成後にパーミッションを付与する
 resource "aws_lambda_permission" "apigateway_slack_metrics_api" {
   count         = var.slack_metrics.apigateway_id != null ? 1 : 0
   action        = "lambda:InvokeFunction"
