@@ -182,7 +182,8 @@ resource "aws_iam_policy" "sqs_read_write" {
         Action = [
           "sqs:SendMessage",
           "sqs:ReceiveMessage",
-          "sqs:DeleteMessage"
+          "sqs:DeleteMessage",
+          "sqs:GetQueueAttributes"
         ]
         Resource = "*"
       }

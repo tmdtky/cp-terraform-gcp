@@ -96,13 +96,15 @@ resource "aws_lambda_function" "slack_metrics_api" {
       MODE = "api"
     }
   }
-
   vpc_config {
     ipv6_allowed_for_dual_stack = false
     security_group_ids = [
       var.slack_metrics.security_group_id
     ]
     subnet_ids = var.private_subnet_ids
+  }
+  lifecycle {
+    ignore_changes = [image_uri]
   }
 }
 
@@ -113,4 +115,72 @@ resource "aws_lambda_permission" "apigateway_slack_metrics_api" {
   function_name = aws_lambda_function.slack_metrics_api.function_name
   principal     = "apigateway.amazonaws.com"
   source_arn    = "arn:aws:execute-api:ap-northeast-1:${var.aws_account_id}:${var.slack_metrics.apigateway_id}/*/$default"
+}
+
+/************************************************************
+slack-metrics-batch
+************************************************************/
+resource "aws_lambda_function" "slack_metrics_batch" {
+  function_name = "slack-metrics-batch-${var.env}"
+  role          = var.slack_metrics.role_arn
+  image_uri     = var.slack_metrics.image_uri
+  package_type  = "Image"
+  description   = "Slack MetricsのBatchとなるLambda関数"
+  memory_size   = 1024
+  timeout       = 900 # 15 minutes
+
+  environment {
+    variables = {
+      ENV  = var.env
+      MODE = "batch"
+    }
+  }
+  vpc_config {
+    ipv6_allowed_for_dual_stack = false
+    security_group_ids = [
+      var.slack_metrics.security_group_id
+    ]
+    subnet_ids = var.private_subnet_ids
+  }
+  lifecycle {
+    ignore_changes = [image_uri]
+  }
+}
+
+/************************************************************
+slack-metrics-worker
+************************************************************/
+resource "aws_lambda_function" "slack_metrics_worker" {
+  function_name = "slack-metrics-worker-${var.env}"
+  role          = var.slack_metrics.role_arn
+  image_uri     = var.slack_metrics.image_uri
+  package_type  = "Image"
+  description   = "Slack Metricsの非同期WorkerとなるLambda関数"
+  memory_size   = 1024
+  timeout       = 180 # 3 minutes
+
+  environment {
+    variables = {
+      ENV  = var.env
+      MODE = "sqs"
+    }
+  }
+  vpc_config {
+    ipv6_allowed_for_dual_stack = false
+    security_group_ids = [
+      var.slack_metrics.security_group_id
+    ]
+    subnet_ids = var.private_subnet_ids
+  }
+  lifecycle {
+    ignore_changes = [image_uri]
+  }
+}
+
+resource "aws_lambda_event_source_mapping" "slack_metrics_worker" {
+  count            = var.slack_metrics.sqs_arn != null ? 1 : 0
+  event_source_arn = var.slack_metrics.sqs_arn
+  function_name    = aws_lambda_function.slack_metrics_worker.function_name
+  enabled          = true
+  batch_size       = 10
 }

@@ -398,6 +398,7 @@ module "lambda" {
     image_uri         = "${module.ecr.url_slack_metrics_lambda}:c6c8f05"
     security_group_id = module.security_group.id_slack_metrics_lambda
     apigateway_id     = module.apigateway.id_slack_metrics
+    sqs_arn           = module.sqs.arn_slack_metrics
   }
 }
 

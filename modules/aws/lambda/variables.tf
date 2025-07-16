@@ -40,5 +40,6 @@ variable "slack_metrics" {
     image_uri         = string
     security_group_id = string
     apigateway_id     = optional(string)
+    sqs_arn           = optional(string)
   })
 }
