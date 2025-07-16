@@ -33,6 +33,12 @@ variable "slack_metrics_v2" {
   default = null
 }
 
+variable "slack_metrics_v3" {
+  type = object({
+    lambda_arn = string
+  })
+}
+
 locals {
   rds_identifier_cloud_pratica = "cloud-pratica-${var.env}"
 }

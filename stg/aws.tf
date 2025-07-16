@@ -251,6 +251,9 @@ module "event_bridge_scheduler" {
     job_queue_arn      = module.batch.job_queue_arn_slack_metrics
     job_definition_arn = module.batch.job_definition_arn_slack_metrics
   }
+  slack_metrics_v3 = {
+    lambda_arn = module.lambda.arn_slack_metrics_batch
+  }
 }
 
 module "sqs" {

@@ -76,6 +76,25 @@ resource "aws_iam_policy" "lambda_update" {
 }
 
 /************************************************************
+Lambda Invoke
+************************************************************/
+resource "aws_iam_policy" "lambda_invoke" {
+  name = "lambda-invoke-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "lambda:InvokeFunction"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
 Parameter Store Read and Write
 ************************************************************/
 resource "aws_iam_policy" "parameter_store_read_write" {
