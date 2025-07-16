@@ -372,6 +372,8 @@ module "eks_pod_identity" {
 module "lambda" {
   source                             = "../modules/aws/lambda"
   env                                = local.env
+  aws_account_id                     = local.account_id
+  private_subnet_ids                 = local.private_subnet_ids
   slack_bot_token                    = module.parameter_store.slack_bot_token
   media_compressor_state_machine_arn = "arn:aws:states:ap-northeast-1:${local.account_id}:stateMachine:media-compressor-${local.env}"
   practice_lambda_calculate = {
@@ -392,8 +394,10 @@ module "lambda" {
     trigger_bucket_name = "cp-media-compressor-${local.env}"
   }
   slack_metrics = {
-    role_arn  = module.iam_role.role_arn_slack_metrics_lambda
-    image_uri = "${module.ecr.url_slack_metrics_lambda}:da00c2b"
+    role_arn          = module.iam_role.role_arn_slack_metrics_lambda
+    image_uri         = "${module.ecr.url_slack_metrics_lambda}:da00c2b"
+    security_group_id = module.security_group.id_slack_metrics_lambda
+    apigateway_id     = module.apigateway.id_slack_metrics
   }
 }
 
@@ -413,4 +417,12 @@ module "batch" {
   env                       = local.env
   private_subnet_ids        = local.private_subnet_ids
   default_security_group_id = module.security_group.id_batch
+}
+
+module "apigateway" {
+  source = "../modules/aws/apigateway"
+  env    = local.env
+  slack_metrics = {
+    lambda_function_arn = module.lambda.arn_slack_metrics_api
+  }
 }

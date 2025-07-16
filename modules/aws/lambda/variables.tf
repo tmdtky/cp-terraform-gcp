@@ -1,5 +1,10 @@
 variable "env" {}
+variable "aws_account_id" {}
+variable "private_subnet_ids" {
+  type = list(string)
+}
 variable "slack_bot_token" {}
+
 variable "media_compressor_state_machine_arn" {}
 variable "practice_lambda_calculate" {
   type = object({
@@ -31,7 +36,9 @@ variable "media_compressor_invoker" {
 
 variable "slack_metrics" {
   type = object({
-    role_arn  = string
-    image_uri = string
+    role_arn          = string
+    image_uri         = string
+    security_group_id = string
+    apigateway_id     = optional(string)
   })
 }

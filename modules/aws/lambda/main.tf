@@ -81,7 +81,6 @@ resource "aws_s3_bucket_notification" "s3_media_compressor" {
 /************************************************************
 slack-metrics-api
 ************************************************************/
-// MEMO: プライベートサブネットで動かしたい
 resource "aws_lambda_function" "slack_metrics_api" {
   function_name = "slack-metrics-api-${var.env}"
   role          = var.slack_metrics.role_arn
@@ -97,4 +96,20 @@ resource "aws_lambda_function" "slack_metrics_api" {
       MODE = "api"
     }
   }
+
+  vpc_config {
+    ipv6_allowed_for_dual_stack = false
+    security_group_ids = [
+      var.slack_metrics.security_group_id
+    ]
+    subnet_ids = var.private_subnet_ids
+  }
+}
+
+resource "aws_lambda_permission" "apigateway_slack_metrics_api" {
+  count         = var.slack_metrics.apigateway_id != null ? 1 : 0
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.slack_metrics_api.function_name
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "arn:aws:execute-api:ap-northeast-1:${var.aws_account_id}:${var.slack_metrics.apigateway_id}/*/$default"
 }
