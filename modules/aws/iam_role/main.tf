@@ -847,7 +847,7 @@ resource "aws_iam_role_policy_attachment" "media_compressor_invoker" {
 slack-metrics-lambda
 ************************************************************/
 resource "aws_iam_role" "slack_metrics_lambda" {
-  name = "slack-metrics-lambda-${var.env}"
+  name = "cp-slack-metrics-lambda-${var.env}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
