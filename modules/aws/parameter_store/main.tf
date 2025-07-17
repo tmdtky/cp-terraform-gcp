@@ -66,3 +66,12 @@ resource "aws_ssm_parameter" "slack_bot_token" {
     ignore_changes = [value]
   }
 }
+
+resource "aws_ssm_parameter" "slack_metrics" {
+  name  = "slack-metrics-${var.env}"
+  type  = "SecureString"
+  value = "default value"
+  lifecycle {
+    ignore_changes = [value]
+  }
+}
