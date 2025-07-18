@@ -109,12 +109,12 @@ resource "aws_lambda_function" "slack_metrics_api" {
 }
 
 // MEMO: API Gateway module作成後にパーミッションを付与する
-resource "aws_lambda_permission" "apigateway_slack_metrics_api" {
-  count         = var.slack_metrics.apigateway_id != null ? 1 : 0
+resource "aws_lambda_permission" "api_gateway_slack_metrics_api" {
+  count         = var.slack_metrics.api_gateway_id != null ? 1 : 0
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.slack_metrics_api.function_name
   principal     = "apigateway.amazonaws.com"
-  source_arn    = "arn:aws:execute-api:ap-northeast-1:${var.aws_account_id}:${var.slack_metrics.apigateway_id}/*/$default"
+  source_arn    = "arn:aws:execute-api:ap-northeast-1:${var.aws_account_id}:${var.slack_metrics.api_gateway_id}/*/*/*"
 }
 
 /************************************************************
