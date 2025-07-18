@@ -27,7 +27,7 @@ resource "aws_api_gateway_method" "slack_metrics_root_any" {
   }
 }
 
-// 統合: Lambda関数との統合
+// Lambda関数とのProxy統合: ANY /{proxy+}
 resource "aws_api_gateway_integration" "slack_metrics_root_any" {
   rest_api_id = aws_api_gateway_rest_api.slack_metrics.id
   resource_id = aws_api_gateway_resource.slack_metrics_root.id
@@ -55,13 +55,14 @@ resource "aws_api_gateway_domain_name" "slack_metrics" {
   }
 }
 
+// カスタムドメインとAPIのマッピング
 resource "aws_apigatewayv2_api_mapping" "slack_metrics" {
   api_id      = aws_api_gateway_rest_api.slack_metrics.id
   domain_name = aws_api_gateway_domain_name.slack_metrics.domain_name
   stage       = aws_api_gateway_stage.slack_metrics_default.stage_name
 }
 
-// Deployment
+// デプロイ
 resource "aws_api_gateway_deployment" "slack_metrics" {
   rest_api_id = aws_api_gateway_rest_api.slack_metrics.id
   triggers = {
