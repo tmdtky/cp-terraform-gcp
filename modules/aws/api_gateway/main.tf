@@ -3,7 +3,8 @@
 Slack Metrics API (REST)
 ************************************************************/
 resource "aws_api_gateway_rest_api" "slack_metrics" {
-  name = "slack-metrics-${var.env}"
+  name                         = "slack-metrics-${var.env}"
+  disable_execute_api_endpoint = true
   endpoint_configuration {
     types = ["REGIONAL"]
   }

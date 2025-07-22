@@ -430,6 +430,6 @@ module "api_gateway" {
   slack_metrics = {
     lambda_invoke_arn = module.lambda.invoke_arn_slack_metrics_api
     domain_name       = "sm-api-v4.${local.base_host}"
-    deploy_version    = "1" // API Gatewayのデプロイを行う場合はこの値を更新する
+    deploy_version    = "2" // API Gatewayのデプロイを行う場合はこの値をインクリメントする
   }
 }
