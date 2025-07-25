@@ -11,8 +11,8 @@ resource "datadog_integration_aws_account" "datadog_integration" {
     }
   }
   resources_config {
-    cloud_security_posture_management_collection = true
-    extended_collection                          = true
+    cloud_security_posture_management_collection = false
+    extended_collection                          = false
   }
   traces_config {
     xray_services {
