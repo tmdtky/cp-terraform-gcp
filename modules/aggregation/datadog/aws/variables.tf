@@ -10,3 +10,23 @@ variable "dd_site" {
 variable "subnet_ids" {
   type = list(string)
 }
+variable "account_id" {
+  type = string
+}
+variable "region" {
+  type = string
+}
+variable "services" {
+  type = map(object({
+    image_tag : string
+  }))
+
+  default = {
+    cost-aggregator = {
+      image_tag = "a233be2"
+    }
+    cost-provider = {
+      image_tag = "a233be2"
+    }
+  }
+}

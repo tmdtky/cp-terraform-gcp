@@ -1,6 +1,6 @@
 module "ecs_fargate_task" {
   source  = "DataDog/ecs-datadog/aws//modules/ecs_fargate"
-  version = "1.0.0"
+  version = "1.0.3"
 
   # Datadog Configuration
   dd_api_key = var.dd_api_key
@@ -173,3 +173,32 @@ resource "aws_security_group" "ecs" {
 
 # listener rule
 # target group
+
+# ECR
+module "ecr_cost_aggregator" {
+  source = "../../../aws/ecr_unit"
+  name   = "cost-aggregator-stg"
+}
+
+module "ecr_cost_provider" {
+  source = "../../../aws/ecr_unit"
+  name   = "cost-provider-stg"
+}
+
+resource "null_resource" "push_images" {
+  for_each = var.services
+
+  depends_on = [module.ecr_cost_aggregator, module.ecr_cost_provider]
+
+  triggers = {
+    image_tag = each.value.image_tag
+  }
+
+  provisioner "local-exec" {
+    command = <<EOT
+      aws ecr get-login-password --region ${var.region} \
+        | docker login --username AWS --password-stdin ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-stg
+      docker push ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-stg:${each.value.image_tag}
+    EOT
+  }
+}
