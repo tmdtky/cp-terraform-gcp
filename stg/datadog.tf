@@ -3,6 +3,7 @@ module "datadog_aws" {
 
   env        = local.env
   dd_api_key = local.datadog_key.api_key
+  dd_app_key = local.datadog_key.app_key
   dd_site    = local.datadog_site
   subnet_ids = local.private_subnet_ids
   account_id = local.account_id

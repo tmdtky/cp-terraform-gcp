@@ -4,6 +4,9 @@ variable "env" {
 variable "dd_api_key" {
   type = string
 }
+variable "dd_app_key" {
+  type = string
+}
 variable "dd_site" {
   type = string
 }

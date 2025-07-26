@@ -15,11 +15,11 @@ module "ecs_fargate_task" {
   }
 
   dd_log_collection = {
-    enabled = true
+    enabled = false # FireLensで送るため
   }
 
   # Task Configuration
-  family                   = "nginx-with-datadog-${var.env}"
+  family                   = "cost-app-${var.env}"
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
   cpu                      = "256"
@@ -34,45 +34,93 @@ module "ecs_fargate_task" {
     {
       name      = "datadog-dogstatsd-app",
       image     = "ghcr.io/datadog/apps-dogstatsd:main",
-      essential = false,
+      essential = true,
     },
     {
       name      = "datadog-apm-app",
       image     = "ghcr.io/datadog/apps-tracegen:main",
       essential = true,
     },
+    ### FireLens Log Router ###
     {
-      name      = "nginx"
-      image     = "nginx:latest"
+      name      = "cost-service-log-router"
+      image     = "public.ecr.aws/aws-observability/aws-for-fluent-bit:latest"
       essential = true
-      portMappings = [{
-        containerPort = 80
-        protocol      = "tcp"
-      }]
+      firelensConfiguration = {
+        type = "fluentbit"
+        options = {
+          enable-ecs-log-metadata = "true"
+        }
+      }
+      # for debug use
       logConfiguration = {
         logDriver = "awslogs"
         options = {
-          awslogs-group         = aws_cloudwatch_log_group.nginx.name
-          awslogs-region        = "ap-northeast-1"
-          awslogs-stream-prefix = "nginx"
+          awslogs-group         = "/ecs/log-router"
+          awslogs-region        = var.region
+          awslogs-stream-prefix = "log-router"
+        }
+      }
+    },
+    {
+      name      = "cost-provider"
+      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-provider-stg:${var.services["cost-provider"].image_tag}"
+      essential = true
+      environment = [
+        {
+          name  = "DD_API_KEY"
+          value = var.dd_api_key
+        },
+        {
+          name  = "DD_APP_KEY"
+          value = var.dd_app_key
+        },
+        {
+          name  = "DD_SITE"
+          value = var.dd_site
+        }
+      ]
+      logConfiguration = {
+        logDriver = "awsfirelens"
+        options = {
+          Name           = "datadog"
+          apikey         = var.dd_api_key
+          Host           = "http-intake.logs.ap1.datadoghq.com"
+          dd_service     = "cost-provider"
+          dd_source      = "ecs"
+          dd_tags        = "env:${var.env}"
+          TLS            = "on"
+          provider       = "ecs"
+        }
+      }
+    },
+    {
+      name      = "cost-aggregator"
+      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-aggregator-stg:${var.services["cost-aggregator"].image_tag}"
+      essential = true
+      logConfiguration = {
+        logDriver = "awslogs"
+        options = {
+          awslogs-group         = aws_cloudwatch_log_group.cost_aggregator.name
+          awslogs-region        = var.region
+          awslogs-stream-prefix = "cost-aggregator"
+        }
+      }
+      logConfiguration = {
+        logDriver = "awsfirelens"
+        options = {
+          Name           = "datadog"
+          apikey         = var.dd_api_key
+          Host           = "http-intake.logs.ap1.datadoghq.com"
+          dd_service     = "cost-aggregator"
+          dd_source      = "ecs"
+          dd_tags        = "env:${var.env}"
+          TLS            = "on"
+          provider       = "ecs"
         }
       }
     }
   ])
-
-  volumes = [
-    {
-      name = "example-storage"
-    },
-    {
-      name = "other-storage"
-    }
-  ]
-}
-
-resource "aws_cloudwatch_log_group" "nginx" {
-  name              = "/ecs/nginx"
-  retention_in_days = 7
 }
 
 resource "aws_iam_role" "ecs_task_execution_role" {
@@ -80,13 +128,24 @@ resource "aws_iam_role" "ecs_task_execution_role" {
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17",
-    Statement = [{
-      Effect = "Allow",
-      Principal = {
-        Service = "ecs-tasks.amazonaws.com"
+    Statement = [
+      {
+        Effect = "Allow",
+        Principal = {
+          Service = "ecs-tasks.amazonaws.com"
+        },
+        Action = "sts:AssumeRole"
       },
-      Action = "sts:AssumeRole"
-    }]
+      {
+        "Effect": "Allow",
+        "Action": [
+          "logs:CreateLogStream",
+          "logs:PutLogEvents",
+          "logs:CreateLogGroup"
+        ],
+        "Resource": "*"
+      }
+    ]
   })
 }
 
@@ -133,8 +192,8 @@ data "aws_vpc" "cloud_pratica_stg" {
 }
 
 # ECS Service
-resource "aws_ecs_service" "nginx" {
-  name            = "nginx-service"
+resource "aws_ecs_service" "cost" {
+  name            = "cost-service"
   cluster         = data.aws_ecs_cluster.cloud_pratica_backend_stg.arn
   task_definition = module.ecs_fargate_task.arn
   desired_count   = 1
