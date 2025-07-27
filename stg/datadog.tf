@@ -1,11 +1,13 @@
 module "datadog_aws" {
   source = "../modules/aggregation/datadog/aws"
 
-  env        = local.env
-  dd_api_key = local.datadog_key.api_key
-  dd_app_key = local.datadog_key.app_key
-  dd_site    = local.datadog_site
-  subnet_ids = local.private_subnet_ids
-  account_id = local.account_id
-  region     = local.region
+  env           = local.env
+  dd_api_key    = local.datadog_key.api_key
+  dd_app_key    = local.datadog_key.app_key
+  dd_site       = local.datadog_site
+  subnet_ids    = local.private_subnet_ids
+  account_id    = local.account_id
+  region        = local.region
+  base_host     = local.base_host
+  cost_api_host = "cost-api.${local.base_host}"
 }

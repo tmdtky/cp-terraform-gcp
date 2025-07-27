@@ -26,10 +26,16 @@ variable "services" {
 
   default = {
     cost-aggregator = {
-      image_tag = "a233be2"
+      image_tag = "ba43fce"
     }
     cost-provider = {
       image_tag = "a233be2"
     }
   }
+}
+variable "base_host" {
+  type = string
+}
+variable "cost_api_host" {
+  type = string
 }
