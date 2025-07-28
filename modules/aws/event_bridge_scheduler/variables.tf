@@ -37,6 +37,7 @@ variable "slack_metrics_v3" {
   type = object({
     lambda_arn = string
   })
+  default = null
 }
 
 locals {
