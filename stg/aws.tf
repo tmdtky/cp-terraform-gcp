@@ -428,8 +428,24 @@ module "api_gateway" {
   env                  = local.env
   main_certificate_arn = module.acm_cloud_pratica_com_ap_northeast_1.arn
   slack_metrics = {
-    lambda_invoke_arn = module.lambda.invoke_arn_slack_metrics_api
-    domain_name       = "sm-api-v4.${local.base_host}"
-    deploy_version    = "2" // API Gatewayのデプロイを行う場合はこの値をインクリメントする
+    lambda_invoke_arn     = module.lambda.invoke_arn_slack_metrics_api
+    domain_name           = "sm-api-v4.${local.base_host}"
+    cognito_user_pool_arn = module.cognito.user_pool_arn_slack_metrics
+    deploy_version        = "2" // API Gatewayのデプロイを行う場合はこの値をインクリメントする
   }
 }
+
+module "cognito" {
+  source = "../modules/aws/cognito"
+  env    = local.env
+}
+
+# import {
+#   to = module.cognito.aws_cognito_user_pool.slack_metrics
+#   id = "ap-northeast-1_as9ZsEc9W"
+# }
+
+# import {
+#   to = module.cognito.aws_cognito_user_pool_client.slack_metrics
+#   id = "ap-northeast-1_as9ZsEc9W/32d3klm96f32oiej147ulnevgp"
+# }
