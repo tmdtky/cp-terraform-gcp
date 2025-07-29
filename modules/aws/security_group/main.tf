@@ -78,6 +78,7 @@ resource "aws_security_group" "db" {
           // 以下は、AWS 応用コースで使用
           aws_security_group.batch.id,
           aws_security_group.slack_metrics_lambda.id,
+          aws_security_group.cp_rds_proxy.id,
         ],
         var.security_group_id_cp_k8s_cluster != null ? [var.security_group_id_cp_k8s_cluster] : []
       )
@@ -149,4 +150,28 @@ resource "aws_security_group" "slack_metrics_lambda" {
   ingress = []
   egress  = local.default_egress
   vpc_id  = var.vpc_id
+}
+
+resource "aws_security_group" "cp_rds_proxy" {
+  name = "cp-rds-proxy-${var.env}"
+  tags = {
+    "Name" = "cp-rds-proxy-${var.env}"
+  }
+  ingress = [
+    {
+      description      = ""
+      cidr_blocks      = []
+      from_port        = 5432
+      to_port          = 5432
+      ipv6_cidr_blocks = []
+      prefix_list_ids  = []
+      protocol         = "tcp"
+      security_groups = [
+        aws_security_group.slack_metrics_lambda.id,
+      ]
+      self = false
+    },
+  ]
+  egress = local.default_egress
+  vpc_id = var.vpc_id
 }
