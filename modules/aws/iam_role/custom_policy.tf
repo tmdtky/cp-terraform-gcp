@@ -402,3 +402,23 @@ resource "aws_iam_policy" "batch_submit_job" {
     ]
   })
 }
+
+
+/************************************************************
+DB Connect
+************************************************************/
+resource "aws_iam_policy" "db_connect" {
+  name = "db-connect-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "rds-db:connect"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}

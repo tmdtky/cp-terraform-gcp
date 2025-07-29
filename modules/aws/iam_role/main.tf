@@ -868,7 +868,35 @@ resource "aws_iam_role_policy_attachment" "slack_metrics_lambda" {
     parameter_store = aws_iam_policy.parameter_store_read.arn
     sqs             = aws_iam_policy.sqs_read_write.arn
     eni             = "arn:aws:iam::aws:policy/service-role/AWSLambdaENIManagementAccess"
+    rds             = aws_iam_policy.db_connect.arn
   }
   role       = aws_iam_role.slack_metrics_lambda.name
+  policy_arn = each.value
+}
+
+/************************************************************
+RDS proxy
+************************************************************/
+resource "aws_iam_role" "cp_rds_proxy" {
+  name = "cp-rds-proxy-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "rds.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cp_rds_proxy" {
+  for_each = {
+    security_manager = aws_iam_policy.secrets_manager_read.arn
+  }
+  role       = aws_iam_role.cp_rds_proxy.name
   policy_arn = each.value
 }

@@ -5,7 +5,7 @@ resource "aws_eks_cluster" "cloud_pratica" {
   bootstrap_self_managed_addons = false
 
   # Kubernetes バージョン設定
-  version = "1.32"
+  version = "1.33"
   upgrade_policy {
     support_type = "STANDARD"
   }

@@ -19,13 +19,15 @@ resource "aws_api_gateway_resource" "slack_metrics_root" {
 
 // メソッド: ANY /{proxy+}
 resource "aws_api_gateway_method" "slack_metrics_root_any" {
-  rest_api_id   = aws_api_gateway_rest_api.slack_metrics.id
-  resource_id   = aws_api_gateway_resource.slack_metrics_root.id
-  http_method   = "ANY"
-  authorization = "NONE"
+  rest_api_id = aws_api_gateway_rest_api.slack_metrics.id
+  resource_id = aws_api_gateway_resource.slack_metrics_root.id
+  http_method = "ANY"
   request_parameters = {
     "method.request.path.proxy" = true
   }
+  // AWS 応用コース API Gatewayのチャプター時点ではNONEにする。
+  authorization = "COGNITO_USER_POOLS"
+  authorizer_id = aws_api_gateway_authorizer.cognito_slack_metrics.id
 }
 
 // Lambda関数とのProxy統合: ANY /{proxy+}
@@ -74,4 +76,12 @@ resource "aws_api_gateway_deployment" "slack_metrics" {
   lifecycle {
     create_before_destroy = true
   }
+}
+
+// オーソライザー
+resource "aws_api_gateway_authorizer" "cognito_slack_metrics" {
+  name          = "cognito-slack-metrics-${var.env}"
+  rest_api_id   = aws_api_gateway_rest_api.slack_metrics.id
+  type          = "COGNITO_USER_POOLS"
+  provider_arns = [var.slack_metrics.cognito_user_pool_arn]
 }

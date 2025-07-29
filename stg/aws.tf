@@ -174,17 +174,18 @@ module "acm_cloud_pratica_com_us_east_1" {
 }
 
 module "rds_cp" {
-  source               = "../modules/aws/rds_unit"
-  env                  = local.env
-  identifier           = "cloud-pratica-${local.env}"
-  db_name              = "slack_metrics"
-  family               = "postgres16"
-  engine_version       = "16.8"
-  instance_class       = "db.t3.micro"
-  subnet_group_name    = "cp-db-subnet-group-${local.env}"
-  parameter_group_name = "cp-db-parameter-group-${local.env}"
-  security_group_ids   = [module.security_group.id_rds]
-  private_subnet_ids   = local.private_subnet_ids
+  source                              = "../modules/aws/rds_unit"
+  env                                 = local.env
+  identifier                          = "cloud-pratica-${local.env}"
+  db_name                             = "slack_metrics"
+  family                              = "postgres16"
+  engine_version                      = "16.8"
+  instance_class                      = "db.t3.micro"
+  subnet_group_name                   = "cp-db-subnet-group-${local.env}"
+  parameter_group_name                = "cp-db-parameter-group-${local.env}"
+  security_group_ids                  = [module.security_group.id_rds]
+  private_subnet_ids                  = local.private_subnet_ids
+  iam_database_authentication_enabled = true // AWS 応用コースでtrueにする。
 }
 
 module "ecs" {
@@ -428,8 +429,14 @@ module "api_gateway" {
   env                  = local.env
   main_certificate_arn = module.acm_cloud_pratica_com_ap_northeast_1.arn
   slack_metrics = {
-    lambda_invoke_arn = module.lambda.invoke_arn_slack_metrics_api
-    domain_name       = "sm-api-v4.${local.base_host}"
-    deploy_version    = "2" // API Gatewayのデプロイを行う場合はこの値をインクリメントする
+    lambda_invoke_arn     = module.lambda.invoke_arn_slack_metrics_api
+    domain_name           = "sm-api-v4.${local.base_host}"
+    cognito_user_pool_arn = module.cognito.user_pool_arn_slack_metrics
+    deploy_version        = "3" // API Gatewayのデプロイを行う場合はこの値をインクリメントする
   }
+}
+
+module "cognito" {
+  source = "../modules/aws/cognito"
+  env    = local.env
 }

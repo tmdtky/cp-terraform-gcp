@@ -37,3 +37,8 @@ variable "private_subnet_ids" {
   type        = list(string)
   description = "RDSインスタンスに紐づけるプライベートサブネットIDs"
 }
+variable "iam_database_authentication_enabled" {
+  type        = bool
+  description = "IAMデータベース認証を有効にするかどうか"
+  default     = false
+}
