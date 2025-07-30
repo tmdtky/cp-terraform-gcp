@@ -21,3 +21,9 @@ resource "aws_secretsmanager_secret" "grafana_github_oidc" {
   name        = "grafana-github-oidc-${var.env}"
   description = "GitHub OIDC for Grafana"
 }
+
+resource "aws_secretsmanager_secret" "db_slack_metrics" {
+  count       = var.enable_db_slack_metrics ? 1 : 0
+  name        = "db-slack-metrics-${var.env}"
+  description = "DB credentials for Slack Metrics"
+}

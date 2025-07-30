@@ -99,6 +99,7 @@ module "secrets_manager" {
   enable_argocd_github_private_key = true
   enable_argocd_github_oidc        = true
   enable_grafana_github_oidc       = true
+  enable_db_slack_metrics          = true
 }
 
 module "parameter_store" {
