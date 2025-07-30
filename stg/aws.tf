@@ -99,7 +99,7 @@ module "secrets_manager" {
   enable_argocd_github_private_key = true
   enable_argocd_github_oidc        = true
   enable_grafana_github_oidc       = true
-  enable_db_slack_metrics          = true
+  enable_db_slack_metrics          = false
 }
 
 module "parameter_store" {
@@ -442,13 +442,14 @@ module "cognito" {
   env    = local.env
 }
 
-module "rds_proxy" {
-  source = "../modules/aws/rds_proxy"
-  env    = local.env
-  cloud_pratica = {
-    iam_role_arn        = module.iam_role.role_arn_cp_rds_proxy
-    security_group_id   = module.security_group.id_cp_rds_proxy
-    private_subnet_ids  = local.private_subnet_ids
-    secrets_manager_arn = module.secrets_manager.arn_db_slack_metrics
-  }
-}
+# コスト削減のため、コメントアウト
+# module "rds_proxy" {
+#   source = "../modules/aws/rds_proxy"
+#   env    = local.env
+#   cloud_pratica = {
+#     iam_role_arn        = module.iam_role.role_arn_cp_rds_proxy
+#     security_group_id   = module.security_group.id_cp_rds_proxy
+#     private_subnet_ids  = local.private_subnet_ids
+#     secrets_manager_arn = module.secrets_manager.arn_db_slack_metrics
+#   }
+# }

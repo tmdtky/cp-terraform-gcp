@@ -895,7 +895,7 @@ resource "aws_iam_role" "cp_rds_proxy" {
 
 resource "aws_iam_role_policy_attachment" "cp_rds_proxy" {
   for_each = {
-    security_manager = aws_iam_policy.secrets_manager_read.arn
+    secrets_manager = aws_iam_policy.secrets_manager_read.arn
   }
   role       = aws_iam_role.cp_rds_proxy.name
   policy_arn = each.value
