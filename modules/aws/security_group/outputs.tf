@@ -33,3 +33,7 @@ output "id_batch" {
 output "id_slack_metrics_lambda" {
   value = aws_security_group.slack_metrics_lambda.id
 }
+
+output "id_cp_rds_proxy" {
+  value = aws_security_group.cp_rds_proxy.id
+}
