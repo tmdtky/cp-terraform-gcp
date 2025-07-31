@@ -56,6 +56,15 @@ locals {
     "810832168306", // torihazi
     "195389696122", // asahi
   ]
+  // datadog course
+  services = {
+    cost-aggregator = {
+      image_tag = "23d2fe6"
+    }
+    cost-provider = {
+      image_tag = "4714cdc"
+    }
+  }
 }
 
 data "aws_secretsmanager_secret_version" "datadog_key" {

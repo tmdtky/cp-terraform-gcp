@@ -20,7 +20,9 @@
 │       ├── secrets_manager
 │       ├── security_group
 │       └── target_group
-│   └── datadog
+│   └── aggregation
+│       └── datadog
+│           └── aws
 ├── prd
 │   └── variables.tf // ローカル変数やシークレット変数を定義
 │   └── backend.tf // tfstateファイルの保存先を設定
