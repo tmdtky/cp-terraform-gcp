@@ -23,15 +23,6 @@ variable "services" {
   type = map(object({
     image_tag : string
   }))
-
-  default = {
-    cost-aggregator = {
-      image_tag = "ba43fce"
-    }
-    cost-provider = {
-      image_tag = "a233be2"
-    }
-  }
 }
 variable "base_host" {
   type = string

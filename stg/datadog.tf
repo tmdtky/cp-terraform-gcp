@@ -1,3 +1,4 @@
+/*
 module "datadog_aws" {
   source = "../modules/aggregation/datadog/aws"
 
@@ -10,4 +11,6 @@ module "datadog_aws" {
   region        = local.region
   base_host     = local.base_host
   cost_api_host = "cost-api.${local.base_host}"
+  services      = local.services
 }
+*/

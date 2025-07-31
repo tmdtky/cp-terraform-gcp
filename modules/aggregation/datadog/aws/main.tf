@@ -243,8 +243,6 @@ resource "aws_ecs_service" "cost" {
   }
 }
 
-
-
 data "aws_security_group" "slack_metrics" {
   name   = "cp-slack-metrics-backend-${var.env}"
   vpc_id = data.aws_vpc.cloud_pratica_stg.id
