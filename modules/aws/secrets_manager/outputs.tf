@@ -3,5 +3,5 @@ output "arn_db_main_instance" {
 }
 
 output "arn_db_slack_metrics" {
-  value = aws_secretsmanager_secret.db_slack_metrics[0].arn
+  value = var.enable_db_slack_metrics ? aws_secretsmanager_secret.db_slack_metrics[0].arn : null
 }
