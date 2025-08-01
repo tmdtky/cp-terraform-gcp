@@ -2,7 +2,7 @@
 
 バージョン管理は tenv を使用しています。
 構築手順については以下を参照
-- [Terraformのバージョン管理 tenv](https://kirara-code.net/cloud-pratica/tasks/371)
+- [Terraformのバージョン管理 tenv](https://kirara.cloud-pratica.com/cloud-pratica/tasks/371)
 
 ## ディレクトリ構造について
 
