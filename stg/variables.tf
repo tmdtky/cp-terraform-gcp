@@ -55,6 +55,7 @@ locals {
     "254159010349", // mk
     "810832168306", // torihazi
     "195389696122", // asahi
+    "440764891668", // けしを
   ]
   // datadog course
   services = {
