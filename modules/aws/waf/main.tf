@@ -1,13 +1,7 @@
 resource "aws_wafv2_web_acl" "cloud_pratica_tokyo" {
-  description   = null
-  name          = "cloud-pratica-tokyo-${var.env}"
-  name_prefix   = null
-  region        = "ap-northeast-1"
-  rule_json     = null
-  scope         = "REGIONAL"
-  tags          = {}
-  tags_all      = {}
-  token_domains = []
+  name   = "cloud-pratica-tokyo-${var.env}"
+  region = "ap-northeast-1"
+  scope  = "REGIONAL"
   default_action {
     allow {}
   }
