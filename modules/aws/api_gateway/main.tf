@@ -25,9 +25,10 @@ resource "aws_api_gateway_method" "slack_metrics_root_any" {
   request_parameters = {
     "method.request.path.proxy" = true
   }
-  // AWS 応用コース API Gatewayのチャプター時点ではNONEにする。
-  authorization = "COGNITO_USER_POOLS"
-  authorizer_id = aws_api_gateway_authorizer.cognito_slack_metrics.id
+  authorization = "NONE"
+  // AWS 応用コース のCognitoチャプターでは以下を有効にする
+  # authorization = "COGNITO_USER_POOLS"
+  # authorizer_id = aws_api_gateway_authorizer.cognito_slack_metrics.id
 }
 
 // Lambda関数とのProxy統合: ANY /{proxy+}

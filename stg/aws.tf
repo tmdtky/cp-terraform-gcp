@@ -433,7 +433,7 @@ module "api_gateway" {
     lambda_invoke_arn     = module.lambda.invoke_arn_slack_metrics_api
     domain_name           = "sm-api-v4.${local.base_host}"
     cognito_user_pool_arn = module.cognito.user_pool_arn_slack_metrics
-    deploy_version        = "3" // API Gatewayのデプロイを行う場合はこの値をインクリメントする
+    deploy_version        = "5" // API Gatewayのデプロイを行う場合はこの値をインクリメントする
   }
 }
 
@@ -451,5 +451,17 @@ module "cognito" {
 #     security_group_id   = module.security_group.id_cp_rds_proxy
 #     private_subnet_ids  = local.private_subnet_ids
 #     secrets_manager_arn = module.secrets_manager.arn_db_slack_metrics
+#   }
+# }
+
+# module "waf" {
+#   source = "../modules/aws/waf"
+#   env    = local.env
+#   system_maintenance = {
+#     enabled = true
+#     ip_sets = [
+#       "114.69.148.224/32", // ryoma home
+#     ]
+#     end_time = "2025年8月5日 03:00（JST）"
 #   }
 # }
