@@ -36,11 +36,6 @@ module "ecs_fargate_task" {
       image     = "ghcr.io/datadog/apps-dogstatsd:main",
       essential = true,
     },
-    {
-      name      = "datadog-apm-app",
-      image     = "ghcr.io/datadog/apps-tracegen:main",
-      essential = true,
-    },
     ### FireLens Log Router ###
     {
       name      = "cost-service-log-router"
@@ -57,7 +52,7 @@ module "ecs_fargate_task" {
     },
     {
       name      = "cost-provider"
-      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-provider-stg:${var.services["cost-provider"].image_tag}"
+      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-provider-${var.env}:${var.services["cost-provider"].image_tag}"
       essential = true
       portMappings = [
         {
@@ -100,7 +95,7 @@ module "ecs_fargate_task" {
     },
     {
       name      = "cost-aggregator"
-      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-aggregator-stg:${var.services["cost-aggregator"].image_tag}"
+      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-aggregator-${var.env}:${var.services["cost-aggregator"].image_tag}"
       essential = true
       portMappings = [
         {
@@ -198,7 +193,7 @@ resource "aws_iam_role_policy" "cost_backend_inline_policy" {
 
 
 data "aws_ecs_cluster" "cloud_pratica_backend_stg" {
-  cluster_name = "cloud-pratica-backend-stg"
+  cluster_name = "cloud-pratica-backend-${var.env}"
 }
 
 # ECS Service
@@ -251,12 +246,12 @@ data "aws_security_group" "slack_metrics" {
 
 module "ecr_cost_aggregator" {
   source = "../../../aws/ecr_unit"
-  name   = "cost-aggregator-stg"
+  name   = "cost-aggregator-${var.env}"
 }
 
 module "ecr_cost_provider" {
   source = "../../../aws/ecr_unit"
-  name   = "cost-provider-stg"
+  name   = "cost-provider-${var.env}"
 }
 
 resource "null_resource" "push_images" {
@@ -271,8 +266,8 @@ resource "null_resource" "push_images" {
   provisioner "local-exec" {
     command = <<EOT
       aws ecr get-login-password --region ${var.region} \
-        | docker login --username AWS --password-stdin ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-stg
-      docker push ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-stg:${each.value.image_tag}
+        | docker login --username AWS --password-stdin ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-${var.env}
+      docker push ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-${var.env}:${each.value.image_tag}
     EOT
   }
 }
