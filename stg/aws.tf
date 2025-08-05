@@ -453,3 +453,15 @@ module "cognito" {
 #     secrets_manager_arn = module.secrets_manager.arn_db_slack_metrics
 #   }
 # }
+
+# module "waf" {
+#   source = "../modules/aws/waf"
+#   env    = local.env
+#   system_maintenance = {
+#     enabled = true
+#     ip_sets = [
+#       "114.69.148.224/32", // ryoma home
+#     ]
+#     end_time = "2025年8月5日 03:00（JST）"
+#   }
+# }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メンテナンス中</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .container {
+      max-width: 500px;
+      padding: 2rem;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+    }
+    h1 {
+      font-size: 1.8rem;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    p {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .time {
+      margin-top: 1.5rem;
+      color: #999;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>システムメンテナンス中です</h1>
+    <p>現在、サービスの安定性向上のため<br>システムメンテナンスを実施しております。</p>
+    <p>ご不便をおかけいたしますが、しばらくお待ちいただけますようお願いいたします。</p>
+    <div class="time">予定終了時刻：${var.end_time}</div>
+  </div>
+</body>
+</html>
