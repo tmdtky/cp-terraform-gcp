@@ -121,6 +121,9 @@ module "media_compressor" {
 module "slack_metrics_audit_log" {
   source = "terraform-aws-modules/s3-bucket/aws"
   bucket = "cp-slack-metrics-audit-log-${var.env}"
+  versioning = {
+    enabled = true
+  }
   server_side_encryption_configuration = {
     rule = {
       apply_server_side_encryption_by_default = {
