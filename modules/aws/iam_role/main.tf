@@ -900,3 +900,58 @@ resource "aws_iam_role_policy_attachment" "cp_rds_proxy" {
   role       = aws_iam_role.cp_rds_proxy.name
   policy_arn = each.value
 }
+
+/************************************************************
+Kinesis Firehose slack-metrics-audit-log
+************************************************************/
+resource "aws_iam_role" "firehose_slack_metrics_audit_log" {
+  name = "firehose-slack-metrics-audit-log-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "firehose.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "firehose_slack_metrics_audit_log" {
+  for_each = {
+    s3 = aws_iam_policy.s3_write.arn
+  }
+  role       = aws_iam_role.firehose_slack_metrics_audit_log.name
+  policy_arn = each.value
+}
+
+
+/************************************************************
+CloudWatch Logs slack-metrics-audit-log
+************************************************************/
+resource "aws_iam_role" "logs_lambda_slack_metrics_api" {
+  name = "logs-lambda-slack-metrics-api-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "logs.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "logs_lambda_slack_metrics_api" {
+  for_each = {
+    firehose = aws_iam_policy.firehose_write.arn
+  }
+  role       = aws_iam_role.logs_lambda_slack_metrics_api.name
+  policy_arn = each.value
+}

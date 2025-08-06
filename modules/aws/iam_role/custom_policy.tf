@@ -366,6 +366,28 @@ resource "aws_iam_policy" "s3_read" {
 }
 
 /************************************************************
+S3 Write
+************************************************************/
+resource "aws_iam_policy" "s3_write" {
+  name = "s3-write-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:PutObject",
+          "s3:PutObjectVersion",
+          "s3:PutObjectAcl",
+          "s3:PutObjectVersionAcl"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
 Lambda Step Functions Start Execution
 ************************************************************/
 resource "aws_iam_policy" "start_step_functions" {
@@ -416,6 +438,26 @@ resource "aws_iam_policy" "db_connect" {
         Effect = "Allow"
         Action = [
           "rds-db:connect"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+/************************************************************
+Firehose Write
+************************************************************/
+resource "aws_iam_policy" "firehose_write" {
+  name = "firehose-write-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "firehose:PutRecord",
+          "firehose:PutRecordBatch"
         ]
         Resource = "*"
       }
