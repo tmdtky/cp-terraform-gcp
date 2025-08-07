@@ -73,6 +73,12 @@ output "role_arn_slack_metrics_lambda" {
 output "role_arn_cp_rds_proxy" {
   value = aws_iam_role.cp_rds_proxy.arn
 }
-output "role_arn_firehose_slack_metrics_audit_log" {
-  value = aws_iam_role.firehose_slack_metrics_audit_log.arn
+output "role_arn_firehose_audit_log" {
+  value = aws_iam_role.firehose_audit_log.arn
+}
+output "role_arn_firehose_cwlogs_transformer" {
+  value = aws_iam_role.firehose_cwlogs_transformer.arn
+}
+output "role_arn_glue_crawler_audit_log" {
+  value = aws_iam_role.glue_crawler_audit_log.arn
 }

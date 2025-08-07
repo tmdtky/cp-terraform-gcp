@@ -25,3 +25,6 @@ output "url_media_compressor_notify_result" {
 output "url_slack_metrics_lambda" {
   value = module.slack_metrics_lambda.repository_url
 }
+output "url_firehose_cwlogs_transformer" {
+  value = module.firehose_cwlogs_transformer.repository_url
+}

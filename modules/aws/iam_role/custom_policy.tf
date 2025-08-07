@@ -86,7 +86,8 @@ resource "aws_iam_policy" "lambda_invoke" {
       {
         Effect = "Allow"
         Action = [
-          "lambda:InvokeFunction"
+          "lambda:InvokeFunction",
+          "lambda:GetFunctionConfiguration"
         ]
         Resource = "*"
       }

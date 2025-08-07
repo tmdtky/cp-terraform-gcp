@@ -43,3 +43,10 @@ variable "slack_metrics" {
     sqs_arn           = optional(string)
   })
 }
+
+variable "firehose_cwlogs_transformer" {
+  type = object({
+    role_arn  = string
+    image_uri = string
+  })
+}

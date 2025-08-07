@@ -184,3 +184,22 @@ resource "aws_lambda_event_source_mapping" "slack_metrics_worker" {
   enabled          = true
   batch_size       = 10
 }
+
+/************************************************************
+firehose-cwlogs-transformer
+************************************************************/
+resource "aws_lambda_function" "firehose_cwlogs_transformer" {
+  function_name = "firehose-cwlogs-transformer-${var.env}"
+  role          = var.firehose_cwlogs_transformer.role_arn
+  image_uri     = var.firehose_cwlogs_transformer.image_uri
+  package_type  = "Image"
+  description   = "Kinesis FirehoseのCloudWatch Logsのログを変換するLambda関数"
+  timeout       = 300 # 5 minutes
+}
+
+resource "aws_lambda_permission" "firehose_cwlogs_transformer" {
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.firehose_cwlogs_transformer.function_name
+  principal     = "firehose.amazonaws.com"
+  source_arn    = "arn:aws:firehose:ap-northeast-1:${var.aws_account_id}:*/*/*"
+}
