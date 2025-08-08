@@ -157,7 +157,7 @@ resource "aws_lambda_function" "slack_metrics_worker" {
   package_type  = "Image"
   description   = "Slack Metricsの非同期WorkerとなるLambda関数"
   memory_size   = 1024
-  timeout       = 180 # 3 minutes
+  timeout       = 900 # 15 minutes
 
   environment {
     variables = {
@@ -195,11 +195,7 @@ resource "aws_lambda_function" "firehose_cwlogs_transformer" {
   package_type  = "Image"
   description   = "Kinesis FirehoseのCloudWatch Logsのログを変換するLambda関数"
   timeout       = 300 # 5 minutes
-}
-
-resource "aws_lambda_permission" "firehose_cwlogs_transformer" {
-  action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_function.firehose_cwlogs_transformer.function_name
-  principal     = "firehose.amazonaws.com"
-  source_arn    = "arn:aws:firehose:ap-northeast-1:${var.aws_account_id}:*/*/*"
+  lifecycle {
+    ignore_changes = [image_uri]
+  }
 }
