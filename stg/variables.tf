@@ -58,6 +58,7 @@ locals {
     "440764891668", // けしを
     "022691690508", // kensuke
     "230197689348", // TaKeDa
+    "297473909971", // taisuke
   ]
   // datadog course
   services = {
