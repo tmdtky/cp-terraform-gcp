@@ -405,6 +405,10 @@ module "lambda" {
     api_gateway_id    = module.api_gateway.id_slack_metrics
     sqs_arn           = module.sqs.arn_slack_metrics
   }
+  firehose_cwlogs_transformer = {
+    role_arn  = module.iam_role.role_arn_firehose_cwlogs_transformer
+    image_uri = "${module.ecr.url_firehose_cwlogs_transformer}:d6d6fe2"
+  }
 }
 
 module "step_functions" {

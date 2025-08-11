@@ -902,10 +902,10 @@ resource "aws_iam_role_policy_attachment" "cp_rds_proxy" {
 }
 
 /************************************************************
-Kinesis Firehose slack-metrics-audit-log
+Kinesis Firehose audit-log
 ************************************************************/
-resource "aws_iam_role" "firehose_slack_metrics_audit_log" {
-  name = "firehose-slack-metrics-audit-log-${var.env}"
+resource "aws_iam_role" "firehose_audit_log" {
+  name = "firehose-audit-log-${var.env}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -920,14 +920,14 @@ resource "aws_iam_role" "firehose_slack_metrics_audit_log" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "firehose_slack_metrics_audit_log" {
+resource "aws_iam_role_policy_attachment" "firehose_audit_log" {
   for_each = {
-    s3 = aws_iam_policy.s3_write.arn
+    s3     = aws_iam_policy.s3_write.arn
+    lambda = aws_iam_policy.lambda_invoke.arn
   }
-  role       = aws_iam_role.firehose_slack_metrics_audit_log.name
+  role       = aws_iam_role.firehose_audit_log.name
   policy_arn = each.value
 }
-
 
 /************************************************************
 CloudWatch Logs slack-metrics-audit-log
@@ -953,5 +953,60 @@ resource "aws_iam_role_policy_attachment" "logs_lambda_slack_metrics_api" {
     firehose = aws_iam_policy.firehose_write.arn
   }
   role       = aws_iam_role.logs_lambda_slack_metrics_api.name
+  policy_arn = each.value
+}
+
+/************************************************************
+Lambda firehose-cwlogs-transformer
+************************************************************/
+resource "aws_iam_role" "firehose_cwlogs_transformer" {
+  name = "firehose-cwlogs-transformer-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "firehose_cwlogs_transformer" {
+  for_each = {
+    cloudwatch = aws_iam_policy.cloud_watch_logs_write.arn
+  }
+  role       = aws_iam_role.firehose_cwlogs_transformer.name
+  policy_arn = each.value
+}
+
+/************************************************************
+Glue Crawler audit-log
+************************************************************/
+resource "aws_iam_role" "glue_crawler_audit_log" {
+  name = "glue-crawler-audit-log-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "glue.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "glue_crawler_audit_log" {
+  for_each = {
+    glue = "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole"
+    s3   = aws_iam_policy.s3_read_write.arn
+  }
+  role       = aws_iam_role.glue_crawler_audit_log.name
   policy_arn = each.value
 }

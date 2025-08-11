@@ -118,9 +118,9 @@ module "media_compressor" {
   }
 }
 
-module "slack_metrics_audit_log" {
+module "audit_log" {
   source = "terraform-aws-modules/s3-bucket/aws"
-  bucket = "cp-slack-metrics-audit-log-${var.env}"
+  bucket = "cp-audit-log-${var.env}"
   versioning = {
     enabled = true
   }
@@ -132,4 +132,36 @@ module "slack_metrics_audit_log" {
       bucket_key_enabled = true
     }
   }
+}
+
+module "athena_query_result" {
+  source = "terraform-aws-modules/s3-bucket/aws"
+  bucket = "cp-athena-query-result-${var.env}"
+  versioning = {
+    enabled = true
+  }
+  server_side_encryption_configuration = {
+    rule = {
+      apply_server_side_encryption_by_default = {
+        sse_algorithm = "AES256"
+      }
+      bucket_key_enabled = true
+    }
+  }
+  lifecycle_rule = [
+    {
+      id      = "current-version-expiration"
+      enabled = true
+      expiration = {
+        days = 30
+      }
+    },
+    {
+      id      = "noncurrent-version-expiration"
+      enabled = true
+      noncurrent_version_expiration = {
+        days = 7
+      }
+    }
+  ]
 }

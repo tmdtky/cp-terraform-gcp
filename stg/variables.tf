@@ -25,7 +25,7 @@ locals {
     data.aws_secretsmanager_secret_version.datadog_key.secret_string
   )
   datadog_site               = "ap1.datadoghq.com"
-  enable_datadog_integration = true
+  enable_datadog_integration = false
   allowed_power_user_account_ids = [
     "481665114601", // ゆうすけ
     "061039761612", // suzuki shinnosuke
@@ -57,6 +57,8 @@ locals {
     "195389696122", // asahi
     "440764891668", // けしを
     "022691690508", // kensuke
+    "230197689348", // TaKeDa
+    "297473909971", // taisuke
   ]
   // datadog course
   services = {

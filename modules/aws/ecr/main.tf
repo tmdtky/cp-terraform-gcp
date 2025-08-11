@@ -49,3 +49,8 @@ module "slack_metrics_lambda" {
   source = "../ecr_unit"
   name   = "slack-metrics-lambda-${var.env}"
 }
+
+module "firehose_cwlogs_transformer" {
+  source = "../ecr_unit"
+  name   = "firehose-cwlogs-transformer-${var.env}"
+}
