@@ -469,3 +469,13 @@ module "cognito" {
 #     end_time = "2025年8月5日 03:00（JST）"
 #   }
 # }
+
+module "firehose" {
+  source = "../modules/aws/firehose"
+  env    = local.env
+  slack_metrics_audit_log = {
+    destination_bucket_arn        = module.s3.arn_cp_audit_log_bucket
+    role_arn                      = module.iam_role.role_arn_firehose_audit_log
+    record_transformer_lambda_arn = module.lambda.arn_firehose_cwlogs_transformer
+  }
+}
