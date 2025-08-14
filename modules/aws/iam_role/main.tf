@@ -924,6 +924,7 @@ resource "aws_iam_role_policy_attachment" "firehose_audit_log" {
   for_each = {
     s3     = aws_iam_policy.s3_write.arn
     lambda = aws_iam_policy.lambda_invoke.arn
+    glue   = aws_iam_policy.glue_table_read.arn
   }
   role       = aws_iam_role.firehose_audit_log.name
   policy_arn = each.value

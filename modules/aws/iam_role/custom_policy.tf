@@ -465,3 +465,26 @@ resource "aws_iam_policy" "firehose_write" {
     ]
   })
 }
+
+/************************************************************
+Glue Table Read
+************************************************************/
+resource "aws_iam_policy" "glue_table_read" {
+  name = "glue-table-read-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "glue:GetTable",
+          "glue:GetTableVersion",
+          "glue:GetTableVersions",
+          "glue:GetTableVersionMetadata",
+          "glue:GetTableVersionMetadataWithPath"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
