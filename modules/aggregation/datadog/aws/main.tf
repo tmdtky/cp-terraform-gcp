@@ -53,6 +53,8 @@ module "ecs_fargate_task" {
     {
       name      = "cost-provider"
       image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-provider-${var.env}:${var.services["cost-provider"].image_tag}"
+      cpu       = 256
+      memory    = 512
       essential = true
       portMappings = [
         {
@@ -96,6 +98,8 @@ module "ecs_fargate_task" {
     {
       name      = "cost-aggregator"
       image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-aggregator-${var.env}:${var.services["cost-aggregator"].image_tag}"
+      cpu       = 256
+      memory    = 512
       essential = true
       portMappings = [
         {
