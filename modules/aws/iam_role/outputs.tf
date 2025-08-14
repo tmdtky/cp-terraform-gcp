@@ -82,3 +82,6 @@ output "role_arn_firehose_cwlogs_transformer" {
 output "role_arn_glue_crawler_audit_log" {
   value = aws_iam_role.glue_crawler_audit_log.arn
 }
+output "role_arn_logs_lambda_slack_metrics_api" {
+  value = aws_iam_role.logs_lambda_slack_metrics_api.arn
+}

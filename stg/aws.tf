@@ -479,3 +479,12 @@ module "firehose" {
     record_transformer_lambda_arn = module.lambda.arn_firehose_cwlogs_transformer
   }
 }
+
+module "cloudwatch_log_group" {
+  source = "../modules/aws/cloudwatch_log_group"
+  env    = local.env
+  lambda_slack_metrics_api = {
+    subscription_filter_iam_role_arn    = module.iam_role.role_arn_logs_lambda_slack_metrics_api
+    subscription_filter_destination_arn = module.firehose.arn_slack_metrics_audit_log
+  }
+}
