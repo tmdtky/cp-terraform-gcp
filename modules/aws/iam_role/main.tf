@@ -1006,7 +1006,6 @@ resource "aws_iam_role" "glue_crawler_audit_log" {
 resource "aws_iam_role_policy_attachment" "glue_crawler_audit_log" {
   for_each = {
     glue = "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole"
-    s3   = aws_iam_policy.s3_read_write.arn
   }
   role       = aws_iam_role.glue_crawler_audit_log.name
   policy_arn = each.value
