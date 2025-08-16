@@ -488,3 +488,20 @@ module "cloudwatch_log_group" {
     subscription_filter_destination_arn = module.firehose.arn_slack_metrics_audit_log
   }
 }
+
+module "glue" {
+  source                          = "../modules/aws/glue"
+  env                             = local.env
+  aws_account_id                  = local.account_id
+  iam_role_name_crawler_audit_log = module.iam_role.role_name_glue_crawler_audit_log
+}
+
+# import {
+#   to = aws_glue_catalog_database.tmp
+#   id = "043309350350:audit_log_stg"
+# }
+
+# import {
+#   to = aws_glue_crawler.tmp
+#   id = "audit-log-slack-metrics-stg"
+# }

@@ -85,3 +85,7 @@ output "role_arn_glue_crawler_audit_log" {
 output "role_arn_logs_lambda_slack_metrics_api" {
   value = aws_iam_role.logs_lambda_slack_metrics_api.arn
 }
+
+output "role_name_glue_crawler_audit_log" {
+  value = aws_iam_role.glue_crawler_audit_log.name
+}
