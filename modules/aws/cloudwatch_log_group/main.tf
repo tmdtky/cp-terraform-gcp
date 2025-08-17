@@ -5,7 +5,7 @@ resource "aws_cloudwatch_log_group" "lambda_slack_metrics_api" {
   skip_destroy      = false
 }
 
-resource "aws_cloudwatch_log_subscription_filter" "slack_metrics_audit_log" {
+resource "aws_cloudwatch_log_subscription_filter" "audit_log_slack_metrics" {
   name            = "audit-log"
   log_group_name  = aws_cloudwatch_log_group.lambda_slack_metrics_api.name
   filter_pattern  = "audit_log"

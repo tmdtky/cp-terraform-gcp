@@ -1,5 +1,5 @@
-resource "aws_kinesis_firehose_delivery_stream" "slack_metrics_audit_log" {
-  name           = "slack-metrics-audit-log-${var.env}"
+resource "aws_kinesis_firehose_delivery_stream" "audit_log_slack_metrics" {
+  name           = "audit-log-slack-metrics-${var.env}"
   region         = "ap-northeast-1"
   destination    = "extended_s3"
   destination_id = "destinationId-000000000001"
@@ -17,7 +17,7 @@ resource "aws_kinesis_firehose_delivery_stream" "slack_metrics_audit_log" {
     s3_backup_mode      = "Disabled"
     cloudwatch_logging_options {
       enabled         = true
-      log_group_name  = "/aws/kinesisfirehose/slack-metrics-audit-log-${var.env}"
+      log_group_name  = "/aws/kinesisfirehose/audit-log-slack-metrics-${var.env}"
       log_stream_name = "DestinationDelivery"
     }
     data_format_conversion_configuration {
