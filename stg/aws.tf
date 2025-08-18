@@ -496,12 +496,6 @@ module "glue" {
   iam_role_name_crawler_audit_log = module.iam_role.role_name_glue_crawler_audit_log
 }
 
-# import {
-#   to = aws_glue_catalog_database.tmp
-#   id = "043309350350:audit_log_stg"
-# }
-
-# import {
-#   to = aws_glue_crawler.tmp
-#   id = "audit-log-slack-metrics-stg"
-# }
+module "athena" {
+  source = "../modules/aws/athena"
+}
