@@ -498,4 +498,7 @@ module "glue" {
 
 module "athena" {
   source = "../modules/aws/athena"
+  primary = {
+    s3_bucket_url = module.s3.bucket_name_cp_athena_query_result
+  }
 }
