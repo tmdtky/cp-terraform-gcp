@@ -74,6 +74,10 @@ locals {
       image_tag = "4714cdc"
     }
   }
+  slack_team_id = "T088SK8B43U" // Cloud Pratica STGワークスペース
+  slack_channel_ids = {
+    ntf_alarm = "C09C4R1RAUQ"
+  }
 }
 
 data "aws_secretsmanager_secret_version" "datadog_key" {

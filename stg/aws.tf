@@ -504,3 +504,27 @@ module "athena" {
     s3_bucket_url = module.s3.bucket_name_cp_athena_query_result
   }
 }
+
+module "sns" {
+  source     = "../modules/aws/sns"
+  env        = local.env
+  account_id = local.account_id
+}
+
+// 旧AWS Chatbot
+module "amazon_q_chat" {
+  source                      = "../modules/aws/amazon_q_chat"
+  env                         = local.env
+  slack_team_id               = local.slack_team_id
+  iam_role_arn_amazon_q_slack = module.iam_role.role_arn_amazon_q_slack
+  ntf_alarm = {
+    slack_channel_id = local.slack_channel_ids.ntf_alarm
+    sns_topic_arns   = [module.sns.topic_arn_ntf_alarm]
+  }
+}
+
+module "cloudwatch_alarm" {
+  source                  = "../modules/aws/cloudwatch_alarm"
+  env                     = local.env
+  sns_topic_arn_ntf_alarm = module.sns.topic_arn_ntf_alarm
+}
