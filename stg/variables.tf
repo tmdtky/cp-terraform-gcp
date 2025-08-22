@@ -64,6 +64,7 @@ locals {
     "002334051806", // こばりょう
     "786193448834", // Yu Hasebe
     "321037115959", // kana
+    "712155057305", // Kazuki
   ]
   // datadog course
   services = {
