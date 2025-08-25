@@ -160,7 +160,7 @@ module "ecr" {
 
 module "acm_cloud_pratica_com_ap_northeast_1" {
   source      = "../modules/aws/acm_unit"
-  domain_name = "*.stg.cloud-pratica.com"
+  domain_name = "*.stg.${local.base_host}"
   providers = {
     aws = aws
   }
@@ -168,7 +168,7 @@ module "acm_cloud_pratica_com_ap_northeast_1" {
 
 module "acm_cloud_pratica_com_us_east_1" {
   source      = "../modules/aws/acm_unit"
-  domain_name = "*.stg.cloud-pratica.com"
+  domain_name = "*.stg.${local.base_host}"
   providers = {
     aws = aws.us_east_1
   }
@@ -226,7 +226,7 @@ module "ses" {
   source = "../modules/aws/ses"
   env    = local.env
   cloud_pratica = {
-    domain = "stg.cloud-pratica.com"
+    domain = "stg.${local.base_host}"
   }
 }
 
