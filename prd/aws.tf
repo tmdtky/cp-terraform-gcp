@@ -66,7 +66,9 @@ module "iam_role" {
   region     = local.region
   account_id = local.account_id
   // ReadOnlyAccessロールにアクセスできるアカウントID
-  allowed_read_only_account_ids = []
+  allowed_read_only_account_ids = [
+    "711387113550", // fukami shogo
+  ]
   // PowerUserAccessロールにアクセスできるアカウントID
   allowed_power_user_account_ids = []
   // AdministratorAccessロールにアクセスできるアカウントID
