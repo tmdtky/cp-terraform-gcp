@@ -39,6 +39,7 @@ resource "aws_route53_record" "ses_mail_txt" {
 }
 
 resource "aws_route53_record" "ses_dmarc_txt" {
+  count   = var.ses.enable ? 1 : 0
   zone_id = aws_route53_zone.zone.zone_id
   name    = "_dmarc"
   type    = "TXT"

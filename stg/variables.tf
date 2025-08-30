@@ -59,6 +59,12 @@ locals {
     "022691690508", // kensuke
     "230197689348", // TaKeDa
     "297473909971", // taisuke
+    "085366697960", // mizuki
+    "407927039303", // かじ
+    "002334051806", // こばりょう
+    "786193448834", // Yu Hasebe
+    "321037115959", // kana
+    "712155057305", // Kazuki
   ]
   // datadog course
   services = {
@@ -68,6 +74,10 @@ locals {
     cost-provider = {
       image_tag = "4714cdc"
     }
+  }
+  slack_team_id = "T088SK8B43U" // Cloud Pratica STGワークスペース
+  slack_channel_ids = {
+    ntf_alarm = "C09C4R1RAUQ"
   }
 }
 

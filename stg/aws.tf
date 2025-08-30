@@ -73,11 +73,11 @@ module "route_table" {
 }
 
 module "security_group" {
-  source                           = "../modules/aws/security_group"
-  env                              = local.env
-  vpc_id                           = module.vpc.id_cloud_pratica
-  private_subnet_cidr_blocks       = local.private_subnet_cidr_blocks
-  security_group_id_cp_k8s_cluster = module.eks.cp_cluster_security_group_id
+  source                     = "../modules/aws/security_group"
+  env                        = local.env
+  vpc_id                     = module.vpc.id_cloud_pratica
+  private_subnet_cidr_blocks = local.private_subnet_cidr_blocks
+  # security_group_id_cp_k8s_cluster = module.eks.cp_cluster_security_group_id
 }
 
 module "s3" {
@@ -160,7 +160,7 @@ module "ecr" {
 
 module "acm_cloud_pratica_com_ap_northeast_1" {
   source      = "../modules/aws/acm_unit"
-  domain_name = "*.stg.cloud-pratica.com"
+  domain_name = "*.stg.${local.base_host}"
   providers = {
     aws = aws
   }
@@ -168,7 +168,7 @@ module "acm_cloud_pratica_com_ap_northeast_1" {
 
 module "acm_cloud_pratica_com_us_east_1" {
   source      = "../modules/aws/acm_unit"
-  domain_name = "*.stg.cloud-pratica.com"
+  domain_name = "*.stg.${local.base_host}"
   providers = {
     aws = aws.us_east_1
   }
@@ -226,7 +226,7 @@ module "ses" {
   source = "../modules/aws/ses"
   env    = local.env
   cloud_pratica = {
-    domain = "stg.cloud-pratica.com"
+    domain = "stg.${local.base_host}"
   }
 }
 
@@ -318,61 +318,63 @@ module "ecs_task_definition" {
   }
 }
 
-module "eks" {
-  source             = "../modules/aws/eks"
-  env                = local.env
-  private_subnet_ids = local.private_subnet_ids
-  cloud_pratica = {
-    cluster_role_arn        = module.iam_role.role_arn_cp_k8s_cluster
-    node_role_arn           = module.iam_role.role_arn_cp_k8s_node
-    node_instance_type      = "t3.large"
-    node_capacity_type      = "SPOT"
-    node_desired_count      = 1
-    ebs_csi_driver_role_arn = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
-  }
-}
+# MEMO: コスト削減のため削除
+# module "eks" {
+#   source             = "../modules/aws/eks"
+#   env                = local.env
+#   private_subnet_ids = local.private_subnet_ids
+#   cloud_pratica = {
+#     cluster_role_arn        = module.iam_role.role_arn_cp_k8s_cluster
+#     node_role_arn           = module.iam_role.role_arn_cp_k8s_node
+#     node_instance_type      = "t3.large"
+#     node_capacity_type      = "SPOT"
+#     node_desired_count      = 1
+#     ebs_csi_driver_role_arn = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
+#   }
+# }
 
-module "eks_pod_identity" {
-  source       = "../modules/aws/eks_pod_identity_unit"
-  cluster_name = "cloud-pratica-${local.env}"
-  associations = [
-    {
-      namespace       = "app"
-      service_account = "db-migrator-sa"
-      role_arn        = module.iam_role.role_arn_cp_db_migrator
-    },
-    {
-      namespace       = "app"
-      service_account = "slack-metrics-sa"
-      role_arn        = module.iam_role.role_arn_cp_slack_metrics_backend
-    },
-    {
-      namespace       = "external-secrets"
-      service_account = "external-secrets-operator-sa"
-      role_arn        = module.iam_role.role_arn_cp_k8s_eso
-    },
-    {
-      namespace       = "kube-system"
-      service_account = "alb-controller-sa"
-      role_arn        = module.iam_role.role_arn_cp_k8s_alb_controller
-    },
-    {
-      namespace       = "argocd"
-      service_account = "argocd-image-updater-sa"
-      role_arn        = module.iam_role.role_arn_cp_argocd_image_updater
-    },
-    {
-      namespace       = "monitoring"
-      service_account = "log-transfer-sa"
-      role_arn        = module.iam_role.role_arn_cp_k8s_log_transfer
-    },
-    {
-      namespace       = "kube-system"
-      service_account = "ebs-csi-driver-sa"
-      role_arn        = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
-    },
-  ]
-}
+# MEMO: コスト削減のため削除
+# module "eks_pod_identity" {
+#   source       = "../modules/aws/eks_pod_identity_unit"
+#   cluster_name = "cloud-pratica-${local.env}"
+#   associations = [
+#     {
+#       namespace       = "app"
+#       service_account = "db-migrator-sa"
+#       role_arn        = module.iam_role.role_arn_cp_db_migrator
+#     },
+#     {
+#       namespace       = "app"
+#       service_account = "slack-metrics-sa"
+#       role_arn        = module.iam_role.role_arn_cp_slack_metrics_backend
+#     },
+#     {
+#       namespace       = "external-secrets"
+#       service_account = "external-secrets-operator-sa"
+#       role_arn        = module.iam_role.role_arn_cp_k8s_eso
+#     },
+#     {
+#       namespace       = "kube-system"
+#       service_account = "alb-controller-sa"
+#       role_arn        = module.iam_role.role_arn_cp_k8s_alb_controller
+#     },
+#     {
+#       namespace       = "argocd"
+#       service_account = "argocd-image-updater-sa"
+#       role_arn        = module.iam_role.role_arn_cp_argocd_image_updater
+#     },
+#     {
+#       namespace       = "monitoring"
+#       service_account = "log-transfer-sa"
+#       role_arn        = module.iam_role.role_arn_cp_k8s_log_transfer
+#     },
+#     {
+#       namespace       = "kube-system"
+#       service_account = "ebs-csi-driver-sa"
+#       role_arn        = module.iam_role.role_arn_cp_k8s_ebs_csi_driver
+#     },
+#   ]
+# }
 
 module "lambda" {
   source                             = "../modules/aws/lambda"
@@ -485,6 +487,44 @@ module "cloudwatch_log_group" {
   env    = local.env
   lambda_slack_metrics_api = {
     subscription_filter_iam_role_arn    = module.iam_role.role_arn_logs_lambda_slack_metrics_api
-    subscription_filter_destination_arn = module.firehose.arn_slack_metrics_audit_log
+    subscription_filter_destination_arn = module.firehose.arn_audit_log_slack_metrics
   }
+}
+
+module "glue" {
+  source                          = "../modules/aws/glue"
+  env                             = local.env
+  aws_account_id                  = local.account_id
+  iam_role_name_crawler_audit_log = module.iam_role.role_name_glue_crawler_audit_log
+}
+
+module "athena" {
+  source = "../modules/aws/athena"
+  primary = {
+    s3_bucket_url = module.s3.bucket_name_cp_athena_query_result
+  }
+}
+
+module "sns" {
+  source     = "../modules/aws/sns"
+  env        = local.env
+  account_id = local.account_id
+}
+
+// 旧AWS Chatbot
+module "amazon_q_chat" {
+  source                      = "../modules/aws/amazon_q_chat"
+  env                         = local.env
+  slack_team_id               = local.slack_team_id
+  iam_role_arn_amazon_q_slack = module.iam_role.role_arn_amazon_q_slack
+  ntf_alarm = {
+    slack_channel_id = local.slack_channel_ids.ntf_alarm
+    sns_topic_arns   = [module.sns.topic_arn_ntf_alarm]
+  }
+}
+
+module "cloudwatch_alarm" {
+  source                  = "../modules/aws/cloudwatch_alarm"
+  env                     = local.env
+  sns_topic_arn_ntf_alarm = module.sns.topic_arn_ntf_alarm
 }

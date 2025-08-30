@@ -13,3 +13,7 @@ output "domain_name_kirara" {
 output "arn_cp_audit_log_bucket" {
   value = module.audit_log.s3_bucket_arn
 }
+
+output "bucket_name_cp_athena_query_result" {
+  value = module.athena_query_result.s3_bucket_id
+}

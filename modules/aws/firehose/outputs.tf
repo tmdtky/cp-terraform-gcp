@@ -1,3 +1,3 @@
-output "arn_slack_metrics_audit_log" {
-  value = aws_kinesis_firehose_delivery_stream.slack_metrics_audit_log.arn
+output "arn_audit_log_slack_metrics" {
+  value = aws_kinesis_firehose_delivery_stream.audit_log_slack_metrics.arn
 }

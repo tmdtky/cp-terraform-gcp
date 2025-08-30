@@ -1006,8 +1006,27 @@ resource "aws_iam_role" "glue_crawler_audit_log" {
 resource "aws_iam_role_policy_attachment" "glue_crawler_audit_log" {
   for_each = {
     glue = "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole"
-    s3   = aws_iam_policy.s3_read_write.arn
+    s3   = aws_iam_policy.s3_read.arn
   }
   role       = aws_iam_role.glue_crawler_audit_log.name
   policy_arn = each.value
+}
+
+/************************************************************
+Amazon Q でSlack連携をする際のチャンネルロール
+************************************************************/
+resource "aws_iam_role" "amazon_q_slack" {
+  name = "amazon-q-slack-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "q.amazonaws.com"
+        }
+      }
+    ]
+  })
 }

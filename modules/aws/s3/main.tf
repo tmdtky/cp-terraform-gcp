@@ -1,6 +1,7 @@
 module "cp_config" {
-  source = "terraform-aws-modules/s3-bucket/aws"
-  bucket = "cp-config-${var.env}"
+  source  = "terraform-aws-modules/s3-bucket/aws"
+  version = "5.7.0"
+  bucket  = "cp-config-${var.env}"
   versioning = {
     enabled = true
   }
@@ -15,8 +16,9 @@ module "cp_config" {
 }
 
 module "cp_slack_metrics" {
-  source = "terraform-aws-modules/s3-bucket/aws"
-  bucket = "cp-slack-metrics-${var.env}"
+  source  = "terraform-aws-modules/s3-bucket/aws"
+  version = "5.7.0"
+  bucket  = "cp-slack-metrics-${var.env}"
   versioning = {
     enabled = true
   }
@@ -67,8 +69,9 @@ resource "aws_s3_bucket_policy" "slack_metrics" {
 }
 
 module "cp_kirara" {
-  source = "terraform-aws-modules/s3-bucket/aws"
-  bucket = "cp-kirara-${var.env}"
+  source  = "terraform-aws-modules/s3-bucket/aws"
+  version = "5.7.0"
+  bucket  = "cp-kirara-${var.env}"
   versioning = {
     enabled = true
   }
@@ -106,8 +109,9 @@ resource "aws_s3_bucket_policy" "kirara" {
 }
 
 module "media_compressor" {
-  source = "terraform-aws-modules/s3-bucket/aws"
-  bucket = "cp-media-compressor-${var.env}"
+  source  = "terraform-aws-modules/s3-bucket/aws"
+  version = "5.7.0"
+  bucket  = "cp-media-compressor-${var.env}"
   server_side_encryption_configuration = {
     rule = {
       apply_server_side_encryption_by_default = {
@@ -135,8 +139,9 @@ module "audit_log" {
 }
 
 module "athena_query_result" {
-  source = "terraform-aws-modules/s3-bucket/aws"
-  bucket = "cp-athena-query-result-${var.env}"
+  source  = "terraform-aws-modules/s3-bucket/aws"
+  version = "5.7.0"
+  bucket  = "cp-athena-query-result-${var.env}"
   versioning = {
     enabled = true
   }
