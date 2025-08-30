@@ -22,8 +22,8 @@ module "ecs_fargate_task" {
   family                   = "cost-app-${var.env}"
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
-  cpu                      = "256"
-  memory                   = "512"
+  cpu                      = "512"
+  memory                   = "1024"
   execution_role = {
     arn = aws_iam_role.ecs_task_execution_role.arn
   }
@@ -34,12 +34,16 @@ module "ecs_fargate_task" {
     {
       name      = "datadog-dogstatsd-app",
       image     = "ghcr.io/datadog/apps-dogstatsd:main",
+      cpu       = 64
+      memory    = 128
       essential = true,
     },
     ### FireLens Log Router ###
     {
       name      = "cost-service-log-router"
       image     = "public.ecr.aws/aws-observability/aws-for-fluent-bit:latest"
+      cpu       = 64
+      memory    = 128
       essential = true
       firelensConfiguration = {
         type = "fluentbit"
@@ -53,8 +57,8 @@ module "ecs_fargate_task" {
     {
       name      = "cost-provider"
       image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-provider-${var.env}:${var.services["cost-provider"].image_tag}"
-      cpu       = 256
-      memory    = 512
+      cpu       = 128
+      memory    = 256
       essential = true
       portMappings = [
         {
@@ -98,8 +102,8 @@ module "ecs_fargate_task" {
     {
       name      = "cost-aggregator"
       image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-aggregator-${var.env}:${var.services["cost-aggregator"].image_tag}"
-      cpu       = 256
-      memory    = 512
+      cpu       = 128
+      memory    = 256
       essential = true
       portMappings = [
         {
