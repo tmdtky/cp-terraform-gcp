@@ -127,7 +127,7 @@ module "ses" {
   source = "../modules/aws/ses"
   env    = local.env
   cloud_pratica = {
-    domain = "cloud-pratica.com"
+    domain = local.base_host
   }
 }
 
@@ -150,7 +150,7 @@ module "parameter_store" {
 
 module "acm_cloud_pratica_com_ap_northeast_1" {
   source      = "../modules/aws/acm_unit"
-  domain_name = "*.cloud-pratica.com"
+  domain_name = "*.${local.base_host}"
   providers = {
     aws = aws
   }
@@ -158,7 +158,7 @@ module "acm_cloud_pratica_com_ap_northeast_1" {
 
 module "acm_cloud_pratica_com_us_east_1" {
   source      = "../modules/aws/acm_unit"
-  domain_name = "*.cloud-pratica.com"
+  domain_name = "*.${local.base_host}"
   providers = {
     aws = aws.us_east_1
   }

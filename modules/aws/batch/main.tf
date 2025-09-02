@@ -44,21 +44,6 @@ resource "aws_batch_job_queue" "slack_metrics" {
     order               = 2
     compute_environment = aws_batch_compute_environment.fargate.arn
   }
-
-  job_state_time_limit_action {
-    reason           = "MISCONFIGURATION:COMPUTE_ENVIRONMENT_MAX_RESOURCE"
-    state            = "RUNNABLE"
-    max_time_seconds = 600
-    action           = "CANCEL"
-  }
-
-  job_state_time_limit_action {
-    reason           = "MISCONFIGURATION:JOB_RESOURCE_REQUIREMENT"
-    state            = "RUNNABLE"
-    max_time_seconds = 600
-    action           = "CANCEL"
-  }
-
   job_state_time_limit_action {
     reason           = "CAPACITY:INSUFFICIENT_INSTANCE_CAPACITY"
     state            = "RUNNABLE"
