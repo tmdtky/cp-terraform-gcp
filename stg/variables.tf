@@ -66,6 +66,7 @@ locals {
     "321037115959", // kana
     "712155057305", // Kazuki
     "111959084407", // skipeverylunch
+    "555199228026", // ippei
   ]
   // datadog course
   services = {
