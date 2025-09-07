@@ -241,7 +241,8 @@ resource "aws_iam_policy" "cloud_watch_logs_write" {
         Action = [
           "logs:CreateLogGroup",
           "logs:CreateLogStream",
-        "logs:PutLogEvents"]
+          "logs:PutLogEvents"
+        ]
         Resource = "*"
       }
     ]
