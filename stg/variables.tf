@@ -68,6 +68,7 @@ locals {
     "111959084407", // skipeverylunch
     "555199228026", // ippei
     "387917827997", // たん
+    "217777497568", // Naoki
   ]
   // datadog course
   services = {
