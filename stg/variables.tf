@@ -70,6 +70,7 @@ locals {
     "387917827997", // たん
     "217777497568", // Naoki
     "322609035005", // ryo yamaguchi
+    "699482882653", // So
   ]
   // datadog course
   services = {
