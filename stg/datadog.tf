@@ -13,6 +13,13 @@ module "datadog_aws" {
   cost_api_host = "cost-api.${local.base_host}"
   services      = local.services
 }
+
+module "datadog_monitor" {
+  source = "../modules/aggregation/datadog/monitor"
+
+  env          = local.env
+  service_name = "cost-provider"
+}
 */
 
 module "datadog_monitor" {
