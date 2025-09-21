@@ -14,3 +14,10 @@ module "datadog_aws" {
   services      = local.services
 }
 */
+
+module "datadog_monitor" {
+  source = "../modules/aggregation/datadog/monitor"
+
+  env          = local.env
+  service_name = "cost-provider"
+}
