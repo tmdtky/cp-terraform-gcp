@@ -22,8 +22,8 @@ module "ecs_fargate_task" {
   family                   = "cost-app-${var.env}"
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
-  cpu                      = "256"
-  memory                   = "512"
+  cpu                      = "512"
+  memory                   = "1024"
   execution_role = {
     arn = aws_iam_role.ecs_task_execution_role.arn
   }
@@ -34,17 +34,16 @@ module "ecs_fargate_task" {
     {
       name      = "datadog-dogstatsd-app",
       image     = "ghcr.io/datadog/apps-dogstatsd:main",
-      essential = true,
-    },
-    {
-      name      = "datadog-apm-app",
-      image     = "ghcr.io/datadog/apps-tracegen:main",
+      cpu       = 64
+      memory    = 128
       essential = true,
     },
     ### FireLens Log Router ###
     {
       name      = "cost-service-log-router"
       image     = "public.ecr.aws/aws-observability/aws-for-fluent-bit:latest"
+      cpu       = 64
+      memory    = 128
       essential = true
       firelensConfiguration = {
         type = "fluentbit"
@@ -57,7 +56,9 @@ module "ecs_fargate_task" {
     },
     {
       name      = "cost-provider"
-      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-provider-stg:${var.services["cost-provider"].image_tag}"
+      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-provider-${var.env}:${var.services["cost-provider"].image_tag}"
+      cpu       = 128
+      memory    = 256
       essential = true
       portMappings = [
         {
@@ -91,7 +92,7 @@ module "ecs_fargate_task" {
           Host           = "http-intake.logs.ap1.datadoghq.com"
           dd_service     = "cost-provider"
           dd_source      = "ecs"
-          dd_tags        = "env:${var.env}"
+          dd_tags        = "service:cost-provider,env:${var.env},version:0.0.5"
           dd_message_key = "msg"
           TLS            = "on"
           provider       = "ecs"
@@ -100,7 +101,9 @@ module "ecs_fargate_task" {
     },
     {
       name      = "cost-aggregator"
-      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-aggregator-stg:${var.services["cost-aggregator"].image_tag}"
+      image     = "${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/cost-aggregator-${var.env}:${var.services["cost-aggregator"].image_tag}"
+      cpu       = 128
+      memory    = 256
       essential = true
       portMappings = [
         {
@@ -122,7 +125,7 @@ module "ecs_fargate_task" {
           Host           = "http-intake.logs.ap1.datadoghq.com"
           dd_service     = "cost-aggregator"
           dd_source      = "ecs"
-          dd_tags        = "env:${var.env}"
+          dd_tags        = "service:cost-aggregator,env:${var.env},version:0.0.5"
           dd_message_key = "msg"
           TLS            = "on"
           provider       = "ecs"
@@ -198,7 +201,7 @@ resource "aws_iam_role_policy" "cost_backend_inline_policy" {
 
 
 data "aws_ecs_cluster" "cloud_pratica_backend_stg" {
-  cluster_name = "cloud-pratica-backend-stg"
+  cluster_name = "cloud-pratica-backend-${var.env}"
 }
 
 # ECS Service
@@ -251,12 +254,12 @@ data "aws_security_group" "slack_metrics" {
 
 module "ecr_cost_aggregator" {
   source = "../../../aws/ecr_unit"
-  name   = "cost-aggregator-stg"
+  name   = "cost-aggregator-${var.env}"
 }
 
 module "ecr_cost_provider" {
   source = "../../../aws/ecr_unit"
-  name   = "cost-provider-stg"
+  name   = "cost-provider-${var.env}"
 }
 
 resource "null_resource" "push_images" {
@@ -271,8 +274,8 @@ resource "null_resource" "push_images" {
   provisioner "local-exec" {
     command = <<EOT
       aws ecr get-login-password --region ${var.region} \
-        | docker login --username AWS --password-stdin ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-stg
-      docker push ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-stg:${each.value.image_tag}
+        | docker login --username AWS --password-stdin ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-${var.env}
+      docker push ${var.account_id}.dkr.ecr.${var.region}.amazonaws.com/${each.key}-${var.env}:${each.value.image_tag}
     EOT
   }
 }
