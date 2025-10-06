@@ -73,6 +73,7 @@ locals {
     "699482882653", // So
     "925774240033", // tama
     "484433281973", // Kazuya Yoshimura
+    "556683673674", // yanyu
   ]
   // datadog course
   services = {
