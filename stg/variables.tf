@@ -72,6 +72,8 @@ locals {
     "564706812498", // Ryuta
     "602951638830", // sawada
     "175076060465", // kosuke
+    "871826697066", // くま
+    "436637926125", // harayu
   ]
   // datadog course
   services = {
