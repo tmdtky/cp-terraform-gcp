@@ -100,7 +100,7 @@ module "secrets_manager" {
   enable_argocd_github_oidc        = true
   enable_grafana_github_oidc       = true
   enable_db_slack_metrics          = false
-  enable_datadog                   = true
+  enable_datadog_keys              = true
 }
 
 module "parameter_store" {

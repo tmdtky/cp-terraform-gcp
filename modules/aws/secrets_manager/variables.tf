@@ -15,7 +15,7 @@ variable "enable_db_slack_metrics" {
   type    = bool
   default = false
 }
-variable "enable_datadog" {
+variable "enable_datadog_keys" {
   type    = bool
   default = false
 }

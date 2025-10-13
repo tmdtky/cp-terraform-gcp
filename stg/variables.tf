@@ -20,12 +20,7 @@ locals {
   ]
   // MEMO: Amplifyはコンソール管理の方が生産性が高いため、ローカル変数で参照する
   amplify_domain_name_slack_metrics = "develop.dwgwmqyenb7d6.amplifyapp.com"
-  // retrieve from secret manager
-  datadog_key = jsondecode(
-    data.aws_secretsmanager_secret_version.datadog_key.secret_string
-  )
-  datadog_site               = "ap1.datadoghq.com"
-  enable_datadog_integration = false
+  enable_datadog_integration        = false
   allowed_power_user_account_ids = [
     "481665114601", // ゆうすけ
     "061039761612", // suzuki shinnosuke
@@ -91,10 +86,15 @@ locals {
   slack_channel_ids = {
     ntf_alarm = "C09C4R1RAUQ"
   }
+  // retrieve from secret manager
+  datadog_keys = jsondecode(
+    data.aws_secretsmanager_secret_version.datadog_keys.secret_string
+  )
+  datadog_site = "ap1.datadoghq.com"
 }
 
-data "aws_secretsmanager_secret_version" "datadog_key" {
-  secret_id = "datadog-stg"
+data "aws_secretsmanager_secret_version" "datadog_keys" {
+  secret_id = "datadog-keys-${local.env}"
 }
 
 /************************************************************
