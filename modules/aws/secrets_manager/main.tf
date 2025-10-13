@@ -27,3 +27,9 @@ resource "aws_secretsmanager_secret" "db_slack_metrics" {
   name        = "db-slack-metrics-${var.env}"
   description = "DB credentials for Slack Metrics"
 }
+
+resource "aws_secretsmanager_secret" "datadog" {
+  count       = var.enable_datadog ? 1 : 0
+  name        = "datadog-${var.env}"
+  description = "Datadog credentials for Integration"
+}
