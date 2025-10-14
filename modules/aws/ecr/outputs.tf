@@ -28,3 +28,9 @@ output "url_slack_metrics_lambda" {
 output "url_firehose_cwlogs_transformer" {
   value = module.firehose_cwlogs_transformer.repository_url
 }
+output "url_cost_aggregator" {
+  value = module.ecr_cost_aggregator.repository_url
+}
+output "url_cost_provider" {
+  value = module.ecr_cost_provider.repository_url
+}

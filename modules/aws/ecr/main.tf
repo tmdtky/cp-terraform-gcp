@@ -50,7 +50,19 @@ module "slack_metrics_lambda" {
   name   = "slack-metrics-lambda-${var.env}"
 }
 
+// MEMO: AWS 道場コースの監査ログ基盤で使用
 module "firehose_cwlogs_transformer" {
   source = "../ecr_unit"
   name   = "firehose-cwlogs-transformer-${var.env}"
+}
+
+// MEMO: Datadogコースで使用
+module "ecr_cost_aggregator" {
+  source = "../ecr_unit"
+  name   = "cost-aggregator-${var.env}"
+}
+
+module "ecr_cost_provider" {
+  source = "../ecr_unit"
+  name   = "cost-provider-${var.env}"
 }
