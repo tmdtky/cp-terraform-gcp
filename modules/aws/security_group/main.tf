@@ -175,3 +175,27 @@ resource "aws_security_group" "cp_rds_proxy" {
   egress = local.default_egress
   vpc_id = var.vpc_id
 }
+
+resource "aws_security_group" "cost_api" {
+  name = "cp-cost-api-${var.env}"
+  tags = {
+    "Name" = "cp-cost-api-${var.env}"
+  }
+  ingress = [
+    {
+      description      = ""
+      cidr_blocks      = []
+      from_port        = 8080
+      to_port          = 8080
+      ipv6_cidr_blocks = []
+      prefix_list_ids  = []
+      protocol         = "tcp"
+      security_groups = [
+        aws_security_group.alb_cp.id,
+      ]
+      self = false
+    },
+  ]
+  egress = local.default_egress
+  vpc_id = var.vpc_id
+}
