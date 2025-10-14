@@ -568,56 +568,6 @@ resource "aws_iam_role_policy_attachment" "cp_k8s_ebs_csi_driver" {
 }
 
 /************************************************************
-Datadog Integration
-************************************************************/
-module "datadog_integration" {
-  count      = var.enable_datadog_integration ? 1 : 0
-  source     = "../datadog_integration"
-  account_id = var.account_id
-}
-
-data "aws_iam_policy_document" "datadog_aws_integration_assume_role" {
-  count = var.enable_datadog_integration ? 1 : 0
-  statement {
-    actions = ["sts:AssumeRole"]
-    principals {
-      type        = "AWS"
-      identifiers = ["arn:aws:iam::${local.datadog_aws_account_id}:root"]
-    }
-    condition {
-      test     = "StringEquals"
-      variable = "sts:ExternalId"
-      values = [
-        module.datadog_integration[0].datadog_integration_role_external_id
-      ]
-    }
-  }
-}
-
-resource "aws_iam_policy" "datadog_aws_integration" {
-  count  = var.enable_datadog_integration ? 1 : 0
-  name   = "DatadogAWSIntegrationPolicy"
-  policy = file("${path.module}/files/datadog_aws_integration_policy.json")
-}
-
-resource "aws_iam_role" "datadog_aws_integration" {
-  count              = var.enable_datadog_integration ? 1 : 0
-  name               = "DatadogIntegrationRole"
-  description        = "Role for Datadog AWS Integration"
-  assume_role_policy = data.aws_iam_policy_document.datadog_aws_integration_assume_role[0].json
-}
-
-resource "aws_iam_role_policy_attachment" "datadog_aws_integration" {
-  for_each = var.enable_datadog_integration ? {
-    custom         = aws_iam_policy.datadog_aws_integration[0].arn,
-    security_audit = "arn:aws:iam::aws:policy/SecurityAudit"
-  } : {}
-
-  role       = aws_iam_role.datadog_aws_integration[0].name
-  policy_arn = each.value
-}
-
-/************************************************************
 Step Functions practice
 ************************************************************/
 resource "aws_iam_role" "step_functions_practice" {
@@ -1029,4 +979,43 @@ resource "aws_iam_role" "amazon_q_slack" {
       }
     ]
   })
+}
+
+/************************************************************
+Datadog AWS Integration
+************************************************************/
+data "aws_iam_policy_document" "datadog_aws_integration_assume_role" {
+  statement {
+    actions = ["sts:AssumeRole"]
+    principals {
+      type = "AWS"
+      # Datadog社のAWSアカウントID(JP)
+      identifiers = ["arn:aws:iam::417141415827:root"]
+    }
+    dynamic "condition" {
+      for_each = var.datadog_aws_integration_external_id != null ? [1] : []
+      content {
+        test     = "StringEquals"
+        variable = "sts:ExternalId"
+        values = [
+          var.datadog_aws_integration_external_id
+        ]
+      }
+    }
+  }
+}
+
+resource "aws_iam_role" "datadog_aws_integration" {
+  name               = "DatadogIntegrationRole"
+  description        = "Role for Datadog AWS Integration"
+  assume_role_policy = data.aws_iam_policy_document.datadog_aws_integration_assume_role.json
+}
+
+resource "aws_iam_role_policy_attachment" "datadog_aws_integration" {
+  for_each = {
+    custom         = aws_iam_policy.datadog_aws_integration.arn
+    security_audit = "arn:aws:iam::aws:policy/SecurityAudit"
+  }
+  role       = aws_iam_role.datadog_aws_integration.name
+  policy_arn = each.value
 }

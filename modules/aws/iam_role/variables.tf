@@ -19,9 +19,10 @@ variable "allowed_administrator_account_ids" {
 variable "oidc_github_actions_arn" {
   type = string
 }
-variable "enable_datadog_integration" {
-  type    = bool
-  default = false
+
+variable "datadog_aws_integration_external_id" {
+  type    = string
+  default = null
 }
 
 locals {

@@ -22,9 +22,40 @@ module "datadog_monitor" {
 }
 */
 
-module "datadog_monitor" {
-  source = "../modules/aggregation/datadog/monitor"
+# module "datadog_monitor" {
+#   source = "../modules/aggregation/datadog/monitor"
 
-  env          = local.env
-  service_name = "cost-provider"
+#   env          = local.env
+#   service_name = "cost-provider"
+# }
+
+
+resource "datadog_integration_aws_account" "datadog_integration" {
+  account_tags   = []
+  aws_account_id = "043309350350"
+  aws_partition  = "aws"
+  aws_regions {
+    include_all = true
+  }
+  auth_config {
+    aws_auth_config_role {
+      role_name = "DatadogIntegrationRole"
+    }
+  }
+  resources_config {
+    cloud_security_posture_management_collection = true
+    extended_collection                          = true
+  }
+  traces_config {
+    xray_services {
+    }
+  }
+  logs_config {
+    lambda_forwarder {
+    }
+  }
+  metrics_config {
+    namespace_filters {
+    }
+  }
 }
