@@ -1019,3 +1019,30 @@ resource "aws_iam_role_policy_attachment" "datadog_aws_integration" {
   role       = aws_iam_role.datadog_aws_integration.name
   policy_arn = each.value
 }
+
+/************************************************************
+Datadogコースで使用する cost-api用のロール
+************************************************************/
+resource "aws_iam_role" "cost_api" {
+  name = "cost-api-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "ecs-tasks.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "cost_api" {
+  for_each = {
+    cost_and_usage = aws_iam_policy.read_cost_and_usage.arn
+  }
+  role       = aws_iam_role.cost_api.name
+  policy_arn = each.value
+}

@@ -92,3 +92,6 @@ output "role_name_glue_crawler_audit_log" {
 output "role_arn_amazon_q_slack" {
   value = aws_iam_role.amazon_q_slack.arn
 }
+output "role_arn_cost_api" {
+  value = aws_iam_role.cost_api.arn
+}
