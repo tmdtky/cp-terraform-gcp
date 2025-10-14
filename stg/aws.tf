@@ -133,8 +133,9 @@ module "iam_role" {
     "711387113550", // fukami shogo
   ]
   // Github Actions OIDC Provider
-  oidc_github_actions_arn             = module.oidc_github_actions.github_actions_arn
-  datadog_aws_integration_external_id = module.datadog_aws_integrations.external_id
+  oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
+  // MEMO: コスト削減のため削除しておく
+  # datadog_aws_integration_external_id = module.datadog_aws_integration.external_id
 }
 
 module "ec2" {

@@ -29,7 +29,7 @@ module "datadog_monitor" {
 #   service_name = "cost-provider"
 # }
 
-module "datadog_aws_integrations" {
-  source         = "../modules/datadog/aws_integrations"
-  aws_account_id = local.account_id
-}
+# module "datadog_aws_integration" {
+#   source         = "../modules/datadog/aws_integration"
+#   aws_account_id = local.account_id
+# }
