@@ -135,7 +135,7 @@ module "iam_role" {
   // Github Actions OIDC Provider
   oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
   // MEMO: コスト削減のため削除しておく
-  # datadog_aws_integration_external_id = module.datadog_aws_integration.external_id
+  datadog_aws_integration_external_id = module.datadog_aws_integration.external_id
 }
 
 module "ec2" {
@@ -177,7 +177,6 @@ module "acm_cloud_pratica_com_us_east_1" {
 
 module "rds_cp" {
   source                              = "../modules/aws/rds_unit"
-  env                                 = local.env
   identifier                          = "cloud-pratica-${local.env}"
   db_name                             = "slack_metrics"
   family                              = "postgres16"
@@ -202,6 +201,14 @@ module "ecs" {
     target_group_arn       = module.target_group.arn_slack_metrics_api
     security_group_ids     = [module.security_group.id_slack_metrics_backend]
     subnet_ids             = local.private_subnet_ids
+  }
+  // MEMO: Datadogコースで使用
+  cost_api = {
+    task_definition   = "arn:aws:ecs:ap-northeast-1:043309350350:task-definition/cost-api-stg:3"
+    capacity_provider = "FARGATE_SPOT"
+    # target_group_arn       = module.target_group.arn_cost_api
+    security_group_ids = [module.security_group.id_cost_api]
+    subnet_ids         = local.private_subnet_ids
   }
 }
 
