@@ -1,6 +1,3 @@
-variable "env" {
-  type = string
-}
 variable "subnet_group_name" {
   type        = string
   description = "DBサブネットグループ名"
