@@ -38,6 +38,16 @@ module "route53_cloud_pratica_com" {
       type   = "CNAME"
       ttl    = "300"
     },
+    // Datadogコースで使用
+    {
+      name = local.cost_api_host
+      type = "A"
+      alias = {
+        zone_id                = module.alb.zone_id_ap_northeast_1
+        name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
+        evaluate_target_health = true
+      }
+    }
   ]
   ses = {
     enable      = true
@@ -204,9 +214,9 @@ module "ecs" {
   }
   // MEMO: Datadogコースで使用
   cost_api = {
-    task_definition   = "arn:aws:ecs:ap-northeast-1:043309350350:task-definition/cost-api-stg:3"
-    capacity_provider = "FARGATE_SPOT"
-    # target_group_arn       = module.target_group.arn_cost_api
+    task_definition    = "arn:aws:ecs:ap-northeast-1:043309350350:task-definition/cost-api-stg:16"
+    capacity_provider  = "FARGATE_SPOT"
+    target_group_arn   = module.target_group.arn_cost_api
     security_group_ids = [module.security_group.id_cost_api]
     subnet_ids         = local.private_subnet_ids
   }
