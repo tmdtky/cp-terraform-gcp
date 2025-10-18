@@ -151,6 +151,33 @@ resource "aws_scheduler_schedule" "scale_in_ecs_service_slack_metrics_api" {
   }
 }
 
+// MEMO: Datadogコースで使用
+resource "aws_scheduler_schedule" "scale_in_ecs_service_cost_api" {
+  group_name                   = aws_scheduler_schedule_group.cost_cutter.name
+  name                         = "scale-in-ecs-service-cost-api-${var.env}"
+  description                  = "ECSサービス cost-api のタスク数を毎日深夜2時に0にする。"
+  schedule_expression          = "cron(0 2 * * ? *)"
+  schedule_expression_timezone = "Asia/Tokyo"
+  state                        = var.cost_cutter.enable ? "ENABLED" : "DISABLED"
+  flexible_time_window {
+    mode = "OFF"
+  }
+  target {
+    arn = "arn:aws:scheduler:::aws-sdk:ecs:updateService"
+    input = jsonencode({
+      Cluster      = var.cost_cutter.ecs_cluster_arn_cloud_pratica_backend
+      DesiredCount = 0
+      Service      = "cost-api-${var.env}"
+    })
+    role_arn = var.cost_cutter.iam_role_arn
+    retry_policy {
+      maximum_event_age_in_seconds = 3600 # 1 hour
+      maximum_retry_attempts       = 3
+    }
+  }
+}
+
+
 /************************************************************
 Slack Metrics by AWS Batch
 ************************************************************/
