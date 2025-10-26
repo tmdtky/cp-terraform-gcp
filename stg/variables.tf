@@ -76,6 +76,7 @@ locals {
     "871826697066", // くま
     "436637926125", // harayu
     "343935324672", // 歩兵
+    "743987183363", // Tomoya Ashida
   ]
   // datadog course
   services = {

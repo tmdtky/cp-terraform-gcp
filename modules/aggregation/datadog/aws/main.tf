@@ -40,8 +40,8 @@ module "ecs_fargate_task" {
     },
     ### FireLens Log Router ###
     {
-      name      = "cost-service-log-router"
-      image     = "public.ecr.aws/aws-observability/aws-for-fluent-bit:latest"
+      name      = "log-router"
+      image     = "public.ecr.aws/aws-observability/aws-for-fluent-bit:stable"
       cpu       = 64
       memory    = 128
       essential = true
