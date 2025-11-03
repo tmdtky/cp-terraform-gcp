@@ -31,32 +31,51 @@ resource "aws_iam_role_policy_attachment" "read_only" {
 /************************************************************
 IAMスイッチロール PowerUserAccess
 ************************************************************/
+locals {
+  // メンバーが増えるとサイズオーバーになるため、allowed_power_user_account_idsを50個ずつに分割
+  power_user_account_ids_chunks = chunklist(local.allowed_power_user_account_ids, 50)
+  // チャンクごとにインデックスを付与（0ベース）
+  power_user_roles = {
+    for idx, chunk in local.power_user_account_ids_chunks : idx => chunk
+  }
+}
+
 resource "aws_iam_role" "power_user" {
-  name = "power-user-${var.env}"
-  assume_role_policy = jsonencode(
-    {
-      "Version" : "2012-10-17",
-      "Statement" : [
-        {
-          "Effect" : "Allow",
-          "Principal" : {
-            "AWS" : [
-              for account_id in local.allowed_power_user_account_ids : "arn:aws:iam::${account_id}:root"
-            ]
-          },
-          "Action" : "sts:AssumeRole",
+  for_each = local.power_user_roles
+  name     = each.key > 0 ? "power-user-${var.env}-${each.key}" : "power-user-${var.env}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          AWS = [
+            for account_id in each.value : "arn:aws:iam::${account_id}:root"
+          ]
         }
-      ]
+      }
+    ]
   })
 }
 
 resource "aws_iam_role_policy_attachment" "power_user" {
-  for_each = {
-    power_user = "arn:aws:iam::aws:policy/PowerUserAccess"
-    read_iam   = aws_iam_policy.iam_read.arn
-  }
-  role       = aws_iam_role.power_user.name
-  policy_arn = each.value
+  for_each = merge(
+    {
+      for role_key in keys(aws_iam_role.power_user) : "power-user-${role_key}" => {
+        role_key   = role_key
+        policy_arn = "arn:aws:iam::aws:policy/PowerUserAccess"
+      }
+    },
+    {
+      for role_key in keys(aws_iam_role.power_user) : "read-iam-${role_key}" => {
+        role_key   = role_key
+        policy_arn = aws_iam_policy.iam_read.arn
+      }
+    }
+  )
+  role       = aws_iam_role.power_user[each.value.role_key].name
+  policy_arn = each.value.policy_arn
 }
 
 /************************************************************
