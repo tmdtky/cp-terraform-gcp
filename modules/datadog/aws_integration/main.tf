@@ -27,11 +27,3 @@ resource "datadog_integration_aws_account" "datadog_integration" {
     }
   }
 }
-
-terraform {
-  required_providers {
-    datadog = {
-      source = "DataDog/datadog"
-    }
-  }
-}
