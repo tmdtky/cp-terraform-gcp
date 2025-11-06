@@ -1,3 +1,44 @@
+resource "datadog_monitor" "cost_provider_server_latency" {
+  name                = "[cost-provider-${var.env}] server-latency"
+  type                = "query alert"
+  include_tags        = false
+  on_missing_data     = "default"
+  require_full_window = false
+  monitor_thresholds {
+    critical = 0.5
+    warning  = 0.3
+  }
+  priority = 2
+  query    = <<EOT
+avg(last_5m):p95:trace.grpc.client{peer.service:cost-provider, env:${var.env}} > 0.5
+EOT
+  message  = <<EOT
+🚨 gRPCサーバのレイテンシが増加しています。
+ただちに[APMのビュー](${var.apm_view_url_cost_provider})を確認してください！
+EOT
+}
+
+resource "datadog_monitor" "cost_provider_server_error" {
+  name                   = "[cost-provider-${var.env}] server-error"
+  type                   = "log alert"
+  enable_logs_sample     = true
+  groupby_simple_monitor = false
+  include_tags           = false
+  on_missing_data        = "default"
+  require_full_window    = false
+  monitor_thresholds {
+    critical = 5
+  }
+  priority = 2
+  query    = <<EOT
+logs("@env:${var.env} @service:cost-provider @level:ERROR").index("*").rollup("count").last("5m") > 5
+EOT
+  message  = <<EOT
+🚨ERRORレベルのログが増加しています。 
+ただちに、「View in Log Explorer」より調査をしてください！
+EOT
+}
+
 resource "datadog_monitor" "cost_provider_server_availability_short_burn_rate" {
   name                = "[cost-provider-${var.env}] server-availability-short-burn-rate"
   type                = "slo alert"
