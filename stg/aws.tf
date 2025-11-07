@@ -145,7 +145,7 @@ module "iam_role" {
   // Github Actions OIDC Provider
   oidc_github_actions_arn = module.oidc_github_actions.github_actions_arn
   // MEMO: コスト削減のため削除しておく
-  # datadog_aws_integration_external_id = module.datadog_aws_integration.external_id
+  datadog_aws_integration_external_id = module.datadog_aws_integration.external_id
 }
 
 module "ec2" {
