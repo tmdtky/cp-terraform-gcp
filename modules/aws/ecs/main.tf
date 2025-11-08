@@ -152,6 +152,8 @@ resource "aws_ecs_service" "cost_api" {
     ignore_changes = [
       # MEMO: コスト削減で落とすタイミングがあるため
       desired_count,
+      # MEMO: マネジメントコンソールからタスク定義のリビジョンを更新するため
+      task_definition,
     ]
   }
 }
