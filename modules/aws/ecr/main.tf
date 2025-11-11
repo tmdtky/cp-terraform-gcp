@@ -66,3 +66,8 @@ module "ecr_cost_provider" {
   source = "../ecr_unit"
   name   = "cost-provider-${var.env}"
 }
+
+module "ecr_slack_metrics_datadog" {
+  source = "../ecr_unit"
+  name   = "slack-metrics-datadog-${var.env}"
+}
