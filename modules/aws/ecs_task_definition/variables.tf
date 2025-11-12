@@ -4,6 +4,7 @@ Common
 variable "env" {}
 variable "ecs_task_execution_role_arn" {}
 variable "secrets_manager_arn_db_main_instance" {}
+variable "secrets_manager_arn_datadog_keys" {}
 variable "arn_cp_config_bucket" {}
 variable "ecs_task_specs" {
   type = object({
@@ -27,6 +28,10 @@ variable "ecs_task_specs" {
       cpu    = number
       memory = number
     })
+    cost_api = object({
+      cpu    = number
+      memory = number
+    })
   })
 }
 
@@ -37,6 +42,8 @@ variable "ecr_url_slack_metrics" {}
 variable "ecr_url_db_migrator" {}
 variable "ecr_url_practice_ecs_calculate" {}
 variable "ecr_url_media_compressor_compress_video" {}
+variable "ecr_url_cost_aggregator" {}
+variable "ecr_url_cost_provider" {}
 
 /************************************************************
 ECS Task Role
@@ -45,3 +52,4 @@ variable "ecs_task_role_arn_slack_metrics" {}
 variable "ecs_task_role_arn_db_migrator" {}
 variable "ecs_task_role_arn_practice_ecs_calculate" {}
 variable "ecs_task_role_arn_media_compressor_compress_video" {}
+variable "ecs_task_role_arn_cost_api" {}
