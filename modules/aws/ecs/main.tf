@@ -57,6 +57,8 @@ resource "aws_ecs_service" "slack_metrics_api" {
     ignore_changes = [
       # MEMO: コスト削減で落とすタイミングがあるため
       desired_count,
+      # MEMO: ecspressoからタスク定義のリビジョンを更新するため
+      task_definition,
     ]
   }
 }
