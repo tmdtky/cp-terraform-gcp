@@ -68,6 +68,7 @@ module "ecr_cost_provider" {
 }
 
 module "ecr_slack_metrics_datadog" {
-  source = "../ecr_unit"
-  name   = "slack-metrics-datadog-${var.env}"
+  source               = "../ecr_unit"
+  name                 = "slack-metrics-datadog-${var.env}"
+  image_tag_mutability = "MUTABLE" // MEMO: Debugしやすいようにするため
 }
