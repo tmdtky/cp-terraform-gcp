@@ -89,6 +89,7 @@ locals {
     "560088568964", // kuri
     "527248152772", // ssenoo
     "006176030441", // Ryu
+    "311603531675", // rkadowaki
   ]
   // datadog course
   services = {
