@@ -1031,10 +1031,11 @@ resource "aws_iam_role" "datadog_aws_integration" {
 }
 
 resource "aws_iam_role_policy_attachment" "datadog_aws_integration" {
-  for_each = {
+  // MEMO: セキュリティを高めるため、external_idがnullの場合はポリシーの紐付けを解除（ロールは作成される）
+  for_each = var.datadog_aws_integration_external_id != null ? {
     custom         = aws_iam_policy.datadog_aws_integration.arn
     security_audit = "arn:aws:iam::aws:policy/SecurityAudit"
-  }
+  } : {}
   role       = aws_iam_role.datadog_aws_integration.name
   policy_arn = each.value
 }
