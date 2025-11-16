@@ -96,6 +96,7 @@ locals {
     "673586849692", // げん
     "947685297978", // potesen
     "331221168704", // meimei
+    "039781381824", // Kennosuke
   ]
   // datadog course
   services = {
