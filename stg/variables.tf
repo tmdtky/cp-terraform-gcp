@@ -98,6 +98,7 @@ locals {
     "331221168704", // meimei
     "039781381824", // Kennosuke
     "488639172203", // sekime
+    "911950667005", // nagata-kohki
   ]
   // datadog course
   services = {
