@@ -110,6 +110,7 @@ locals {
     "659312686336", // 加藤
     "914788356389", // ShunSakakida
     "706004250667", // ssk
+    "207372969623", // Kou
   ]
   // datadog course
   services = {
