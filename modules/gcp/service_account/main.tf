@@ -6,3 +6,12 @@ module "slack_metrics" {
     "roles/secretmanager.secretAccessor",
   ]
 }
+
+module "db_migrator" {
+  source     = "../service_account_unit"
+  project    = var.project
+  account_id = "db-migrator-${var.env}"
+  roles = [
+    "roles/secretmanager.secretAccessor",
+  ]
+}
