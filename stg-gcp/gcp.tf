@@ -24,6 +24,6 @@ module "service_account" {
 }
 
 # import {
-#   to = google_compute_subnetwork.tmp
-#   id = "projects/cp-main-stg/regions/asia-northeast1/subnetworks/tokyo-1-stg"
+#   to = google_sql_database_instance.tmp
+#   id = "projects/cp-main-stg/instances/cloud-pratica-stg"
 # }
