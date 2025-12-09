@@ -4,7 +4,6 @@ resource "google_sql_database_instance" "cloud_pratica" {
   database_version    = "POSTGRES_17"
   deletion_protection = true
   instance_type       = "CLOUD_SQL_INSTANCE"
-  maintenance_version = "POSTGRES_17_7.R20251004.01_19"
   region              = "asia-northeast1"
 
   settings {
@@ -37,26 +36,16 @@ resource "google_sql_database_instance" "cloud_pratica" {
       name  = "cloudsql.iam_authentication"
       value = "on"
     }
-    insights_config {
-      query_insights_enabled  = false
-      query_plans_per_minute  = 0
-      query_string_length     = 0
-      record_application_tags = false
-      record_client_address   = false
-    }
     ip_configuration {
       allocated_ip_range                            = null
       enable_private_path_for_google_cloud_services = false
       ipv4_enabled                                  = true
-      private_network                               = "projects/cp-main-stg/global/networks/cloud-pratica-stg"
+      private_network                               = var.vpc_id
       server_ca_mode                                = "GOOGLE_MANAGED_INTERNAL_CA"
     }
-    location_preference {
-      zone = "asia-northeast1-b"
-    }
     maintenance_window {
-      day          = 0
-      hour         = 0
+      day          = null
+      hour         = null
       update_track = "canary"
     }
     password_validation_policy {

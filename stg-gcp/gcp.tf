@@ -23,6 +23,13 @@ module "service_account" {
   project = local.project
 }
 
+module "cloud_sql" {
+  source  = "../modules/gcp/cloud_sql"
+  env     = local.env
+  project = local.project
+  vpc_id  = module.vpc.id_cloud_pratica
+}
+
 # import {
 #   to = google_sql_database_instance.tmp
 #   id = "projects/cp-main-stg/instances/cloud-pratica-stg"
