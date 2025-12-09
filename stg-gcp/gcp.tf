@@ -30,7 +30,16 @@ module "cloud_sql" {
   vpc_id  = module.vpc.id_cloud_pratica
 }
 
+module "cloud_run" {
+  source  = "../modules/gcp/cloud_run"
+  env     = local.env
+  project = local.project
+  slack_metrics_api = {
+    image_uri = "asia-northeast1-docker.pkg.dev/cp-main-stg/cloud-pratica-stg/slack-metrics@sha256:0026d14eba4acf1c700748e73152d763a82afece81151a267817d75974fbd7d4"
+  }
+}
+
 # import {
-#   to = google_sql_database_instance.tmp
-#   id = "projects/cp-main-stg/instances/cloud-pratica-stg"
+#   to = google_cloud_run_service.tmp
+#   id = "locations/asia-northeast1/namespaces/cp-main-stg/services/slack-metrics-api-stg"
 # }
