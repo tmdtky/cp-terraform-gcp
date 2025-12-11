@@ -13,7 +13,7 @@ resource "google_compute_target_https_proxy" "cp_https" {
   project = var.project
   // MEMO: 自動生成される名前は変更できない
   name             = "cloud-pratica-${var.env}-target-proxy"
-  certificate_map  = null
+  certificate_map  = var.cloud_pratica.certificate_map_link
   ssl_certificates = [google_compute_managed_ssl_certificate.default.self_link]
   url_map          = google_compute_url_map.cloud_pratica.self_link
 }
