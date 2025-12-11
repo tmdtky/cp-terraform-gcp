@@ -1,3 +1,3 @@
-output "email_slack_metrics" {
-  value = module.slack_metrics.email
+output "email_slack_metrics_backend" {
+  value = module.slack_metrics_backend.email
 }

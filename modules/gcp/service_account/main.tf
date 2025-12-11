@@ -1,7 +1,7 @@
-module "slack_metrics" {
+module "slack_metrics_backend" {
   source     = "../service_account_unit"
   project    = var.project
-  account_id = "slack-metrics-${var.env}"
+  account_id = "slack-metrics-backend-${var.env}"
   roles = [
     "roles/secretmanager.secretAccessor",
   ]

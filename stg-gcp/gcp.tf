@@ -39,7 +39,44 @@ module "cloud_run" {
   }
 }
 
+module "gclb" {
+  source         = "../modules/gcp/gclb"
+  env            = local.env
+  project        = local.project
+  default_domain = "gcp-stg.cloud-pratica.com"
+}
+
 # import {
 #   to = google_cloud_run_service.tmp
 #   id = "locations/asia-northeast1/namespaces/cp-main-stg/services/slack-metrics-api-stg"
+# }
+
+# import {
+#   to = google_compute_global_forwarding_rule.tmp
+#   id = "projects/cp-main-stg/global/forwardingRules/cloud-pratica-stg-forwarding-rule"
+# }
+
+# import {
+#   to = google_compute_target_https_proxy.cp_https
+#   id = "projects/cp-main-stg/global/targetHttpsProxies/cloud-pratica-stg-target-proxy-2"
+# }
+
+# import {
+#   to = google_compute_url_map.tmp
+#   id = "projects/cp-main-stg/global/urlMaps/cloud-pratica-stg"
+# }
+
+# import {
+#   to = google_compute_backend_service.tmp
+#   id = "projects/cp-main-stg/global/backendServices/slack-metrics-api"
+# }
+
+# import {
+#   to = google_compute_region_network_endpoint_group.tmp
+#   id = "projects/cp-main-stg/regions/asia-northeast1/networkEndpointGroups/slack-metrics-api-stg"
+# }
+
+# import {
+#   to = google_compute_managed_ssl_certificate.tmp
+#   id = "projects/cp-main-stg/global/sslCertificates/default"
 # }
