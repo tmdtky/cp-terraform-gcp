@@ -46,6 +46,13 @@ module "gclb" {
   default_domain = "gcp-stg.cloud-pratica.com"
 }
 
+module "certificate_manager_gcp" {
+  source  = "../modules/gcp/certificate_manager_unit"
+  project = local.project
+  name    = "gcp-stg-cloud-pratica-com-global"
+  domain  = "*.gcp-stg.cloud-pratica.com"
+}
+
 # import {
 #   to = google_cloud_run_service.tmp
 #   id = "locations/asia-northeast1/namespaces/cp-main-stg/services/slack-metrics-api-stg"
@@ -79,4 +86,9 @@ module "gclb" {
 # import {
 #   to = google_compute_managed_ssl_certificate.tmp
 #   id = "projects/cp-main-stg/global/sslCertificates/default"
+# }
+
+# import {
+#   to = google_certificate_manager_certificate.default
+#   id = "projects/cp-main-stg/locations/global/certificates/gcp-stg-cloud-pratica-com-global"
 # }
