@@ -39,21 +39,21 @@ module "cloud_sql" {
 #   }
 # }
 
-module "gclb" {
-  source         = "../modules/gcp/gclb"
-  env            = local.env
-  project        = local.project
-  default_domain = "gcp-stg.cloud-pratica.com"
-  cloud_pratica = {
-    certificate_map_link = module.certificate_map_cp.link
-  }
-}
+# module "gclb" {
+#   source         = "../modules/gcp/gclb"
+#   env            = local.env
+#   project        = local.project
+#   default_domain = local.gcp_base_host
+#   cloud_pratica = {
+#     certificate_map_link = module.certificate_map_cp.link
+#   }
+# }
 
 module "certificate_manager_gcp" {
   source  = "../modules/gcp/certificate_manager_unit"
   project = local.project
-  name    = "gcp-stg-cloud-pratica-com-global"
-  domain  = "*.gcp-stg.cloud-pratica.com"
+  name    = local.cm_name_for_gcp_base_host
+  domain  = "*.${local.gcp_base_host}"
 }
 
 module "certificate_map_cp" {
@@ -62,19 +62,9 @@ module "certificate_map_cp" {
   name    = "cloud-pratica-${local.env}"
   entries = [
     {
-      name           = "gcp-stg-cloud-pratica-com-global"
-      hostname       = "*.gcp-stg.cloud-pratica.com"
+      name           = local.cm_name_for_gcp_base_host
+      hostname       = "*.${local.gcp_base_host}"
       certificate_id = module.certificate_manager_gcp.id
     }
   ]
 }
-
-# import {
-#   to = google_certificate_manager_certificate_map.main
-#   id = "projects/cp-main-stg/locations/global/certificateMaps/cloud-pratica-stg"
-# }
-
-# import {
-#   to = google_certificate_manager_certificate_map_entry.main
-#   id = "projects/cp-main-stg/locations/global/certificateMaps/cloud-pratica-stg/certificateMapEntries/gcp-stg-cloud-pratica-com-global"
-# }
