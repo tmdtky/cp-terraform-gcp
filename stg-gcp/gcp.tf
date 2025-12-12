@@ -39,15 +39,15 @@ module "cloud_sql" {
 #   }
 # }
 
-# module "gclb" {
-#   source         = "../modules/gcp/gclb"
-#   env            = local.env
-#   project        = local.project
-#   default_domain = local.gcp_base_host
-#   cloud_pratica = {
-#     certificate_map_link = module.certificate_map_cp.link
-#   }
-# }
+module "gclb" {
+  source         = "../modules/gcp/gclb"
+  env            = local.env
+  project        = local.project
+  default_domain = local.gcp_base_host
+  cloud_pratica = {
+    certificate_map_link = module.certificate_map_cp.link
+  }
+}
 
 module "certificate_manager_gcp" {
   source  = "../modules/gcp/certificate_manager_unit"
