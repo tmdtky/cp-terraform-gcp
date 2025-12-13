@@ -5,7 +5,7 @@ resource "aws_sqs_queue" "slack_metrics" {
   visibility_timeout_seconds = 1800 // 30 minutes
   redrive_policy = jsonencode({
     deadLetterTargetArn = aws_sqs_queue.slack_metrics_dlq.arn
-    maxReceiveCount     = 10
+    maxReceiveCount     = 3
   })
 }
 
