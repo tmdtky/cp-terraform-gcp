@@ -49,8 +49,12 @@ module "cloud_run" {
   slack_metrics = {
     image_tag = "049d2d5"
   }
+  db_migrator = {
+    image_tag = "60103d3"
+  }
   service_account_emails = {
     slack_metrics_backend = module.service_account.email_slack_metrics_backend
+    db_migrator           = module.service_account.email_db_migrator
   }
 }
 

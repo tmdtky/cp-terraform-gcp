@@ -1,6 +1,3 @@
-variable "project" {}
-variable "env" {}
-
 resource "google_secret_manager_secret" "db_cloud_pratica_host" {
   project   = var.project
   secret_id = "db-cloud-pratica-host-${var.env}"

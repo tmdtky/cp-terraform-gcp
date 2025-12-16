@@ -8,10 +8,15 @@ resource "google_cloud_run_service" "slack_metrics_api" {
       annotations = {
         "autoscaling.knative.dev/maxScale"      = "20"
         "run.googleapis.com/client-name"        = "cloud-console"
-        "run.googleapis.com/cloudsql-instances" = "${var.project}:asia-northeast1:cloud-pratica-${var.env}"
-        "run.googleapis.com/network-interfaces" = "[{\"network\":\"cloud-pratica-stg\",\"subnetwork\":\"tokyo-1-stg\"}]"
-        "run.googleapis.com/startup-cpu-boost"  = "true"
-        "run.googleapis.com/vpc-access-egress"  = "private-ranges-only"
+        "run.googleapis.com/cloudsql-instances" = local.cloud_sql_instance
+        "run.googleapis.com/network-interfaces" = jsonencode([
+          {
+            network    = local.vpc
+            subnetwork = local.subnet
+          }
+        ])
+        "run.googleapis.com/startup-cpu-boost" = "true"
+        "run.googleapis.com/vpc-access-egress" = "private-ranges-only"
       }
     }
     spec {
@@ -19,10 +24,8 @@ resource "google_cloud_run_service" "slack_metrics_api" {
       container_concurrency = 50
       timeout_seconds       = 30
       containers {
-        args    = []
-        command = []
-        image   = "asia-northeast1-docker.pkg.dev/${var.project}/cloud-pratica-${var.env}/slack-metrics:${var.slack_metrics.image_tag}"
-        name    = "api"
+        name  = "api"
+        image = "${local.artifact_registry_url}/slack-metrics:${var.slack_metrics.image_tag}"
         env {
           name  = "API_ENABLE_LOG_EXCLUSION"
           value = "true"
@@ -75,21 +78,98 @@ resource "google_cloud_run_service" "slack_metrics_api" {
         ports {
           container_port = 8080
           name           = "http1"
-          protocol       = null
         }
         resources {
           limits = {
             cpu    = "1000m"
             memory = "256Mi"
           }
-          requests = {}
         }
       }
     }
   }
-  # lifecycle {
-  #   ignore_changes = [
-  #     template[0].spec[0].containers[0].image,
-  #   ]
-  # }
+  lifecycle {
+    ignore_changes = [
+      template[0].spec[0].containers[0].image,
+    ]
+  }
+}
+
+resource "google_cloud_run_v2_job" "db_migrator" {
+  project  = var.project
+  name     = "db-migrator-${var.env}"
+  client   = "cloud-console"
+  location = "asia-northeast1"
+  template {
+    parallelism = 1
+    task_count  = 1
+    template {
+      max_retries     = 3
+      service_account = var.service_account_emails.db_migrator
+      timeout         = "600s"
+      containers {
+        name  = "app"
+        image = "${local.artifact_registry_url}/db-migrator:${var.db_migrator.image_tag}"
+        env {
+          name  = "SSL_MODE"
+          value = "require"
+        }
+        env {
+          name = "DB_PASSWORD"
+          value_source {
+            secret_key_ref {
+              secret  = "db-db-migrator-password-${var.env}"
+              version = "latest"
+            }
+          }
+        }
+        env {
+          name = "DB_HOST"
+          value_source {
+            secret_key_ref {
+              secret  = "db-cloud-pratica-host-${var.env}"
+              version = "latest"
+            }
+          }
+        }
+        env {
+          name = "DB_USER"
+          value_source {
+            secret_key_ref {
+              secret  = "db-db-migrator-user-${var.env}"
+              version = "latest"
+            }
+          }
+        }
+        resources {
+          limits = {
+            cpu    = "1000m"
+            memory = "512Mi"
+          }
+        }
+        volume_mounts {
+          mount_path = "/cloudsql"
+          name       = "cloudsql"
+        }
+      }
+      volumes {
+        name = "cloudsql"
+        cloud_sql_instance {
+          instances = [local.cloud_sql_instance]
+        }
+      }
+      vpc_access {
+        egress = "PRIVATE_RANGES_ONLY"
+        network_interfaces {
+          network    = local.vpc
+          subnetwork = local.subnet
+        }
+      }
+    }
+  }
+  lifecycle {
+    ignore_changes = [
+      template[0].template[0].containers[0].image,
+    ]
+  }
 }
