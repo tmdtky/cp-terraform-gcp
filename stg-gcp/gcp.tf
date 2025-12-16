@@ -42,14 +42,17 @@ module "cloud_sql" {
   vpc_id  = module.vpc.id_cloud_pratica
 }
 
-# module "cloud_run" {
-#   source  = "../modules/gcp/cloud_run"
-#   env     = local.env
-#   project = local.project
-#   slack_metrics_api = {
-#     image_uri = "asia-northeast1-docker.pkg.dev/cp-main-stg/cloud-pratica-stg/slack-metrics@sha256:0026d14eba4acf1c700748e73152d763a82afece81151a267817d75974fbd7d4"
-#   }
-# }
+module "cloud_run" {
+  source  = "../modules/gcp/cloud_run"
+  env     = local.env
+  project = local.project
+  slack_metrics = {
+    image_tag = "049d2d5"
+  }
+  service_account_emails = {
+    slack_metrics_backend = module.service_account.email_slack_metrics_backend
+  }
+}
 
 module "gclb" {
   source         = "../modules/gcp/gclb"

@@ -1,11 +1,3 @@
-variable "env" {}
-variable "project" {}
-variable "slack_metrics_api" {
-  type = object({
-    image_uri = string
-  })
-}
-
 resource "google_cloud_run_service" "slack_metrics_api" {
   project                    = var.project
   name                       = "slack-metrics-api-${var.env}"
@@ -23,13 +15,13 @@ resource "google_cloud_run_service" "slack_metrics_api" {
       }
     }
     spec {
+      service_account_name  = var.service_account_emails.slack_metrics_backend
       container_concurrency = 50
-      service_account_name  = "slack-metrics-stg@cp-main-stg.iam.gserviceaccount.com"
       timeout_seconds       = 30
       containers {
         args    = []
         command = []
-        image   = "asia-northeast1-docker.pkg.dev/cp-main-stg/cloud-pratica-stg/slack-metrics@sha256:0026d14eba4acf1c700748e73152d763a82afece81151a267817d75974fbd7d4"
+        image   = "asia-northeast1-docker.pkg.dev/${var.project}/cloud-pratica-${var.env}/slack-metrics:${var.slack_metrics.image_tag}"
         name    = "api"
         env {
           name  = "API_ENABLE_LOG_EXCLUSION"
@@ -40,15 +32,24 @@ resource "google_cloud_run_service" "slack_metrics_api" {
           value = "/app/config/config.toml.tmpl"
         }
         env {
-          name  = "POSTGRES_MAIN_DB_NAME"
-          value = "postgres"
+          name  = "POSTGRES_MAIN_SSL_MODE"
+          value = "require"
         }
         env {
           name = "POSTGRES_MAIN_HOST"
           value_from {
             secret_key_ref {
               key  = "latest"
-              name = "db-main-host-${var.env}"
+              name = "db-cloud-pratica-host-${var.env}"
+            }
+          }
+        }
+        env {
+          name = "POSTGRES_MAIN_USER"
+          value_from {
+            secret_key_ref {
+              key  = "latest"
+              name = "db-slack-metrics-user-${var.env}"
             }
           }
         }
@@ -57,13 +58,9 @@ resource "google_cloud_run_service" "slack_metrics_api" {
           value_from {
             secret_key_ref {
               key  = "latest"
-              name = "db-main-postgres-password-${var.env}"
+              name = "db-slack-metrics-password-${var.env}"
             }
           }
-        }
-        env {
-          name  = "POSTGRES_MAIN_SSL_MODE"
-          value = "require"
         }
         liveness_probe {
           failure_threshold     = 3
@@ -90,4 +87,9 @@ resource "google_cloud_run_service" "slack_metrics_api" {
       }
     }
   }
+  # lifecycle {
+  #   ignore_changes = [
+  #     template[0].spec[0].containers[0].image,
+  #   ]
+  # }
 }
