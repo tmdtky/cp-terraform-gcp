@@ -7,7 +7,7 @@ resource "google_sql_database_instance" "cloud_pratica" {
   region              = "asia-northeast1"
 
   settings {
-    activation_policy            = "NEVER"
+    activation_policy            = "ALWAYS"
     availability_type            = "ZONAL"
     connector_enforcement        = "NOT_REQUIRED"
     deletion_protection_enabled  = true
