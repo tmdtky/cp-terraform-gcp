@@ -4,6 +4,18 @@ module "vpc" {
   env     = local.env
 }
 
+module "firewall_rule" {
+  source               = "../modules/gcp/firewall_rule"
+  env                  = local.env
+  project              = local.project
+  vpc_id_cloud_pratica = module.vpc.id_cloud_pratica
+  cloud_sql_ip_range   = local.cloud_sql_ip_range
+  service_accounts = {
+    slack_metrics_backend = module.service_account.email_slack_metrics_backend
+    db_migrator           = module.service_account.email_db_migrator
+  }
+}
+
 module "subnet" {
   source  = "../modules/gcp/subnet"
   project = local.project
