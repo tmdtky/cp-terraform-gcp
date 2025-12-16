@@ -80,3 +80,9 @@ module "certificate_map_cp" {
     }
   ]
 }
+
+module "secret_manager" {
+  source  = "../modules/gcp/secret_manager"
+  project = local.project
+  env     = local.env
+}
