@@ -93,3 +93,17 @@ module "secret_manager" {
   project = local.project
   env     = local.env
 }
+
+module "cloud_dns_gcp_base_host" {
+  source   = "../modules/gcp/cloud_dns_unit"
+  project  = local.project
+  name     = "gcp-stg-cloud-pratica-com"
+  dns_name = local.gcp_base_host
+  record_sets = [
+    {
+      name   = "sm-api"
+      type   = "A"
+      values = [module.gclb.ip_cloud_pratica]
+    }
+  ]
+}
