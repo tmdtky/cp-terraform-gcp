@@ -116,6 +116,7 @@ locals {
     "880405169549", // yukitada
     "572929969386", // kazu
     "914337380772", // Ippei Shimizu
+    "628475585207", // kishi
   ]
   // datadog course
   services = {
