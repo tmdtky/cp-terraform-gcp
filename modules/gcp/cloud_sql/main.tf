@@ -7,7 +7,7 @@ resource "google_sql_database_instance" "cloud_pratica" {
   region              = "asia-northeast1"
 
   settings {
-    activation_policy            = "ALWAYS"
+    activation_policy            = "NEVER"
     availability_type            = "ZONAL"
     connector_enforcement        = "NOT_REQUIRED"
     deletion_protection_enabled  = true
@@ -19,6 +19,7 @@ resource "google_sql_database_instance" "cloud_pratica" {
     enable_dataplex_integration  = false
     enable_google_ml_integration = false
     pricing_plan                 = "PER_USE"
+    retain_backups_on_delete     = true
     tier                         = "db-f1-micro"
     backup_configuration {
       binary_log_enabled             = false
@@ -32,6 +33,10 @@ resource "google_sql_database_instance" "cloud_pratica" {
         retention_unit   = "COUNT"
       }
     }
+    final_backup_config {
+      enabled        = true
+      retention_days = 30
+    }
     database_flags {
       name  = "cloudsql.iam_authentication"
       value = "on"
@@ -39,7 +44,7 @@ resource "google_sql_database_instance" "cloud_pratica" {
     ip_configuration {
       allocated_ip_range                            = null
       enable_private_path_for_google_cloud_services = false
-      ipv4_enabled                                  = true
+      ipv4_enabled                                  = false
       private_network                               = var.vpc_id
       server_ca_mode                                = "GOOGLE_MANAGED_INTERNAL_CA"
     }

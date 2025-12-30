@@ -4,7 +4,7 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = "~> 5.0" // 5.0 以上 6.0 未満 を許容
+      version = "~> 7.0" // 7.0 以上 8.0 未満 を許容
     }
   }
 }
