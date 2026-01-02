@@ -119,6 +119,7 @@ locals {
     "628475585207", // kishi
     "982592308529", // Rina
     "066255738895", // yusa
+    "216571348316", // hide
   ]
   // datadog course
   services = {
