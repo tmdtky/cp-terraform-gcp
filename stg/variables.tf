@@ -122,6 +122,7 @@ locals {
     "216571348316", // hide
     "780136995917", // kohei hamaji
     "837368659288", // Makoto Okada
+    "407928722132", // はー
   ]
   // datadog course
   services = {
