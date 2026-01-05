@@ -3,23 +3,23 @@ resource "aws_security_group" "alb_cp" {
   tags = {
     "Name" = "cp-alb-${var.env}"
   }
-  ingress = [
-    {
-      description = ""
-      cidr_blocks = [
-        "0.0.0.0/0",
-      ]
-      from_port        = 443
-      ipv6_cidr_blocks = []
-      prefix_list_ids  = []
-      protocol         = "tcp"
-      security_groups  = []
-      self             = false
-      to_port          = 443
-    },
-  ]
-  egress = local.default_egress
   vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "alb_cp" {
+  for_each = toset(["0.0.0.0/0"])
+
+  security_group_id = aws_security_group.alb_cp.id
+  cidr_ipv4         = each.value
+  from_port         = 443
+  to_port           = 443
+  ip_protocol       = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "alb_cp" {
+  security_group_id = aws_security_group.alb_cp.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 resource "aws_security_group" "slack_metrics_backend" {
@@ -27,23 +27,23 @@ resource "aws_security_group" "slack_metrics_backend" {
   tags = {
     "Name" = "cp-slack-metrics-backend-${var.env}"
   }
-  ingress = [
-    {
-      description      = ""
-      cidr_blocks      = []
-      from_port        = 8080
-      to_port          = 8080
-      ipv6_cidr_blocks = []
-      prefix_list_ids  = []
-      protocol         = "tcp"
-      security_groups = [
-        aws_security_group.alb_cp.id,
-      ]
-      self = false
-    },
-  ]
-  egress = local.default_egress
   vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "slack_metrics_backend" {
+  for_each = toset([aws_security_group.alb_cp.id])
+
+  security_group_id            = aws_security_group.slack_metrics_backend.id
+  referenced_security_group_id = each.value
+  from_port                    = 8080
+  to_port                      = 8080
+  ip_protocol                  = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "slack_metrics_backend" {
+  security_group_id = aws_security_group.slack_metrics_backend.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 resource "aws_security_group" "db_migrator" {
@@ -51,9 +51,13 @@ resource "aws_security_group" "db_migrator" {
   tags = {
     "Name" = "cp-db-migrator-${var.env}"
   }
-  ingress = []
-  egress  = local.default_egress
-  vpc_id  = var.vpc_id
+  vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_egress_rule" "db_migrator" {
+  security_group_id = aws_security_group.db_migrator.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 resource "aws_security_group" "db" {
@@ -61,32 +65,34 @@ resource "aws_security_group" "db" {
   tags = {
     "Name" = "cp-db-${var.env}"
   }
-  ingress = [
-    {
-      description      = ""
-      cidr_blocks      = []
-      from_port        = 5432
-      to_port          = 5432
-      ipv6_cidr_blocks = []
-      prefix_list_ids  = []
-      protocol         = "tcp"
-      security_groups = concat(
-        [
-          aws_security_group.bastion.id,
-          aws_security_group.slack_metrics_backend.id,
-          aws_security_group.db_migrator.id,
-          // 以下は、AWS 応用コースで使用
-          aws_security_group.batch.id,
-          aws_security_group.slack_metrics_lambda.id,
-          aws_security_group.cp_rds_proxy.id,
-        ],
-        var.security_group_id_cp_k8s_cluster != null ? [var.security_group_id_cp_k8s_cluster] : []
-      )
-      self = false
-    },
-  ]
-  egress = local.default_egress
   vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "db" {
+  for_each = toset(concat(
+    [
+      aws_security_group.bastion.id,
+      aws_security_group.slack_metrics_backend.id,
+      aws_security_group.db_migrator.id,
+      // 以下は、AWS 応用コースで使用
+      aws_security_group.batch.id,
+      aws_security_group.slack_metrics_lambda.id,
+      aws_security_group.cp_rds_proxy.id,
+    ],
+    var.security_group_id_cp_k8s_cluster != null ? [var.security_group_id_cp_k8s_cluster] : []
+  ))
+
+  security_group_id            = aws_security_group.db.id
+  referenced_security_group_id = each.value
+  from_port                    = 5432
+  to_port                      = 5432
+  ip_protocol                  = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "db" {
+  security_group_id = aws_security_group.db.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 resource "aws_security_group" "bastion" {
@@ -94,9 +100,13 @@ resource "aws_security_group" "bastion" {
   tags = {
     "Name" = "cp-bastion-${var.env}"
   }
-  ingress = []
-  egress  = local.default_egress
-  vpc_id  = var.vpc_id
+  vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_egress_rule" "bastion" {
+  security_group_id = aws_security_group.bastion.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 resource "aws_security_group" "nat" {
@@ -104,21 +114,22 @@ resource "aws_security_group" "nat" {
   tags = {
     "Name" = "cp-nat-${var.env}"
   }
-  ingress = [
-    {
-      description      = "Allow traffic from private subnets"
-      cidr_blocks      = var.private_subnet_cidr_blocks
-      from_port        = 0
-      to_port          = 0
-      protocol         = -1
-      ipv6_cidr_blocks = []
-      prefix_list_ids  = []
-      security_groups  = []
-      self             = false
-    },
-  ]
-  egress = local.default_egress
   vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "nat" {
+  for_each = toset(var.private_subnet_cidr_blocks)
+
+  security_group_id = aws_security_group.nat.id
+  description       = "Allow traffic from private subnets"
+  cidr_ipv4         = each.value
+  ip_protocol       = "-1"
+}
+
+resource "aws_vpc_security_group_egress_rule" "nat" {
+  security_group_id = aws_security_group.nat.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 resource "aws_security_group" "media_compressor_compress_video" {
@@ -126,9 +137,13 @@ resource "aws_security_group" "media_compressor_compress_video" {
   tags = {
     "Name" = "cp-media-compressor-compress-video-${var.env}"
   }
-  ingress = []
-  egress  = local.default_egress
-  vpc_id  = var.vpc_id
+  vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_egress_rule" "media_compressor_compress_video" {
+  security_group_id = aws_security_group.media_compressor_compress_video.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 // AWS 応用コースで使用。AWS Batch のデフォルトセキュリティグループ。
@@ -137,9 +152,13 @@ resource "aws_security_group" "batch" {
   tags = {
     "Name" = "cp-batch-${var.env}"
   }
-  ingress = []
-  egress  = local.default_egress
-  vpc_id  = var.vpc_id
+  vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_egress_rule" "batch" {
+  security_group_id = aws_security_group.batch.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 resource "aws_security_group" "slack_metrics_lambda" {
@@ -147,9 +166,13 @@ resource "aws_security_group" "slack_metrics_lambda" {
   tags = {
     "Name" = "cp-slack-metrics-lambda-${var.env}"
   }
-  ingress = []
-  egress  = local.default_egress
-  vpc_id  = var.vpc_id
+  vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_egress_rule" "slack_metrics_lambda" {
+  security_group_id = aws_security_group.slack_metrics_lambda.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 resource "aws_security_group" "cp_rds_proxy" {
@@ -157,23 +180,23 @@ resource "aws_security_group" "cp_rds_proxy" {
   tags = {
     "Name" = "cp-rds-proxy-${var.env}"
   }
-  ingress = [
-    {
-      description      = ""
-      cidr_blocks      = []
-      from_port        = 5432
-      to_port          = 5432
-      ipv6_cidr_blocks = []
-      prefix_list_ids  = []
-      protocol         = "tcp"
-      security_groups = [
-        aws_security_group.slack_metrics_lambda.id,
-      ]
-      self = false
-    },
-  ]
-  egress = local.default_egress
   vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "cp_rds_proxy" {
+  for_each = toset([aws_security_group.slack_metrics_lambda.id])
+
+  security_group_id            = aws_security_group.cp_rds_proxy.id
+  referenced_security_group_id = each.value
+  from_port                    = 5432
+  to_port                      = 5432
+  ip_protocol                  = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "cp_rds_proxy" {
+  security_group_id = aws_security_group.cp_rds_proxy.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 resource "aws_security_group" "cost_api" {
@@ -181,21 +204,21 @@ resource "aws_security_group" "cost_api" {
   tags = {
     "Name" = "cp-cost-api-${var.env}"
   }
-  ingress = [
-    {
-      description      = ""
-      cidr_blocks      = []
-      from_port        = 8080
-      to_port          = 8080
-      ipv6_cidr_blocks = []
-      prefix_list_ids  = []
-      protocol         = "tcp"
-      security_groups = [
-        aws_security_group.alb_cp.id,
-      ]
-      self = false
-    },
-  ]
-  egress = local.default_egress
   vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "cost_api" {
+  for_each = toset([aws_security_group.alb_cp.id])
+
+  security_group_id            = aws_security_group.cost_api.id
+  referenced_security_group_id = each.value
+  from_port                    = 8080
+  to_port                      = 8080
+  ip_protocol                  = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "cost_api" {
+  security_group_id = aws_security_group.cost_api.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
