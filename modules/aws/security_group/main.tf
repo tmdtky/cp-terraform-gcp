@@ -1,3 +1,6 @@
+/************************************************************
+AWS 基礎コース
+************************************************************/
 resource "aws_security_group" "alb_cp" {
   name = "cp-alb-${var.env}"
   tags = {
@@ -79,6 +82,7 @@ resource "aws_vpc_security_group_ingress_rule" "db" {
       aws_security_group.slack_metrics_lambda.id,
       aws_security_group.cp_rds_proxy.id,
     ],
+    // Kubernetes 応用コースで使用
     var.security_group_id_cp_k8s_cluster != null ? [var.security_group_id_cp_k8s_cluster] : []
   ))
 
@@ -91,20 +95,6 @@ resource "aws_vpc_security_group_ingress_rule" "db" {
 
 resource "aws_vpc_security_group_egress_rule" "db" {
   security_group_id = aws_security_group.db.id
-  cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "-1"
-}
-
-resource "aws_security_group" "bastion" {
-  name = "cp-bastion-${var.env}"
-  tags = {
-    "Name" = "cp-bastion-${var.env}"
-  }
-  vpc_id = var.vpc_id
-}
-
-resource "aws_vpc_security_group_egress_rule" "bastion" {
-  security_group_id = aws_security_group.bastion.id
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
 }
@@ -132,6 +122,27 @@ resource "aws_vpc_security_group_egress_rule" "nat" {
   ip_protocol       = "-1"
 }
 
+/************************************************************
+AWS 実践コース
+************************************************************/
+resource "aws_security_group" "bastion" {
+  name = "cp-bastion-${var.env}"
+  tags = {
+    "Name" = "cp-bastion-${var.env}"
+  }
+  vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_egress_rule" "bastion" {
+  security_group_id = aws_security_group.bastion.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}
+
+
+/************************************************************
+AWS 応用コース
+************************************************************/
 resource "aws_security_group" "media_compressor_compress_video" {
   name = "cp-media-compressor-compress-video-${var.env}"
   tags = {
@@ -142,21 +153,6 @@ resource "aws_security_group" "media_compressor_compress_video" {
 
 resource "aws_vpc_security_group_egress_rule" "media_compressor_compress_video" {
   security_group_id = aws_security_group.media_compressor_compress_video.id
-  cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "-1"
-}
-
-// AWS 応用コースで使用。AWS Batch のデフォルトセキュリティグループ。
-resource "aws_security_group" "batch" {
-  name = "cp-batch-${var.env}"
-  tags = {
-    "Name" = "cp-batch-${var.env}"
-  }
-  vpc_id = var.vpc_id
-}
-
-resource "aws_vpc_security_group_egress_rule" "batch" {
-  security_group_id = aws_security_group.batch.id
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
 }
@@ -198,6 +194,27 @@ resource "aws_vpc_security_group_egress_rule" "cp_rds_proxy" {
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
 }
+
+/************************************************************
+AWS 道場コース
+************************************************************/
+resource "aws_security_group" "batch" {
+  name = "cp-batch-${var.env}"
+  tags = {
+    "Name" = "cp-batch-${var.env}"
+  }
+  vpc_id = var.vpc_id
+}
+
+resource "aws_vpc_security_group_egress_rule" "batch" {
+  security_group_id = aws_security_group.batch.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}
+
+/************************************************************
+Datadog コース
+************************************************************/
 
 resource "aws_security_group" "cost_api" {
   name = "cp-cost-api-${var.env}"
