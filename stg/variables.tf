@@ -124,6 +124,7 @@ locals {
     "837368659288", // Makoto Okada
     "407928722132", // はー
     "874831692140", // Kiyoshi Yamashita
+    "545750751901", // Marie Suzuki
   ]
   // datadog course
   services = {
