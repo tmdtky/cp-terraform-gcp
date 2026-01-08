@@ -127,6 +127,7 @@ locals {
     "545750751901", // Marie Suzuki
     "424848769759", // いたる
     "141144598277", // Mataita
+    "069908900637", // KOKI TAMURA
   ]
   // datadog course
   services = {
