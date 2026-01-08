@@ -6,9 +6,8 @@ resource "google_cloud_run_service" "slack_metrics_api" {
   template {
     metadata {
       annotations = {
-        "autoscaling.knative.dev/maxScale"      = "20"
-        "run.googleapis.com/client-name"        = "cloud-console"
-        "run.googleapis.com/cloudsql-instances" = local.cloud_sql_instance
+        "autoscaling.knative.dev/maxScale" = "20"
+        "run.googleapis.com/client-name"   = "cloud-console"
         "run.googleapis.com/network-interfaces" = jsonencode([
           {
             network    = local.vpc
@@ -146,16 +145,6 @@ resource "google_cloud_run_v2_job" "db_migrator" {
             cpu    = "1000m"
             memory = "512Mi"
           }
-        }
-        volume_mounts {
-          mount_path = "/cloudsql"
-          name       = "cloudsql"
-        }
-      }
-      volumes {
-        name = "cloudsql"
-        cloud_sql_instance {
-          instances = [local.cloud_sql_instance]
         }
       }
       vpc_access {

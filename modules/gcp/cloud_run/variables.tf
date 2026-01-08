@@ -23,5 +23,4 @@ locals {
   vpc                   = "cloud-pratica-${var.env}"
   subnet                = "tokyo-1-${var.env}"
   artifact_registry_url = "asia-northeast1-docker.pkg.dev/${var.project}/cloud-pratica-${var.env}"
-  cloud_sql_instance    = "${var.project}:asia-northeast1:cloud-pratica-${var.env}"
 }
