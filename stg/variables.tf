@@ -128,6 +128,7 @@ locals {
     "424848769759", // いたる
     "141144598277", // Mataita
     "069908900637", // KOKI TAMURA
+    "928341811790", // higashi
   ]
   // datadog course
   services = {
