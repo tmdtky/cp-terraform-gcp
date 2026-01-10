@@ -741,3 +741,29 @@ resource "aws_iam_policy" "read_cost_and_usage" {
     ]
   })
 }
+
+/************************************************************
+DynamoDB Read and Write
+************************************************************/
+resource "aws_iam_policy" "dynamodb_read_write" {
+  name = "dynamodb-read-write-${var.env}"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "dynamodb:GetItem",
+          "dynamodb:Scan",
+          "dynamodb:Query",
+          "dynamodb:BatchGetItem",
+          "dynamodb:PutItem",
+          "dynamodb:UpdateItem",
+          "dynamodb:DeleteItem",
+          "dynamodb:BatchWriteItem"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
