@@ -132,6 +132,7 @@ locals {
     "251698526946", // miura
     "529745008221", // Tatsuya
     "835248216267", // yusuke
+    "198666613942", // yuko
   ]
   // datadog course
   services = {
