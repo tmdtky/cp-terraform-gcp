@@ -135,6 +135,7 @@ locals {
     "198666613942", // yuko
     "668751951021", // mzmt
     "909155336941", // shiro
+    "454762694096", // v8
   ]
   // datadog course
   services = {
