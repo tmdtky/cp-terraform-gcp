@@ -80,6 +80,7 @@ resource "google_cloud_run_v2_job" "slack_metrics_batch" {
   project  = var.project
   name     = "slack-metrics-batch-${var.env}"
   location = "asia-northeast1"
+  client   = "cloud-console"
   template {
     parallelism = 1
     task_count  = 1

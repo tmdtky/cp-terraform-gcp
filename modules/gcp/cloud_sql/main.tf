@@ -62,4 +62,10 @@ resource "google_sql_database_instance" "cloud_pratica" {
       reuse_interval              = 0
     }
   }
+
+  lifecycle {
+    ignore_changes = [
+      settings[0].activation_policy,
+    ]
+  }
 }

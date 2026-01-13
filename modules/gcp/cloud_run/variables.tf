@@ -39,6 +39,10 @@ locals {
       {
         name  = "POSTGRES_MAIN_SSL_MODE"
         value = "require"
+      },
+      {
+        name  = "SLACK_USE_MOCK"
+        value = "false"
       }
     ]
     # Secret Manager から取得する環境変数
