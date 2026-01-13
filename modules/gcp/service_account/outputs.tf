@@ -4,3 +4,6 @@ output "email_slack_metrics_backend" {
 output "email_db_migrator" {
   value = module.db_migrator.email
 }
+output "email_scheduler_slack_metrics" {
+  value = module.scheduler_slack_metrics.email
+}

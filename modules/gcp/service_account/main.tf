@@ -15,3 +15,12 @@ module "db_migrator" {
     "roles/secretmanager.secretAccessor",
   ]
 }
+
+module "scheduler_slack_metrics" {
+  source     = "../service_account_unit"
+  project    = var.project
+  account_id = "scheduler-slack-metrics-${var.env}"
+  roles = [
+    "roles/run.invoker",
+  ]
+}
