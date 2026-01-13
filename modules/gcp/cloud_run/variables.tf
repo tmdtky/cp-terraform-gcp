@@ -23,4 +23,38 @@ locals {
   vpc                   = "cloud-pratica-${var.env}"
   subnet                = "tokyo-1-${var.env}"
   artifact_registry_url = "asia-northeast1-docker.pkg.dev/${var.project}/cloud-pratica-${var.env}"
+
+  # slack_metrics の環境変数定義
+  slack_metrics_env = {
+    # 通常の環境変数
+    plain = [
+      {
+        name  = "API_ENABLE_LOG_EXCLUSION"
+        value = "true"
+      },
+      {
+        name  = "GOCONF"
+        value = "/app/config/config.toml.tmpl"
+      },
+      {
+        name  = "POSTGRES_MAIN_SSL_MODE"
+        value = "require"
+      }
+    ]
+    # Secret Manager から取得する環境変数
+    secrets = [
+      {
+        name        = "POSTGRES_MAIN_HOST"
+        secret_name = "db-cloud-pratica-host-${var.env}"
+      },
+      {
+        name        = "POSTGRES_MAIN_USER"
+        secret_name = "db-slack-metrics-user-${var.env}"
+      },
+      {
+        name        = "POSTGRES_MAIN_PASSWORD"
+        secret_name = "db-slack-metrics-password-${var.env}"
+      }
+    ]
+  }
 }

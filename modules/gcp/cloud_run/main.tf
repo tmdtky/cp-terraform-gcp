@@ -25,42 +25,24 @@ resource "google_cloud_run_service" "slack_metrics_api" {
       containers {
         name  = "api"
         image = "${local.artifact_registry_url}/slack-metrics:${var.slack_metrics.image_tag}"
-        env {
-          name  = "API_ENABLE_LOG_EXCLUSION"
-          value = "true"
-        }
-        env {
-          name  = "GOCONF"
-          value = "/app/config/config.toml.tmpl"
-        }
-        env {
-          name  = "POSTGRES_MAIN_SSL_MODE"
-          value = "require"
-        }
-        env {
-          name = "POSTGRES_MAIN_HOST"
-          value_from {
-            secret_key_ref {
-              key  = "latest"
-              name = "db-cloud-pratica-host-${var.env}"
-            }
+        # 通常の環境変数
+        dynamic "env" {
+          for_each = local.slack_metrics_env.plain
+          content {
+            name  = env.value.name
+            value = env.value.value
           }
         }
-        env {
-          name = "POSTGRES_MAIN_USER"
-          value_from {
-            secret_key_ref {
-              key  = "latest"
-              name = "db-slack-metrics-user-${var.env}"
-            }
-          }
-        }
-        env {
-          name = "POSTGRES_MAIN_PASSWORD"
-          value_from {
-            secret_key_ref {
-              key  = "latest"
-              name = "db-slack-metrics-password-${var.env}"
+        # Secret Manager から取得する環境変数
+        dynamic "env" {
+          for_each = local.slack_metrics_env.secrets
+          content {
+            name = env.value.name
+            value_from {
+              secret_key_ref {
+                key  = "latest"
+                name = env.value.secret_name
+              }
             }
           }
         }
@@ -90,6 +72,69 @@ resource "google_cloud_run_service" "slack_metrics_api" {
   lifecycle {
     ignore_changes = [
       template[0].spec[0].containers[0].image,
+    ]
+  }
+}
+
+resource "google_cloud_run_v2_job" "slack_metrics_batch" {
+  project  = var.project
+  name     = "slack-metrics-batch-${var.env}"
+  location = "asia-northeast1"
+  template {
+    parallelism = 1
+    task_count  = 1
+    template {
+      max_retries     = 3
+      service_account = var.service_account_emails.slack_metrics_backend
+      timeout         = "600s"
+      containers {
+        name  = "batch"
+        image = "${local.artifact_registry_url}/slack-metrics:${var.slack_metrics.image_tag}"
+        # 通常の環境変数
+        dynamic "env" {
+          for_each = local.slack_metrics_env.plain
+          content {
+            name  = env.value.name
+            value = env.value.value
+          }
+        }
+        # バッチ実行モード用の環境変数
+        env {
+          name  = "MODE"
+          value = "batch"
+        }
+        # Secret Manager から取得する環境変数
+        dynamic "env" {
+          for_each = local.slack_metrics_env.secrets
+          content {
+            name = env.value.name
+            value_source {
+              secret_key_ref {
+                secret  = env.value.secret_name
+                version = "latest"
+              }
+            }
+          }
+        }
+        resources {
+          limits = {
+            cpu    = "1000m"
+            memory = "512Mi"
+          }
+        }
+      }
+      vpc_access {
+        egress = "PRIVATE_RANGES_ONLY"
+        network_interfaces {
+          network    = local.vpc
+          subnetwork = local.subnet
+        }
+      }
+    }
+  }
+  lifecycle {
+    ignore_changes = [
+      template[0].template[0].containers[0].image,
     ]
   }
 }
