@@ -112,4 +112,11 @@ resource "google_cloud_scheduler_job" "cost_cutter_stop_db_instance_cp" {
       service_account_email = var.cost_cutter.service_account_email
     }
   }
+  retry_config {
+    retry_count          = 3
+    max_retry_duration   = "3600s" // 初回試行から最後のリトライまでの最大時間
+    max_doublings        = 5       // 指数バックオフ
+    min_backoff_duration = "10s"   // 初回試行からリトライまでの待ち時間
+    max_backoff_duration = "60s"   // リトライ待ち時間の上限
+  }
 }
