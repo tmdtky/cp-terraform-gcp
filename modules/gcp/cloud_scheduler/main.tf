@@ -8,7 +8,7 @@ resource "google_cloud_scheduler_job" "slack_metrics_sync_workspaces" {
   schedule         = "0 1 * * *"
   http_target {
     http_method = "POST"
-    uri         = "https://asia-northeast1-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/cp-main-stg/jobs/slack-metrics-batch-stg:run"
+    uri         = local.cloud_run_job_url_slack_metrics
     headers = {
       Content-Type = "application/json"
     }
@@ -27,7 +27,49 @@ resource "google_cloud_scheduler_job" "slack_metrics_sync_workspaces" {
       }
     }))
     oauth_token {
-      scope                 = "https://www.googleapis.com/auth/cloud-platform"
+      scope                 = local.oauth_token_scope
+      service_account_email = var.slack_metrics.service_account_email
+    }
+  }
+  retry_config {
+    max_backoff_duration = "60s"
+    max_doublings        = 5
+    max_retry_duration   = "600s"
+    min_backoff_duration = "10s"
+    retry_count          = 1
+  }
+}
+
+resource "google_cloud_scheduler_job" "slack_metrics_sync_users" {
+  project          = var.project
+  name             = "slack-metrics-sync-users-${var.env}"
+  time_zone        = "Asia/Tokyo"
+  attempt_deadline = "180s"
+  paused           = true
+  region           = "asia-northeast1"
+  schedule         = "0 2 * * *"
+  http_target {
+    http_method = "POST"
+    uri         = local.cloud_run_job_url_slack_metrics
+    headers = {
+      Content-Type = "application/json"
+    }
+    body = base64encode(jsonencode({
+      overrides = {
+        containerOverrides = [
+          {
+            env = [
+              {
+                name  = "TYPE"
+                value = "sync-users"
+              }
+            ]
+          }
+        ]
+      }
+    }))
+    oauth_token {
+      scope                 = local.oauth_token_scope
       service_account_email = var.slack_metrics.service_account_email
     }
   }
