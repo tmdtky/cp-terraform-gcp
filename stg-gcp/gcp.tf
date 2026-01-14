@@ -107,3 +107,12 @@ module "cloud_dns_gcp_base_host" {
     }
   ]
 }
+
+module "cloud_scheduler" {
+  source  = "../modules/gcp/cloud_scheduler"
+  env     = local.env
+  project = local.project
+  slack_metrics = {
+    service_account_email = module.service_account.email_scheduler_slack_metrics
+  }
+}
