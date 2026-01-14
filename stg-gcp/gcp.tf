@@ -114,5 +114,10 @@ module "cloud_scheduler" {
   project = local.project
   slack_metrics = {
     service_account_email = module.service_account.email_scheduler_slack_metrics
+    enable                = false
+  }
+  cost_cutter = {
+    service_account_email = module.service_account.email_scheduler_cost_cutter
+    enable                = true
   }
 }

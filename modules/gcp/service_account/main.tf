@@ -21,6 +21,15 @@ module "scheduler_slack_metrics" {
   project    = var.project
   account_id = "scheduler-slack-metrics-${var.env}"
   roles = [
-    "roles/run.invoker",
+    "roles/run.developer",
+  ]
+}
+
+module "scheduler_cost_cutter" {
+  source     = "../service_account_unit"
+  project    = var.project
+  account_id = "scheduler-cost-cutter-${var.env}"
+  roles = [
+    "roles/cloudsql.editor",
   ]
 }

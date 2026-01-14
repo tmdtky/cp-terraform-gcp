@@ -1,9 +1,12 @@
+/************************************************************
+Slack Metrics
+************************************************************/
 resource "google_cloud_scheduler_job" "slack_metrics_sync_workspaces" {
   project          = var.project
   name             = "slack-metrics-sync-workspaces-${var.env}"
   time_zone        = "Asia/Tokyo"
   attempt_deadline = "180s"
-  paused           = true
+  paused           = !var.slack_metrics.enable
   region           = "asia-northeast1"
   schedule         = "0 1 * * *"
   http_target {
@@ -45,7 +48,7 @@ resource "google_cloud_scheduler_job" "slack_metrics_sync_users" {
   name             = "slack-metrics-sync-users-${var.env}"
   time_zone        = "Asia/Tokyo"
   attempt_deadline = "180s"
-  paused           = true
+  paused           = !var.slack_metrics.enable
   region           = "asia-northeast1"
   schedule         = "0 2 * * *"
   http_target {
@@ -79,5 +82,34 @@ resource "google_cloud_scheduler_job" "slack_metrics_sync_users" {
     max_retry_duration   = "600s"
     min_backoff_duration = "10s"
     retry_count          = 1
+  }
+}
+
+/************************************************************
+Cost Cutter
+************************************************************/
+resource "google_cloud_scheduler_job" "cost_cutter_stop_db_instance_cp" {
+  project          = var.project
+  name             = "cost-cutter-stop-db-instance-cp-${var.env}"
+  time_zone        = "Asia/Tokyo"
+  attempt_deadline = "180s"
+  paused           = !var.cost_cutter.enable
+  region           = "asia-northeast1"
+  schedule         = "45 1 * * *"
+  http_target {
+    http_method = "PATCH"
+    uri         = "https://sqladmin.googleapis.com/v1/projects/${var.project}/instances/cloud-pratica-${var.env}"
+    headers = {
+      Content-Type = "application/json"
+    }
+    body = base64encode(jsonencode({
+      settings = {
+        activationPolicy = "NEVER"
+      }
+    }))
+    oauth_token {
+      scope                 = local.oauth_token_scope
+      service_account_email = var.cost_cutter.service_account_email
+    }
   }
 }

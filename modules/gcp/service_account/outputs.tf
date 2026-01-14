@@ -7,3 +7,6 @@ output "email_db_migrator" {
 output "email_scheduler_slack_metrics" {
   value = module.scheduler_slack_metrics.email
 }
+output "email_scheduler_cost_cutter" {
+  value = module.scheduler_cost_cutter.email
+}

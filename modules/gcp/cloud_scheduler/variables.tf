@@ -3,6 +3,14 @@ variable "project" {}
 variable "slack_metrics" {
   type = object({
     service_account_email = string
+    enable                = optional(bool, false)
+  })
+}
+
+variable "cost_cutter" {
+  type = object({
+    service_account_email = string
+    enable                = optional(bool, false)
   })
 }
 
