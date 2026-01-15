@@ -139,6 +139,7 @@ locals {
     "374146079343", // ナス
     "808537413492", // Keigo
     "178788708805", // Yuto
+    "045633897342", // yoshida
   ]
   // datadog course
   services = {
