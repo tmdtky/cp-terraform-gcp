@@ -33,3 +33,12 @@ module "scheduler_cost_cutter" {
     "roles/cloudsql.editor",
   ]
 }
+
+module "cloud_tasks" {
+  source     = "../service_account_unit"
+  project    = var.project
+  account_id = "cloud-tasks-${var.env}"
+  roles = [
+    "roles/run.invoker",
+  ]
+}

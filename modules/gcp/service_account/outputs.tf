@@ -10,3 +10,6 @@ output "email_scheduler_slack_metrics" {
 output "email_scheduler_cost_cutter" {
   value = module.scheduler_cost_cutter.email
 }
+output "email_cloud_tasks" {
+  value = module.cloud_tasks.email
+}

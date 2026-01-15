@@ -46,6 +46,22 @@ resource "google_cloud_run_service" "slack_metrics_api" {
             }
           }
         }
+        env {
+          name  = "CLOUDTASKS_SYNC_WORKSPACE_USE_MOCK"
+          value = "false"
+        }
+        env {
+          name  = "CLOUDTASKS_SYNC_WORKSPACE_QUEUE_NAME"
+          value = "slack-metrics-sync-workspace-${var.env}"
+        }
+        env {
+          name  = "CLOUDTASKS_SYNC_WORKSPACE_TARGET_BASE_URL"
+          value = "https://slack-metrics-worker-${var.env}-${var.project}.asia-northeast1.run.app"
+        }
+        env {
+          name  = "CLOUDTASKS_SYNC_WORKSPACE_SERVICE_ACCOUNT_EMAIL"
+          value = var.service_account_emails.cloud_tasks
+        }
         liveness_probe {
           failure_threshold     = 3
           initial_delay_seconds = 0
@@ -53,6 +69,89 @@ resource "google_cloud_run_service" "slack_metrics_api" {
           timeout_seconds       = 1
           http_get {
             path = "/api/health"
+            port = 8080
+          }
+        }
+        ports {
+          container_port = 8080
+          name           = "http1"
+        }
+        resources {
+          limits = {
+            cpu    = "1000m"
+            memory = "256Mi"
+          }
+        }
+      }
+    }
+  }
+  lifecycle {
+    ignore_changes = [
+      template[0].spec[0].containers[0].image,
+    ]
+  }
+}
+
+resource "google_cloud_run_service" "slack_metrics_worker" {
+  project                    = var.project
+  name                       = "slack-metrics-worker-${var.env}"
+  location                   = "asia-northeast1"
+  autogenerate_revision_name = false
+  template {
+    metadata {
+      annotations = {
+        "autoscaling.knative.dev/maxScale" = "20"
+        "run.googleapis.com/client-name"   = "cloud-console"
+        "run.googleapis.com/network-interfaces" = jsonencode([
+          {
+            network    = local.vpc
+            subnetwork = local.subnet
+          }
+        ])
+        "run.googleapis.com/startup-cpu-boost" = "true"
+        "run.googleapis.com/vpc-access-egress" = "private-ranges-only"
+      }
+    }
+    spec {
+      service_account_name  = var.service_account_emails.slack_metrics_backend
+      container_concurrency = 10
+      timeout_seconds       = 1800
+      containers {
+        name  = "worker"
+        image = "${local.artifact_registry_url}/slack-metrics:${var.slack_metrics.image_tag}"
+        # 通常の環境変数
+        dynamic "env" {
+          for_each = local.slack_metrics_env.plain
+          content {
+            name  = env.value.name
+            value = env.value.value
+          }
+        }
+        # Worker モード用の環境変数
+        env {
+          name  = "MODE"
+          value = "worker"
+        }
+        # Secret Manager から取得する環境変数
+        dynamic "env" {
+          for_each = local.slack_metrics_env.secrets
+          content {
+            name = env.value.name
+            value_from {
+              secret_key_ref {
+                key  = "latest"
+                name = env.value.secret_name
+              }
+            }
+          }
+        }
+        liveness_probe {
+          failure_threshold     = 3
+          initial_delay_seconds = 0
+          period_seconds        = 10
+          timeout_seconds       = 1
+          http_get {
+            path = "/worker/health"
             port = 8080
           }
         }

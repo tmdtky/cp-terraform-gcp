@@ -47,7 +47,7 @@ module "cloud_run" {
   env     = local.env
   project = local.project
   slack_metrics = {
-    image_tag = "049d2d5"
+    image_tag = "dc33371"
   }
   db_migrator = {
     image_tag = "60103d3"
@@ -55,6 +55,7 @@ module "cloud_run" {
   service_account_emails = {
     slack_metrics_backend = module.service_account.email_slack_metrics_backend
     db_migrator           = module.service_account.email_db_migrator
+    cloud_tasks           = module.service_account.email_cloud_tasks
   }
 }
 

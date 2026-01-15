@@ -4,6 +4,7 @@ variable "service_account_emails" {
   type = object({
     slack_metrics_backend = string
     db_migrator           = string
+    cloud_tasks           = string
   })
 }
 
@@ -43,7 +44,7 @@ locals {
       {
         name  = "SLACK_USE_MOCK"
         value = "false"
-      }
+      },
     ]
     # Secret Manager から取得する環境変数
     secrets = [
