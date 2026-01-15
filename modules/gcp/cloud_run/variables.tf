@@ -30,6 +30,10 @@ locals {
     # 通常の環境変数
     plain = [
       {
+        name  = "PROJECT_ID"
+        value = var.project
+      },
+      {
         name  = "API_ENABLE_LOG_EXCLUSION"
         value = "true"
       },

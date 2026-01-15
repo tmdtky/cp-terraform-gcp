@@ -95,7 +95,7 @@ resource "google_cloud_scheduler_job" "cost_cutter_stop_db_instance_cp" {
   attempt_deadline = "180s"
   paused           = !var.cost_cutter.enable
   region           = "asia-northeast1"
-  schedule         = "45 1 * * *"
+  schedule         = "00 18 * * *"
   http_target {
     http_method = "PATCH"
     uri         = "https://sqladmin.googleapis.com/v1/projects/${var.project}/instances/cloud-pratica-${var.env}"

@@ -56,7 +56,7 @@ resource "google_cloud_run_service" "slack_metrics_api" {
         }
         env {
           name  = "CLOUDTASKS_SYNC_WORKSPACE_TARGET_BASE_URL"
-          value = "https://slack-metrics-worker-${var.env}-${var.project}.asia-northeast1.run.app"
+          value = google_cloud_run_service.slack_metrics_worker.status[0].url
         }
         env {
           name  = "CLOUDTASKS_SYNC_WORKSPACE_SERVICE_ACCOUNT_EMAIL"

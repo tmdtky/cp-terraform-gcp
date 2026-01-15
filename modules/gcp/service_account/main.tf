@@ -4,6 +4,8 @@ module "slack_metrics_backend" {
   account_id = "slack-metrics-backend-${var.env}"
   roles = [
     "roles/secretmanager.secretAccessor",
+    "roles/cloudtasks.enqueuer",
+    "roles/iam.serviceAccountUser"
   ]
 }
 
