@@ -33,6 +33,7 @@ module "scheduler_cost_cutter" {
   account_id = "scheduler-cost-cutter-${var.env}"
   roles = [
     "roles/cloudsql.editor",
+    "roles/compute.instanceAdmin.v1",
   ]
 }
 
