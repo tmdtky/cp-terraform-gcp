@@ -123,3 +123,14 @@ module "cloud_scheduler" {
     enable                = true
   }
 }
+
+module "gce" {
+  source              = "../modules/gcp/gce"
+  env                 = local.env
+  project             = local.project
+  vpc_link            = module.vpc.link_cloud_pratica
+  subnet_link_tokyo_1 = module.subnet.link_tokyo_1
+  bastion = {
+    service_account_email = module.service_account.email_bastion
+  }
+}
