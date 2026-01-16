@@ -44,3 +44,12 @@ module "cloud_tasks" {
     "roles/run.invoker",
   ]
 }
+
+module "bastion" {
+  source     = "../service_account_unit"
+  project    = var.project
+  account_id = "bastion-${var.env}"
+  roles = [
+    "roles/cloudsql.client",
+  ]
+}

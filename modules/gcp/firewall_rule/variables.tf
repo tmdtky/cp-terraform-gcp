@@ -8,6 +8,7 @@ variable "service_accounts" {
   type = object({
     slack_metrics_backend = string
     db_migrator           = string
+    bastion               = string
   })
 }
 

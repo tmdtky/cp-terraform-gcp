@@ -42,3 +42,19 @@ resource "google_compute_firewall" "deny_postgres_from_any" {
     protocol = "tcp"
   }
 }
+
+resource "google_compute_firewall" "allow_ssh_from_iap_to_bastion" {
+  project       = var.project
+  network       = var.vpc_id_cloud_pratica
+  name          = "allow-ssh-from-iap-to-bastion-${var.env}"
+  direction     = "INGRESS"
+  source_ranges = ["35.235.240.0/20"]
+  priority      = 2000
+  allow {
+    ports    = ["22", "5432"]
+    protocol = "tcp"
+  }
+  target_service_accounts = [
+    var.service_accounts.bastion,
+  ]
+}

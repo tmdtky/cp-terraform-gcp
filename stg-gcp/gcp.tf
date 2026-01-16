@@ -13,6 +13,7 @@ module "firewall_rule" {
   service_accounts = {
     slack_metrics_backend = module.service_account.email_slack_metrics_backend
     db_migrator           = module.service_account.email_db_migrator
+    bastion               = module.service_account.email_bastion
   }
 }
 

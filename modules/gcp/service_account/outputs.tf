@@ -13,3 +13,6 @@ output "email_scheduler_cost_cutter" {
 output "email_cloud_tasks" {
   value = module.cloud_tasks.email
 }
+output "email_bastion" {
+  value = module.bastion.email
+}
