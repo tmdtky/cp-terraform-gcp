@@ -140,6 +140,7 @@ locals {
     "808537413492", // Keigo
     "178788708805", // Yuto
     "045633897342", // yoshida
+    "867267088930", // kazumu
   ]
   // datadog course
   services = {
