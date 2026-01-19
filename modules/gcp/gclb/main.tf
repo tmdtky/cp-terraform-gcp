@@ -21,6 +21,21 @@ resource "google_compute_url_map" "cloud_pratica" {
   project         = var.project
   name            = "cloud-pratica-${var.env}"
   default_service = google_compute_backend_service.slack_metrics_api.self_link
+  host_rule {
+    hosts = [
+      "sm.${var.default_domain}",
+    ]
+    path_matcher = "path-matcher-1"
+  }
+
+  path_matcher {
+    default_service = google_compute_backend_bucket.slack_metrics_static.self_link
+    name            = "path-matcher-1"
+    path_rule {
+      paths   = ["/static/*"]
+      service = google_compute_backend_bucket.slack_metrics_static.self_link
+    }
+  }
 }
 
 resource "google_compute_backend_service" "slack_metrics_api" {
@@ -47,6 +62,14 @@ resource "google_compute_backend_service" "slack_metrics_api" {
     enable      = false
     sample_rate = 0
   }
+}
+
+resource "google_compute_backend_bucket" "slack_metrics_static" {
+  project          = var.project
+  name             = "slack-metrics-static-${var.env}"
+  bucket_name      = "slack-metrics-${var.env}"
+  compression_mode = "DISABLED"
+  enable_cdn       = true
 }
 
 resource "google_compute_region_network_endpoint_group" "slack_metrics_api" {
