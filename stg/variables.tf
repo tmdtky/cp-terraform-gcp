@@ -144,6 +144,7 @@ locals {
     "021034520527", // hiroyuki
     "562790289053", // shunya
     "837368659303", // akira yoshida
+    "264426278031", // こういち
   ]
   // datadog course
   services = {
