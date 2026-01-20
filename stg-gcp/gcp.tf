@@ -140,3 +140,15 @@ module "gcs" {
   env     = local.env
   project = local.project
 }
+
+// MEMO: コスト削減のため削除
+# module "cloud_armor" {
+#   source  = "../modules/gcp/cloud_armor"
+#   env     = local.env
+#   project = local.project
+#   cloud_pratica_backend = {
+#     block_ip_ranges = [
+#       "114.69.148.224/32" // kanai wifi
+#     ]
+#   }
+# }
