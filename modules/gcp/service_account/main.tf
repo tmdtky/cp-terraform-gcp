@@ -54,3 +54,15 @@ module "bastion" {
     "roles/cloudsql.client",
   ]
 }
+
+module "cloud_build" {
+  source     = "../service_account_unit"
+  project    = var.project
+  account_id = "cloud-build-${var.env}"
+  roles = [
+    "roles/run.developer",
+    "roles/artifactregistry.writer",
+    "roles/developerconnect.readTokenAccessor",
+    "roles/logging.logWriter",
+  ]
+}
