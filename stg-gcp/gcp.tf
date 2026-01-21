@@ -159,6 +159,6 @@ module "cloud_build" {
   project               = local.project
   service_account_email = module.service_account.email_cloud_build
   trigger_branch        = "develop"
-  enable                = true
+  enable                = false
   git_repository_link   = "projects/${local.project}/locations/asia-northeast1/connections/cloud-pratica/gitRepositoryLinks/cloud-pratica-cloud-pratica-backend"
 }
