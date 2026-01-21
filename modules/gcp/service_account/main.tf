@@ -64,5 +64,6 @@ module "cloud_build" {
     "roles/artifactregistry.writer",
     "roles/developerconnect.readTokenAccessor",
     "roles/logging.logWriter",
+    "roles/iam.serviceAccountUser"
   ]
 }
