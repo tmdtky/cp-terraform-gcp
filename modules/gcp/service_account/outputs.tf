@@ -16,3 +16,6 @@ output "email_cloud_tasks" {
 output "email_bastion" {
   value = module.bastion.email
 }
+output "email_cloud_build" {
+  value = module.cloud_build.email
+}
