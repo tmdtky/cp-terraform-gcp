@@ -5,7 +5,7 @@ resource "google_cloud_scheduler_job" "slack_metrics_sync_workspaces" {
   project          = var.project
   name             = "slack-metrics-sync-workspaces-${var.env}"
   time_zone        = "Asia/Tokyo"
-  attempt_deadline = "180s"
+  attempt_deadline = "600s"
   paused           = !var.slack_metrics.enable
   region           = "asia-northeast1"
   schedule         = "0 1 * * *"
@@ -35,11 +35,11 @@ resource "google_cloud_scheduler_job" "slack_metrics_sync_workspaces" {
     }
   }
   retry_config {
-    max_backoff_duration = "60s"
+    max_backoff_duration = "3600s"
     max_doublings        = 5
-    max_retry_duration   = "600s"
-    min_backoff_duration = "10s"
-    retry_count          = 1
+    max_retry_duration   = "0s"
+    min_backoff_duration = "5s"
+    retry_count          = 0
   }
 }
 
@@ -77,11 +77,11 @@ resource "google_cloud_scheduler_job" "slack_metrics_sync_users" {
     }
   }
   retry_config {
-    max_backoff_duration = "60s"
+    max_backoff_duration = "3600s"
     max_doublings        = 5
-    max_retry_duration   = "600s"
-    min_backoff_duration = "10s"
-    retry_count          = 1
+    max_retry_duration   = "0s"
+    min_backoff_duration = "5s"
+    retry_count          = 0
   }
 }
 

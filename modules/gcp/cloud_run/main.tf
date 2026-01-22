@@ -239,6 +239,8 @@ resource "google_cloud_run_v2_job" "slack_metrics_batch" {
   lifecycle {
     ignore_changes = [
       template[0].template[0].containers[0].image,
+      client,
+      client_version,
     ]
   }
 }
@@ -308,6 +310,8 @@ resource "google_cloud_run_v2_job" "db_migrator" {
   lifecycle {
     ignore_changes = [
       template[0].template[0].containers[0].image,
+      client,
+      client_version,
     ]
   }
 }
