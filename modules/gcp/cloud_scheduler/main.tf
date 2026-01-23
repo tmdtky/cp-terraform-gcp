@@ -114,10 +114,10 @@ resource "google_cloud_scheduler_job" "cost_cutter_stop_db_instance_cp" {
   }
   retry_config {
     retry_count          = 3
-    max_retry_duration   = "3600s" // 初回試行から最後のリトライまでの最大時間
-    max_doublings        = 5       // 指数バックオフ
-    min_backoff_duration = "10s"   // 初回試行からリトライまでの待ち時間
-    max_backoff_duration = "60s"   // リトライ待ち時間の上限
+    max_retry_duration   = "1200s"
+    max_doublings        = 3
+    min_backoff_duration = "10s"
+    max_backoff_duration = "80s"
   }
 }
 
@@ -139,9 +139,9 @@ resource "google_cloud_scheduler_job" "cost_cutter_stop_gce_instance_bastion" {
   }
   retry_config {
     retry_count          = 3
-    max_retry_duration   = "3600s" // 初回試行から最後のリトライまでの最大時間
-    max_doublings        = 5       // 指数バックオフ
-    min_backoff_duration = "10s"   // 初回試行からリトライまでの待ち時間
-    max_backoff_duration = "60s"   // リトライ待ち時間の上限
+    max_retry_duration   = "1200s"
+    max_doublings        = 3
+    min_backoff_duration = "10s"
+    max_backoff_duration = "80s"
   }
 }
