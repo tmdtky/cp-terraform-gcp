@@ -148,6 +148,7 @@ locals {
     "009627016196", // imai
     "937554352069", // yuki
     "024579064214", // Minami
+    "438377421377", // shingu
   ]
   // datadog course
   services = {
