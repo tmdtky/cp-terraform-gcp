@@ -150,6 +150,7 @@ locals {
     "024579064214", // Minami
     "438377421377", // shingu
     "816361908130", // ツナ
+    "888411140721", // kenya
   ]
   // datadog course
   services = {
