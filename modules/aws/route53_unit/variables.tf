@@ -7,7 +7,7 @@ variable "records" {
     name   = string
     type   = string
     values = optional(list(string))
-    ttl    = optional(string)
+    ttl    = optional(number)
     alias = optional(object({
       zone_id                = string
       name                   = string

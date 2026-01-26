@@ -25,7 +25,7 @@ resource "aws_route53_record" "ses_mail_mx" {
   zone_id = aws_route53_zone.zone.zone_id
   name    = "mail"
   type    = "MX"
-  ttl     = "300"
+  ttl     = 300
   records = ["10 feedback-smtp.ap-northeast-1.amazonses.com"]
 }
 
@@ -34,7 +34,7 @@ resource "aws_route53_record" "ses_mail_txt" {
   zone_id = aws_route53_zone.zone.zone_id
   name    = "mail"
   type    = "TXT"
-  ttl     = "300"
+  ttl     = 300
   records = ["v=spf1 include:amazonses.com ~all"]
 }
 
@@ -43,7 +43,7 @@ resource "aws_route53_record" "ses_dmarc_txt" {
   zone_id = aws_route53_zone.zone.zone_id
   name    = "_dmarc"
   type    = "TXT"
-  ttl     = "300"
+  ttl     = 300
   records = ["v=DMARC1; p=none;"]
 }
 
@@ -52,6 +52,6 @@ resource "aws_route53_record" "ses_dkim_cname" {
   zone_id = aws_route53_zone.zone.zone_id
   name    = "${element(var.ses.dkim_tokens, count.index)}._domainkey"
   type    = "CNAME"
-  ttl     = "1800"
+  ttl     = 1800
   records = ["${element(var.ses.dkim_tokens, count.index)}.dkim.amazonses.com"]
 }

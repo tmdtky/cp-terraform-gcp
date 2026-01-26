@@ -114,7 +114,7 @@ module "route53_cloud_pratica_com" {
       name   = module.acm_cloud_pratica_com_ap_northeast_1.validation_record_name
       values = [module.acm_cloud_pratica_com_ap_northeast_1.validation_record_value]
       type   = "CNAME"
-      ttl    = "300"
+      ttl    = 300
     },
   ]
   ses = {
