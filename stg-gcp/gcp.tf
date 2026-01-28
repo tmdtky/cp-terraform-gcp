@@ -162,3 +162,9 @@ module "cloud_build" {
   enable                = false
   git_repository_link   = "projects/${local.project}/locations/asia-northeast1/connections/cloud-pratica/gitRepositoryLinks/cloud-pratica-cloud-pratica-backend"
 }
+
+module "cloud_tasks" {
+  source  = "../modules/gcp/cloud_tasks"
+  env     = local.env
+  project = local.project
+}
