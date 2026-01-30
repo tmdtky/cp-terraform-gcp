@@ -153,7 +153,9 @@ locals {
     "888411140721", // kenya
     "341083261602", // たけむー
     "371016420150", // めかぶ
-  ]
+    "371016420150", // tommy
+  ]                 // end of allowed_power_user_account_ids
+
   // datadog course
   services = {
     cost-aggregator = {
