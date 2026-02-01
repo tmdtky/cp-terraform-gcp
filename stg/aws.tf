@@ -106,11 +106,11 @@ module "s3" {
 module "secrets_manager" {
   source                           = "../modules/aws/secrets_manager"
   env                              = local.env
-  enable_argocd_github_private_key = true
-  enable_argocd_github_oidc        = true
-  enable_grafana_github_oidc       = true
+  enable_argocd_github_private_key = false
+  enable_argocd_github_oidc        = false
+  enable_grafana_github_oidc       = false
   enable_db_slack_metrics          = false
-  enable_datadog_keys              = true
+  enable_datadog_keys              = false
 }
 
 module "parameter_store" {
