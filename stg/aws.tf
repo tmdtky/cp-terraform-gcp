@@ -189,11 +189,11 @@ module "rds_cp" {
   source                              = "../modules/aws/rds_unit"
   identifier                          = "cloud-pratica-${local.env}"
   db_name                             = "slack_metrics"
-  family                              = "postgres16"
-  engine_version                      = "16.8"
+  family                              = "postgres18"
+  engine_version                      = "18.1"
   instance_class                      = "db.t3.micro"
   subnet_group_name                   = "cp-db-subnet-group-${local.env}"
-  parameter_group_name                = "cp-db-parameter-group-${local.env}"
+  parameter_group_name                = "cp-db-parameter-group-postgres18-${local.env}"
   security_group_ids                  = [module.security_group.id_rds]
   private_subnet_ids                  = local.private_subnet_ids
   iam_database_authentication_enabled = true // AWS 応用コースでtrueにする。

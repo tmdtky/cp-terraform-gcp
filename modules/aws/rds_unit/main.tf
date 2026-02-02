@@ -22,7 +22,9 @@ resource "aws_db_instance" "main" {
   ca_cert_identifier                  = "rds-ca-rsa2048-g1"
   max_allocated_storage               = 1000
   allocated_storage                   = 10
+  storage_type                        = "gp3"
   apply_immediately                   = true
+  allow_major_version_upgrade         = true
   copy_tags_to_snapshot               = true
   performance_insights_enabled        = true
   skip_final_snapshot                 = true

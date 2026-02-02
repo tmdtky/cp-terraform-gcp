@@ -39,3 +39,8 @@ variable "iam_database_authentication_enabled" {
   description = "IAMデータベース認証を有効にするかどうか"
   default     = false
 }
+variable "allow_major_version_upgrade" {
+  type        = bool
+  description = "メジャーバージョンアップを許可するか（メジャーバージョンアップ時は true 必須）"
+  default     = false
+}
