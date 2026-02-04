@@ -153,7 +153,8 @@ locals {
     "888411140721", // kenya
     "341083261602", // たけむー
     "371016420150", // めかぶ
-    "371016420150", // tommy
+    "635054838153", // tommy
+    "376798131918", // しげ
   ]                 // end of allowed_power_user_account_ids
 
   // datadog course
