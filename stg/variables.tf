@@ -155,6 +155,7 @@ locals {
     "371016420150", // めかぶ
     "635054838153", // tommy
     "376798131918", // しげ
+    "143471984269", // 智樹
   ]                 // end of allowed_power_user_account_ids
 
   // datadog course
