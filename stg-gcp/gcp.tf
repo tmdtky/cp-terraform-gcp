@@ -60,15 +60,16 @@ module "cloud_run" {
   }
 }
 
-module "gclb" {
-  source         = "../modules/gcp/gclb"
-  env            = local.env
-  project        = local.project
-  default_domain = local.gcp_base_host
-  cloud_pratica = {
-    certificate_map_link = module.certificate_map_cp.link
-  }
-}
+// MEMO: コスト削減のため削除
+# module "gclb" {
+#   source         = "../modules/gcp/gclb"
+#   env            = local.env
+#   project        = local.project
+#   default_domain = local.gcp_base_host
+#   cloud_pratica = {
+#     certificate_map_link = module.certificate_map_cp.link
+#   }
+# }
 
 module "certificate_manager_gcp" {
   source  = "../modules/gcp/certificate_manager_unit"
@@ -102,11 +103,11 @@ module "cloud_dns_gcp_base_host" {
   name     = "gcp-stg-cloud-pratica-com"
   dns_name = local.gcp_base_host
   record_sets = [
-    {
-      name   = "sm-api"
-      type   = "A"
-      values = [module.gclb.ip_cloud_pratica]
-    }
+    # {
+    #   name   = "sm-api"
+    #   type   = "A"
+    #   values = [module.gclb.ip_cloud_pratica]
+    # }
   ]
 }
 
