@@ -156,8 +156,8 @@ locals {
     "635054838153", // tommy
     "376798131918", // しげ
     "143471984269", // 智樹
-    "860916803073", // junichiro
     "263650262168", // junichiro
+    "190446415624", // maki
   ]                 // end of allowed_power_user_account_ids
 
   // datadog course
