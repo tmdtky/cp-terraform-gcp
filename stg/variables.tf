@@ -158,6 +158,7 @@ locals {
     "143471984269", // 智樹
     "263650262168", // junichiro
     "190446415624", // maki
+    "209082373704", // yourch
   ]                 // end of allowed_power_user_account_ids
 
   // datadog course
