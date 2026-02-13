@@ -207,6 +207,12 @@ resource "google_cloud_run_v2_job" "slack_metrics_batch" {
           name  = "MODE"
           value = "batch"
         }
+        # バッチの種類をデフォルトで指定する
+
+        env {
+          name  = "TYPE"
+          value = "sync-workspaces"
+        }
         # Secret Manager から取得する環境変数
         dynamic "env" {
           for_each = local.slack_metrics_env.secrets
