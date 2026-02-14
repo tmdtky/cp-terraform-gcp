@@ -34,7 +34,9 @@ resource "aws_security_group" "slack_metrics_backend" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "slack_metrics_backend" {
-  for_each = toset([aws_security_group.alb_cp.id])
+  for_each = {
+    alb_cp = aws_security_group.alb_cp.id
+  }
 
   security_group_id            = aws_security_group.slack_metrics_backend.id
   referenced_security_group_id = each.value
@@ -72,19 +74,19 @@ resource "aws_security_group" "db" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "db" {
-  for_each = toset(concat(
-    [
-      aws_security_group.bastion.id,
-      aws_security_group.slack_metrics_backend.id,
-      aws_security_group.db_migrator.id,
+  for_each = merge(
+    {
+      bastion               = aws_security_group.bastion.id
+      slack_metrics_backend = aws_security_group.slack_metrics_backend.id
+      db_migrator           = aws_security_group.db_migrator.id
       // 以下は、AWS 応用コースで使用
-      aws_security_group.batch.id,
-      aws_security_group.slack_metrics_lambda.id,
-      aws_security_group.cp_rds_proxy.id,
-    ],
+      batch                = aws_security_group.batch.id
+      slack_metrics_lambda = aws_security_group.slack_metrics_lambda.id
+      cp_rds_proxy         = aws_security_group.cp_rds_proxy.id
+    },
     // Kubernetes 応用コースで使用
-    var.security_group_id_cp_k8s_cluster != null ? [var.security_group_id_cp_k8s_cluster] : []
-  ))
+    var.security_group_id_cp_k8s_cluster != null ? { cp_k8s_cluster = var.security_group_id_cp_k8s_cluster } : {}
+  )
 
   security_group_id            = aws_security_group.db.id
   referenced_security_group_id = each.value
@@ -180,7 +182,9 @@ resource "aws_security_group" "cp_rds_proxy" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "cp_rds_proxy" {
-  for_each = toset([aws_security_group.slack_metrics_lambda.id])
+  for_each = {
+    slack_metrics_lambda = aws_security_group.slack_metrics_lambda.id
+  }
 
   security_group_id            = aws_security_group.cp_rds_proxy.id
   referenced_security_group_id = each.value
@@ -225,7 +229,9 @@ resource "aws_security_group" "cost_api" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "cost_api" {
-  for_each = toset([aws_security_group.alb_cp.id])
+  for_each = {
+    alb_cp = aws_security_group.alb_cp.id
+  }
 
   security_group_id            = aws_security_group.cost_api.id
   referenced_security_group_id = each.value
