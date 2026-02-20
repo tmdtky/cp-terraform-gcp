@@ -162,6 +162,7 @@ locals {
     "210454360166", // kento oguri
     "832843291798", // Hiroshi
     "438679586993", // Daichi
+    "776996148981", // taka
   ]                 // end of allowed_power_user_account_ids
 
   // datadog course
