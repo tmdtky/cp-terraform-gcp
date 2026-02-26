@@ -151,17 +151,13 @@ module "parameter_store" {
 module "acm_cloud_pratica_com_ap_northeast_1" {
   source      = "../modules/aws/acm_unit"
   domain_name = "*.${local.base_host}"
-  providers = {
-    aws = aws
-  }
+  region      = "ap-northeast-1"
 }
 
 module "acm_cloud_pratica_com_us_east_1" {
   source      = "../modules/aws/acm_unit"
   domain_name = "*.${local.base_host}"
-  providers = {
-    aws = aws.us_east_1
-  }
+  region      = "us-east-1"
 }
 
 # MEMO: コスト削減のため

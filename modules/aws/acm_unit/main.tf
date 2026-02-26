@@ -1,5 +1,5 @@
 resource "aws_acm_certificate" "main" {
-  provider          = aws
+  region            = var.region
   domain_name       = var.domain_name
   validation_method = "DNS"
 }

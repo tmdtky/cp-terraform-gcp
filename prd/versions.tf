@@ -24,18 +24,6 @@ provider "aws" {
   }
 }
 
-provider "aws" {
-  region  = "us-east-1"
-  profile = "cp-terraform-prd"
-  alias   = "us_east_1"
-
-  default_tags {
-    tags = {
-      Env = "prd"
-    }
-  }
-}
-
 // prd環境ではdatadog providerのresource作成はないが、moduleでdatadog provider読み込みがある
 // datadog provider初期化時に正当性を検証しないための設定をして回避する
 provider "datadog" {

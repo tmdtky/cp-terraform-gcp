@@ -23,18 +23,6 @@ provider "aws" {
   }
 }
 
-provider "aws" {
-  region  = "us-east-1"
-  profile = "cp-terraform-stg"
-  alias   = "us_east_1"
-
-  default_tags {
-    tags = {
-      Env = "stg"
-    }
-  }
-}
-
 provider "datadog" {
   api_key = local.datadog_keys.api_key
   app_key = local.datadog_keys.app_key
