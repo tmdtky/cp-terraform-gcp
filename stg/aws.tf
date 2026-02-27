@@ -13,15 +13,16 @@ module "route53_cloud_pratica_com" {
       }
     },
     // Slack Metrics API
-    {
-      name = local.slack_metrics_api_host
-      type = "A"
-      alias = {
-        zone_id                = module.alb.zone_id_ap_northeast_1
-        name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
-        evaluate_target_health = true
-      }
-    },
+    # MEMO: コスト削減のため一時的に削除
+    # {
+    #   name = local.slack_metrics_api_host
+    #   type = "A"
+    #   alias = {
+    #     zone_id                = module.alb.zone_id_ap_northeast_1
+    #     name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
+    #     evaluate_target_health = true
+    #   }
+    # },
     {
       name = local.static_kirara_host
       type = "A"
@@ -39,15 +40,16 @@ module "route53_cloud_pratica_com" {
       ttl    = "300"
     },
     // Datadogコースで使用
-    {
-      name = local.cost_api_host
-      type = "A"
-      alias = {
-        zone_id                = module.alb.zone_id_ap_northeast_1
-        name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
-        evaluate_target_health = true
-      }
-    }
+    # MEMO: コスト削減のため一時的に削除
+    # {
+    #   name = local.cost_api_host
+    #   type = "A"
+    #   alias = {
+    #     zone_id                = module.alb.zone_id_ap_northeast_1
+    #     name                   = "dualstack.${module.alb.dns_name_cloud_pratica}"
+    #     evaluate_target_health = true
+    #   }
+    # }
   ]
   ses = {
     enable      = true
@@ -218,20 +220,21 @@ module "ecs" {
   # }
 }
 
-module "alb" {
-  source = "../modules/aws/alb"
-  env    = local.env
-  cloud_pratica = {
-    security_group_ids                 = [module.security_group.id_alb_cp]
-    subnet_ids                         = local.public_subnet_ids
-    certificate_arn                    = module.acm_cloud_pratica_com_ap_northeast_1.arn
-    target_group_arn_slack_metrics_api = module.target_group.arn_slack_metrics_api
-    slack_metrics_api_host             = local.slack_metrics_api_host
-    // MEMO: Datadogコースで使用
-    target_group_arn_cost_api = module.target_group.arn_cost_api
-    cost_api_host             = local.cost_api_host
-  }
-}
+# MEMO: コスト削減のため一時的に削除
+# module "alb" {
+#   source = "../modules/aws/alb"
+#   env    = local.env
+#   cloud_pratica = {
+#     security_group_ids                 = [module.security_group.id_alb_cp]
+#     subnet_ids                         = local.public_subnet_ids
+#     certificate_arn                    = module.acm_cloud_pratica_com_ap_northeast_1.arn
+#     target_group_arn_slack_metrics_api = module.target_group.arn_slack_metrics_api
+#     slack_metrics_api_host             = local.slack_metrics_api_host
+#     // MEMO: Datadogコースで使用
+#     target_group_arn_cost_api = module.target_group.arn_cost_api
+#     cost_api_host             = local.cost_api_host
+#   }
+# }
 
 module "target_group" {
   source = "../modules/aws/target_group"
