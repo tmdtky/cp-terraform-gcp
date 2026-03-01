@@ -165,6 +165,7 @@ locals {
     "776996148981", // taka
     "072054739114", // atuhiro sakai
     "003100375784", // Junpei
+    "654997429896", // kay
   ]                 // end of allowed_power_user_account_ids
 
   // datadog course
