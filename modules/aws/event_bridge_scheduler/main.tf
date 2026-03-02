@@ -57,7 +57,7 @@ resource "aws_scheduler_schedule_group" "cost_cutter" {
 resource "aws_scheduler_schedule" "start_db_instance_cp" {
   group_name  = aws_scheduler_schedule_group.cost_cutter.name
   name        = "start-db-instance-cp-${var.env}"
-  description = "Cloud PraticaのDBインスタンスを毎週月曜日の深夜1時45分に起動する。(RDSでは7日以上の停止ができないため)"
+  description = "Cloud PraticaのDBインスタンスを毎週火曜日の深夜1時45分に起動する。(RDSでは7日以上の停止ができないため)"
 
   schedule_expression          = "cron(45 1 ? * 2 *)"
   schedule_expression_timezone = "Asia/Tokyo"
