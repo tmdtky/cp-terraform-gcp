@@ -11,5 +11,5 @@ terraform {
 
 provider "google" {
   project                     = local.project
-  impersonate_service_account = "cp-terraform-stg@cp-main-stg.iam.gserviceaccount.com"
+  impersonate_service_account = "cp.terraform.tamada.takuya.stg@gmail.com"
 }

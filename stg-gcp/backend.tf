@@ -1,5 +1,5 @@
 terraform {
   backend "gcs" {
-    bucket = "cp-terraform-stg"
+    bucket = "cp-terraform-tamada-takuya-stg"
   }
 }
